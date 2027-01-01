@@ -74,7 +74,7 @@ static bool movable_row(const std::string &id) {
   std::string prefix, key;
 
   return payload_row_key(id, prefix, key) || overlay_row_number(id) >= 0 ||
-         id.starts_with(kFolderOrderPrefix) || id.starts_with(kFolderSlotPrefix);
+         id.starts_with(kFolderSlotPrefix);
 }
 
 static std::vector<std::string> live_payload_rows(MonoObject *element) {
@@ -952,8 +952,10 @@ static bool page_resource_for(const std::string &page, const char **file,
     *root = kOverlayOrderPage;
   } else if (page == kFolderSortKey) {
     static std::string sort_file;
+    const FolderDraftView draft = folder_draft();
 
-    sort_file = kFolderSortFile + std::to_string(folder_draft().slot) + ".xml";
+    sort_file = (draft.edit ? "folder_content_sort_" : kFolderSortFile) +
+                std::to_string(draft.slot) + ".xml";
     *file = sort_file.c_str();
     *root = kFolderSortPage;
   } else if (page == kFolderOrderKey) {

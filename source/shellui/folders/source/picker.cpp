@@ -307,7 +307,7 @@ std::string folder_order_xml() {
   const std::vector<FolderSummary> folders = folder_list();
 
   add_label(doc, list, "id_folder_order_hint",
-            folder_text("use_l1_r1"));
+            folder_text("choose_folder_to_sort"));
 
   for (size_t i = 0; i < folders.size(); ++i) {
     const FolderSummary &folder = folders[i];
@@ -320,7 +320,7 @@ std::string folder_order_xml() {
     }
 
     XMLElement *row =
-        add_row(doc, list, "button",
+        add_row(doc, list, "link",
                 std::string(kFolderOrderPrefix) + stable_id,
                 folder.name,
                 std::to_string(folder.titles.size()) + " " +
@@ -329,6 +329,9 @@ std::string folder_order_xml() {
     const std::string icon = folder_icon(folder.titles, folder.name);
     if (!icon.empty())
       row->SetAttribute("icon", icon.c_str());
+    row->SetAttribute(
+        "file", (std::string("folder_content_sort_") + std::to_string(i) +
+                 ".xml").c_str());
   }
 
   return print_settings_doc(doc);
@@ -339,13 +342,15 @@ std::string folder_sort_xml() {
   FolderDraftView draft = folder_draft();
   XMLElement *list =
       begin_settings_doc(doc, kFolderSortPage,
-                         draft.edit ? folder_text("edit_folder") : folder_text("add_existing_folder"));
+                         draft.edit ? folder_text("edit_folder_order") : folder_text("add_existing_folder"));
 
   if (!draft.active) {
     add_label(doc, list, "id_folder_draft_none",
               folder_text("choose_game_again"));
     return print_settings_doc(doc);
   }
+
+  add_label(doc, list, "id_folder_sort_hint", folder_text("use_l1_r1"));
 
   for (size_t i = 0; i < draft.titles.size(); i++) {
     const std::string &title = draft.titles[i];

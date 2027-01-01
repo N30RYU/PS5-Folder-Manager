@@ -79,6 +79,7 @@ bool folder_order_move(const std::string &folder_name, int delta);
 std::string folder_order_xml();
 void pick_new_folder();
 void folder_draft_begin(int slot);
+void folder_draft_begin_content(int slot);
 FolderDraftView folder_draft();
 int folder_draft_swap(int slot, int delta);
 bool folder_game_select(int slot);

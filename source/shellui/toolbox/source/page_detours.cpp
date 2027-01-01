@@ -424,21 +424,29 @@ static bool resource_is(const std::string &name, const char *full) {
   return name.ends_with(want.substr(at));
 }
 
-static int folder_sort_slot(const std::string &resource) {
-  const std::string mark = std::string(".") + kFolderSortFile;
+static int numbered_folder_page_slot(const std::string &resource,
+                                         const char *prefix) {
+  const std::string mark = std::string(".") + prefix;
   size_t at = resource.rfind(mark);
 
   if (at == std::string::npos || !resource.ends_with(".xml"))
     return -1;
 
   std::string digits = resource.substr(at + mark.size());
-
   digits.resize(digits.size() - 4);
 
   if (digits.empty() || !std::all_of(digits.begin(), digits.end(), ::isdigit))
     return -1;
 
   return std::atoi(digits.c_str());
+}
+
+static int folder_sort_slot(const std::string &resource) {
+  return numbered_folder_page_slot(resource, kFolderSortFile);
+}
+
+static int folder_content_sort_slot(const std::string &resource) {
+  return numbered_folder_page_slot(resource, "folder_content_sort_");
 }
 
 uint64_t manifest_stream_detour(uint64_t Instance, MonoString *FileName) {
@@ -460,8 +468,11 @@ uint64_t manifest_stream_detour(uint64_t Instance, MonoString *FileName) {
   is_overlay_order = is_overlay_order_resource(resourceName);
 
   int folder_slot = folder_sort_slot(resourceName);
+  int content_sort_slot = folder_content_sort_slot(resourceName);
 
-  is_folder_sort = folder_slot >= 0;
+  is_folder_sort = folder_slot >= 0 || content_sort_slot >= 0;
+  if (content_sort_slot >= 0)
+    folder_slot = content_sort_slot;
   pkg_source_page = package_source_key(resourceName);
   plugin_auto_page = plugin_auto_key(resourceName);
   storage_folder_page = storage_folder_key(resourceName);
@@ -584,7 +595,10 @@ uint64_t manifest_stream_detour(uint64_t Instance, MonoString *FileName) {
   else if (is_overlay_order)
     new_xml_string = overlay_order_xml();
   else if (is_folder_sort) {
-    folder_draft_begin(folder_slot);
+    if (content_sort_slot >= 0)
+      folder_draft_begin_content(folder_slot);
+    else
+      folder_draft_begin(folder_slot);
     new_xml_string = folder_sort_xml();
   } else if (!pkg_source_page.empty())
     new_xml_string = package_source_xml(pkg_source_page);

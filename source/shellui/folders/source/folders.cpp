@@ -119,13 +119,17 @@ std::string folder_text_impl(const char *key) {
       {"rename", "Rename", "Renombrar", "Renommer", "Rinomina", "Umbenennen"},
       {"rename_folder", "Rename Folder", "Renombrar carpeta", "Renommer le dossier", "Rinomina cartella", "Ordner umbenennen"},
       {"delete_folder", "Delete Folder", "Eliminar carpeta", "Supprimer le dossier", "Elimina cartella", "Ordner löschen"},
-      {"edit_folder_order", "Edit Folder Order", "Ordenar carpetas", "Réorganiser les dossiers", "Riordina cartelle", "Ordnerreihenfolge ändern"},
+      {"edit_folder_order", "Sort Content", "Ordenar contenido", "Trier le contenu", "Ordina contenuti", "Inhalte sortieren"},
+      {"choose_folder_to_sort", "Choose a folder to reorder its games.", "Elige una carpeta para ordenar sus juegos.", "Choisissez un dossier pour réorganiser ses jeux.", "Scegli una cartella per riordinare i giochi.", "Wähle einen Ordner, um seine Spiele neu zu sortieren."},
+      {"toolbox_title", "Toolbox", "Herramientas", "Outils", "Strumenti", "Werkzeugkasten"},
+      {"select_image_source", "Select an image source.", "Selecciona el origen de las imágenes.", "Sélectionnez une source d’images.", "Seleziona la fonte delle immagini.", "Bildquelle auswählen."},
+      {"usb_source", "USB", "USB", "USB", "USB", "USB"},
       {"remove_from_folder", "Remove from Folder", "Quitar de la carpeta", "Retirer du dossier", "Rimuovi dalla cartella", "Aus Ordner entfernen"},
       {"choose_image", "Choose Image", "Elegir imagen", "Choisir une image", "Scegli immagine", "Bild auswählen"},
       {"internal_images_auto", "Internal images are loaded automatically.", "Las imágenes internas se cargan automáticamente.", "Les images internes sont chargées automatiquement.", "Le immagini interne vengono caricate automaticamente.", "Interne Bilder werden automatisch geladen."},
       {"add_usb_images", "Add USB Images", "Añadir imágenes USB", "Ajouter des images USB", "Aggiungi immagini USB", "USB-Bilder hinzufügen"},
       {"no_images", "No valid PNG images found.", "No se encontraron imágenes PNG válidas.", "Aucune image PNG valide trouvée.", "Nessuna immagine PNG valida trovata.", "Keine gültigen PNG-Bilder gefunden."},
-      {"use_l1_r1", "Use L1/R1 to move folders. Changes are saved immediately.", "Usa L1/R1 para mover carpetas. Los cambios se guardan al instante.", "Utilisez L1/R1 pour déplacer les dossiers. Les changements sont enregistrés immédiatement.", "Usa L1/R1 per spostare le cartelle. Le modifiche vengono salvate subito.", "Mit L1/R1 Ordner verschieben. Änderungen werden sofort gespeichert."},
+      {"use_l1_r1", "Use L1/R1 to reorder games in this folder. Changes are saved immediately.", "Usa L1/R1 para ordenar los juegos de esta carpeta. Los cambios se guardan al instante.", "Utilisez L1/R1 pour réorganiser les jeux de ce dossier. Les changements sont enregistrés immédiatement.", "Usa L1/R1 per riordinare i giochi in questa cartella. Le modifiche vengono salvate subito.", "Mit L1/R1 die Spiele in diesem Ordner sortieren. Änderungen werden sofort gespeichert."},
       {"select_image", "Select Image", "Seleccionar imagen", "Sélectionner l’image", "Seleziona immagine", "Bild auswählen"},
       {"back", "Back", "Volver", "Retour", "Indietro", "Zurück"},
       {"restore_original", "Restore Original", "Restaurar original", "Restaurer l’original", "Ripristina originale", "Original wiederherstellen"},
@@ -1656,6 +1660,35 @@ void folder_draft_begin(int slot) {
     if (member != title)
       draft.titles.push_back(member);
 }
+
+void folder_draft_begin_content(int slot) {
+  std::lock_guard<std::mutex> guard(folders_lock);
+  const std::vector<Folder> folders = load_folders();
+
+  if (slot < 0 || (size_t)slot >= folders.size()) {
+    draft.active = false;
+    hen_log(WARN, "[Folders] Invalid folder slot %d for content sorting", slot);
+    return;
+  }
+
+  const Folder &folder = folders[slot];
+
+  if (draft.active && draft.edit && draft.slot == slot &&
+      draft.folder == folder.name && draft.titles == folder.titles)
+    return;
+
+  draft = FolderDraftView{};
+  draft.active = true;
+  draft.edit = true;
+  draft.slot = slot;
+  draft.folder = folder.name;
+  draft.titles = folder.titles;
+  selected_folder_game.clear();
+
+  hen_log(INFO, "[Folders] Opening content order for %s (%lu title(s))",
+          folder.name.c_str(), (unsigned long)folder.titles.size());
+}
+
 
 FolderDraftView folder_draft() {
   std::lock_guard<std::mutex> guard(folders_lock);
