@@ -2,35 +2,29 @@
 [PASS] [IPC] Listening on port 9028, ShellUI on 127.0.0.1:9030
 [PASS] [PKG] Listening on port 9090
 [INFO] [PFM Mount DIAG] Found 1 sandboxes; selected=/mnt/sandbox/NPXS40087_000/ processes=90
-[INFO] [PFM Mount DIAG] Sandbox settled: /mnt/sandbox/NPXS40087_000/
 [PASS] [LaunchUri] pshomeui:navigateToHome?bootCondition=psButton -> 0x00000000
+[INFO] [PFM Mount DIAG] Sandbox settled: /mnt/sandbox/NPXS40087_000/
 [INFO] [PFM Mount DIAG] Calling nmount: from=/user/data/PS5 Folder Manager/video to=/mnt/sandbox/NPXS40087_000/system_tmp/nexHEN/pfm-video
 [PASS] [PFM Mount DIAG] Video folder mounted read-only: /mnt/sandbox/NPXS40087_000/system_tmp/nexHEN/pfm-video
 [INFO] [+] Elevating injector from authid 0x480000001000000e...[+]
 [INFO] [+] Attached to 59! [+]
-[INFO] [Storage] Found 0 package(s), 23 payload(s) and 0 plugin(s); 0 gone since the last scan
 [INFO] [+] Loading ELF on 59...[+]
+[INFO] [Storage] Found 0 package(s), 23 payload(s) and 0 plugin(s); 0 gone since the last scan
 [INFO] Routed 1 libkernel call(s) of the ELF through return stubs
-[INFO] [+] ELF entrypoint: 0x250000000 | Payload Args: 0x24fdf4000 [+]
-[INFO] [+] Bootstrap code allocated at 0x24fdf8000 [+]
+[INFO] [+] ELF entrypoint: 0x259400000 | Payload Args: 0x2502f4000 [+]
+[INFO] [+] Bootstrap code allocated at 0x2502f8000 [+]
 [INFO] [+] Triggering entrypoint... [+]
 [INFO] [+] ELF injection finished! [+]
 [INFO] [ShellUI] Injected into SceShellUI pid 59
-[INFO] [etaHEN IPC] Listening on /system_tmp/IPC_Socket
-[INFO] [etaHEN IPC] Listening on /system_tmp/etaHEN_util_service
 [INFO] [etaHEN IPC] Listening on /system_tmp/etaHEN_crit_service
+[INFO] [etaHEN IPC] Listening on /system_tmp/etaHEN_util_service
+[INFO] [etaHEN IPC] Listening on /system_tmp/IPC_Socket
 [DEBUG] [HTTP] sysmodule 0x8000001c loaded; libSceNet.sprx handle 41
 [DEBUG] [HTTP] sysmodule 0x80000009 loaded; libSceNetCtl.sprx handle 39
 [DEBUG] [HTTP] sysmodule 0x8000000b loaded; libSceSsl.sprx handle 24643
 [DEBUG] [HTTP] sysmodule 0x8000000a loaded; libSceHttp.sprx handle 69
 [INFO] [Update] Up to date (v1.50 build 244, latest release v1.50 build 240)
 [INFO] [PFM Mount DIAG] Found 1 sandboxes; selected=/mnt/sandbox/NPXS40087_000/ processes=89
-[INFO] [PFM Mount DIAG] Sandbox settled: /mnt/sandbox/NPXS40087_000/
-[INFO] [PFM Mount DIAG] Mount already present: /mnt/sandbox/NPXS40087_000/system_tmp/nexHEN/pfm-video
-[INFO] [PFM Mount DIAG] Found 1 sandboxes; selected=/mnt/sandbox/NPXS40087_000/ processes=90
-[INFO] [PFM Mount DIAG] Sandbox settled: /mnt/sandbox/NPXS40087_000/
-[INFO] [PFM Mount DIAG] Mount already present: /mnt/sandbox/NPXS40087_000/system_tmp/nexHEN/pfm-video
-[INFO] [PFM Mount DIAG] Found 1 sandboxes; selected=/mnt/sandbox/NPXS40087_000/ processes=90
 [INFO] [PFM Mount DIAG] Sandbox settled: /mnt/sandbox/NPXS40087_000/
 [INFO] [PFM Mount DIAG] Mount already present: /mnt/sandbox/NPXS40087_000/system_tmp/nexHEN/pfm-video
 [INFO] [PFM Mount DIAG] Found 1 sandboxes; selected=/mnt/sandbox/NPXS40087_000/ processes=90
