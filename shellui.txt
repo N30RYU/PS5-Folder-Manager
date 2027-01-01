@@ -1,25 +1,17 @@
-[INFO] [HOOK] Restore pass done over 0 hook(s) recorded by pid 60
+[INFO] [HOOK] Restore pass done over 0 hook(s) recorded by pid 59
 [INFO] [ShellUI] Firmware 0x13600007: 11.xx+ paths, HV bypass yes
 [INFO] [Version] System software reads 13.60 (nexHEN v1.50b244)
 [ERROR] [Mono] Method not found: ReactNative.PlayStation.Security.JavaScriptBundleDecryptor::Decrypt
 [ERROR] [RNPS] Managed decrypt is gone, watching ioctl instead
 [INFO] [Folders] No app handles were saved by an earlier load
-[INFO] [Folders] Script hooks are on JSJavaScriptExecutor: RunScript at 0x83985eb10, ConsoleLog at 0x8397312c0
+[INFO] [Folders] Script hooks are on JSJavaScriptExecutor: RunScript at 0x83f396b10, ConsoleLog at 0x83f2692c0
 [PASS] [ShellUI] v1.50 build 244 is ready, hooks installed
 [DEBUG] [RNPS] [nexHEN] require capture armed on Hermes, console object, logging hook undefined
 [DEBUG] [RNPS] Require capture script ran in /system_ex/rnps/apps/NPXS40002/application.ps.bundle (3042 bytes)
 [PASS] [HomeUI] Added the top-nav button to the Hermes bundle (8 edits)
 [DEBUG] [RNPS] [nexHEN] require captured after 1 call(s)
-[DEBUG] [Folders] Bundle /system_ex/rnps/apps/NPXS40002/application.ps.bundle ran in rnps-home (NPXS40002) [dcec5228-0b36-40dc-81b0-2b776a20757b]: the home screen, adding folders
+[DEBUG] [Folders] Bundle /system_ex/rnps/apps/NPXS40002/application.ps.bundle ran in rnps-home (NPXS40002) [fc6bce38-d714-40a0-a9e8-15faf8876cf7]: the home screen, adding folders
 [DEBUG] [Folders] The home screen is instance 1; 1 app(s) tracked, 0 older one(s) dropped
-[DEBUG] [RNPS] [nexHEN] require capture armed on Hermes, console object, logging hook undefined
-[DEBUG] [RNPS] Require capture script ran in /system_ex/rnps/apps/NPXS40003/application.ps.bundle (3042 bytes)
-[WARN] [HomeUI] Hermes bundle is missing the strings the top-nav button is built from, leaving it stock
-[INFO] [QuickMenu] Added the toolbox as its own entry: bar module 3626, 6 items, pinned first, 1585 bytes from 199 of 2649 source table entries, every stock control left alone (44 edits)
-[DEBUG] [RNPS] [nexHEN] require captured after 1 call(s)
-[DEBUG] [Folders] Bundle /system_ex/rnps/apps/NPXS40003/application.ps.bundle ran in rnps-control-center (NPXS40003) [a8c014de-5f76-47cc-9254-a6a60962f772]: not a folder app
-[DEBUG] [RNPS] [nexHEN] core module access webpack, capture captured after 1 call(s), engine Hermes, captured require function, haul undefined (__haul_application), base_dll function; 148 module(s) in the cache, 148 marked loaded, entry keys i,l,exports, 3916 defined
-[DEBUG] [RNPS] Title names script ran in rnps-control-center (NPXS40003) [a8c014de-5f76-47cc-9254-a6a60962f772] (18774 bytes)
 [INFO] [Folders] Icon catalog v1: 10 game icons
 [DEBUG] [Folders] Giving a new app version 1: 7 folder(s) PlayStation VR2[24] Nintendo Switch 2[12] Recomps[15] PCVR[6] PC5[6] PlayStation 5[19] Homebrew[9]
 [INFO] [Folders] Using PFM folder icon /user/data/PS5 Folder Manager/folders/PlayStation_VR2.png
@@ -32,13 +24,16 @@
 [DEBUG] [RNPS] [nexHEN] core module access webpack, capture captured after 1 call(s), engine Hermes, captured require function, haul undefined (__haul_application), base_dll function; 655 module(s) in the cache, 655 marked loaded, entry keys i,l,exports, 1133 defined
 [DEBUG] [RNPS] [nexHEN] core watch Database matched module 448, function, 10 export(s)
 [DEBUG] [RNPS] [nexHEN] names title names hooked 3 database read(s) in module 448
+[DEBUG] [RNPS] [nexHEN] require capture armed on Hermes, console object, logging hook undefined
 [INFO] [RNPS] [nexHEN] folders starting on webpack, instance 1, version 1
+[DEBUG] [RNPS] Require capture script ran in /system_ex/rnps/apps/NPXS40003/application.ps.bundle (3042 bytes)
 [DEBUG] [RNPS] [nexHEN] folders home [1/2] 7 folder(s): PlayStation VR2[24: PPSA06448,PPSA19589,PPSA17162,PPSA16749,PPSA13545,PPSA15035,...] Nintendo Switch 2[12: PPSA99009,PPSA99200,PPSA99206,PPSA99202,PPSA99180,PPSA93222,...] Recomps[15: PPSA99421,PPSA99205,PPSA99204,PPSA97884,PPSA93004,PPSA58410,...] PCVR[6: FAKE79001,FAKE79000,FAKE79010,PPSA99198,FAKE79008,FAKE79002] PC5[6: PPSA99453,PPSA99246,PPSA99704,PPSA99771,PP
 [DEBUG] [RNPS] [nexHEN] folders home [2/2] SA99855,PPSA99482] PlayStation 5[19: PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,...] Homebrew[9: PPSA11018,PPSA99177,PPSA99480,PPSA99493,FAKE10101,LVSH00001,...]
 [DEBUG] [RNPS] [nexHEN] core watch useTileOptionsMenu matched module 739, function, 2 export(s)
 [DEBUG] [RNPS] [nexHEN] folders tile options patched in module 739
 [DEBUG] [RNPS] [nexHEN] core watch BROKEN_HUB_URI matched module 283, string, 3 export(s)
 [DEBUG] [RNPS] [nexHEN] folders tile fetch widened in module 283
+[WARN] [HomeUI] Hermes bundle is missing the strings the top-nav button is built from, leaving it stock
 [DEBUG] [RNPS] [nexHEN] core watch useHubViewer matched module 563, function, 2 export(s)
 [DEBUG] [RNPS] [nexHEN] folders hub viewer patched in module 563
 [DEBUG] [RNPS] [nexHEN] core watch findSelectedExperienceId matched module 100, function, 5 export(s)
@@ -51,9 +46,14 @@
 [DEBUG] [RNPS] [nexHEN] folders tile image patched
 [DEBUG] [RNPS] [nexHEN] core React found as candidate 0 of 185
 [DEBUG] [RNPS] [nexHEN] folders title ID label moved under the tile, module 165
+[INFO] [QuickMenu] Added the toolbox as its own entry: bar module 3626, 6 items, pinned first, 1585 bytes from 199 of 2649 source table entries, every stock control left alone (44 edits)
 [INFO] [RNPS] [nexHEN] folders ready on webpack, list patched, image patched, options patched, 7 saved folder(s)
+[DEBUG] [RNPS] [nexHEN] require captured after 1 call(s)
 [DEBUG] [RNPS] [nexHEN] folders home watching at start: 655 module(s) in the cache, load hook off; Database=448; useTileOptionsMenu=739; BROKEN_HUB_URI=283; useHubViewer=563; findSelectedExperienceId=100; useSpaceFocus=978
-[DEBUG] [RNPS] Home folders script ran in rnps-home (NPXS40002) [dcec5228-0b36-40dc-81b0-2b776a20757b] (74626 bytes)
+[DEBUG] [RNPS] Home folders script ran in rnps-home (NPXS40002) [fc6bce38-d714-40a0-a9e8-15faf8876cf7] (74626 bytes)
+[DEBUG] [Folders] Bundle /system_ex/rnps/apps/NPXS40003/application.ps.bundle ran in rnps-control-center (NPXS40003) [20ad64d9-c571-44c2-bd2d-48bb2d2ab4b0]: not a folder app
+[DEBUG] [RNPS] [nexHEN] core module access webpack, capture captured after 1 call(s), engine Hermes, captured require function, haul undefined (__haul_application), base_dll function; 148 module(s) in the cache, 148 marked loaded, entry keys i,l,exports, 3916 defined
+[DEBUG] [RNPS] Title names script ran in rnps-control-center (NPXS40003) [20ad64d9-c571-44c2-bd2d-48bb2d2ab4b0] (18774 bytes)
 [DEBUG] [RNPS] [nexHEN] folders home tile list asked for "game"
 [DEBUG] [RNPS] [nexHEN] folders home tile list asked for "game" (#2)
 [DEBUG] [RNPS] [nexHEN] folders home tile list asked for "game" (#3)
@@ -101,16 +101,16 @@
 [DEBUG] [RNPS] [nexHEN] folders home game row: 14 tile(s) in, 1 hidden, 6 folder tile(s), 7 out [PlayStation VR2:2, Nintendo Switch 2:3, Recomps:1, PCVR:0, PC5:0, PlayStation 5:6, Homebrew:0], library tile at 6 (#2)
 [DEBUG] [RNPS] [nexHEN] folders home library tile NPXS40139 in the media row: at 12 with hub "pslibraryhub:main?space=media", link null (#2)
 [DEBUG] [RNPS] [nexHEN] folders home media row: 13 tile(s) in, 0 hidden, 1 folder tile(s), 5 out [PlayStation VR2:0, Nintendo Switch 2:0, Recomps:0, PCVR:0, PC5:0, PlayStation 5:0, Homebrew:9], library tile at 4 (#2)
-[DEBUG] [RNPS] [nexHEN] folders home tile list asked for "game" (#50)
 [DEBUG] [RNPS] [nexHEN] folders home folder titles drawn without a platform tag (#50)
+[DEBUG] [RNPS] [nexHEN] folders home tile list asked for "game" (#50)
 [DEBUG] [RNPS] [nexHEN] folders home default focus in game moved to the first tile nexhen-folder-5
 [DEBUG] [RNPS] [nexHEN] folders home nudged to the game space
 [DEBUG] [RNPS] [nexHEN] require capture armed on Hermes, console object, logging hook undefined
 [DEBUG] [RNPS] Require capture script ran in /system_ex/rnps/apps/NPXS40071/application.ps.bundle (3042 bytes)
-[DEBUG] [RNPS] [nexHEN] folders home folder titles drawn without a platform tag (#100)
 [WARN] [HomeUI] Hermes bundle is missing the strings the top-nav button is built from, leaving it stock
 [DEBUG] [RNPS] [nexHEN] require captured after 1 call(s)
-[DEBUG] [Folders] Bundle /system_ex/rnps/apps/NPXS40071/application.ps.bundle ran in rnps-library (NPXS40071) [5da33471-2a66-4cf4-a4c5-af0ac4f82019]: the library, adding the folder list
+[DEBUG] [RNPS] [nexHEN] folders home folder titles drawn without a platform tag (#100)
+[DEBUG] [Folders] Bundle /system_ex/rnps/apps/NPXS40071/application.ps.bundle ran in rnps-library (NPXS40071) [5c1ff7b4-1d5e-4730-999c-3dc1fbe8e5da]: the library, adding the folder list
 [DEBUG] [Folders] The library is instance 2; 2 app(s) tracked, 0 older one(s) dropped
 [DEBUG] [Folders] Giving a new app version 1: 7 folder(s) PlayStation VR2[24] Nintendo Switch 2[12] Recomps[15] PCVR[6] PC5[6] PlayStation 5[19] Homebrew[9]
 [INFO] [Folders] Using PFM folder icon /user/data/PS5 Folder Manager/folders/PlayStation_VR2.png
@@ -156,54 +156,55 @@
 [DEBUG] [RNPS] [nexHEN] core elements hooked in 2 place(s), 185 base_dll module(s), base_dll function
 [INFO] [RNPS] [nexHEN] folders library ready on webpack, provider patched, accessor patched, concept list tracked, labels patched
 [DEBUG] [RNPS] [nexHEN] folders library watching at start: 575 module(s) in the cache, load hook off; Database=none; getPlayMetadata=none; NativeApp=12,381; LinkingPS=12; AppBrowseItemAccessor=31,681; ConceptBrowseItemAccessor=31,677; HubAppContext=15,88; I18nPS=1; GridPadding=78; getSortFilterHeader=468; useTileOptionsMenu=none
-[DEBUG] [RNPS] Library folder script ran in rnps-library (NPXS40071) [5da33471-2a66-4cf4-a4c5-af0ac4f82019] (84098 bytes)
-[DEBUG] [RNPS] [nexHEN] folders home asked for 91 more tile(s) so titles past the row can take the place of folder members, got {"game":71,"media":0}
-[INFO] [RNPS] [nexHEN] folders spaces game PPSA05666,PPSA13416,PPSA17014,PPSA27338,PPSA19589,PPSA15035,PPSA04813,PPSA28000,PPSA16064,PPSA04021,PPSA34056,PPSA58410,PPSA17162,PPSA99704,FAKE79001,NPXS40075,PPSA99198,PPSA99855,PPSA18054,PPSA33221,PPSA17943,PPSA14002,CUSA47891,PPSA99197,PPSA93222,PPSA17019,PPSA04962,PPSA16387,PPSA13339,PPSA10635,PPSA06448,PPSA13545,PPSA13640,PPSA19383,PPSA26528,PPSA99323,PPSA97884,PPSA01864,PPSA89208,CUSA15089,PPSA94011,PPSA99426,CUSA04145,PPSA16749,PPSA99205,PPSA99204,PPSA99771,PPSA99482,PPSA99453,PPSA99424,PPSA99421,PPSA99315,PPSA99312,PPSA99306,PPSA99246,PPSA99212,PPSA99206,PPSA99202,PPSA99201,PPSA99200,PPSA99180,PPSA99031,PPSA93004,PPSA31544,PPSA14218,PPSA01528,FAKE79010,FAKE79008,FAKE79007,FAKE79002,FAKE79000
-[DEBUG] [RNPS] [nexHEN] folders home library tile NPXS40071 in the game row: at 83 with hub "pslibraryhub:main?space=game", link null (#3)
-[DEBUG] [RNPS] [nexHEN] folders home [1/2] folder tile nexhen-folder-5 'PlayStation 5' with 19 member(s) in the row, copied from PPSA13976 (hub "pshome:gamehub?titleId=PPSA13976", link "psgm:play?id=PPSA13976"), icon "/user/data/PS5 Folder Manager/folders/PlayStation_5.png?ts=1", opens pslibraryhub:main?space=game&nexhenFolder=PlayStation%205, tile keys bgImagePath,bgMusicPath,conceptId,conceptLastPlayedDate,experienceN
-[DEBUG] [RNPS] [nexHEN] folders home [2/2] ame,fallbackIconPath,hubUri,iconPath,id,linkUri,localConceptId,pinnedStatus,spaceId,titleId (#2)
-[DEBUG] [RNPS] [nexHEN] folders home [1/2] folder tile nexhen-folder-0 'PlayStation VR2' with 24 member(s) in the row, copied from PPSA19789 (hub "pshome:gamehub?titleId=PPSA19789", link "psgm:play?id=PPSA19789"), icon "/user/data/PS5 Folder Manager/folders/PlayStation_VR2.png?ts=1", opens pslibraryhub:main?space=game&nexhenFolder=PlayStation%20VR2, tile keys bgImagePath,bgMusicPath,conceptId,conceptLastPlayedDate,exper
-[DEBUG] [RNPS] [nexHEN] folders home [2/2] ienceName,fallbackIconPath,hubUri,iconPath,id,linkUri,localConceptId,pinnedStatus,spaceId,titleId (#2)
-[DEBUG] [RNPS] [nexHEN] folders home [1/2] folder tile nexhen-folder-1 'Nintendo Switch 2' with 12 member(s) in the row, copied from SFRC00002 (hub "pshome:gamehub?titleId=SFRC00002", link "psgm:play?id=SFRC00002"), icon "/user/data/PS5 Folder Manager/folders/Nintendo_Switch_2.png?ts=1", opens pslibraryhub:main?space=game&nexhenFolder=Nintendo%20Switch%202, tile keys bgImagePath,bgMusicPath,conceptId,conceptLastPlayedDa
-[DEBUG] [RNPS] [nexHEN] folders home [2/2] te,experienceName,fallbackIconPath,hubUri,iconPath,id,linkUri,localConceptId,pinnedStatus,spaceId,titleId (#3)
-[DEBUG] [RNPS] [nexHEN] folders home [1/2] folder tile nexhen-folder-2 'Recomps' with 15 member(s) in the row, copied from PPSA99321 (hub "pshome:gamehub?titleId=PPSA99321", link "psgm:play?id=PPSA99321"), icon "/user/data/PS5 Folder Manager/folders/Recomps.png?ts=1", opens pslibraryhub:main?space=game&nexhenFolder=Recomps, tile keys bgImagePath,bgMusicPath,conceptId,conceptLastPlayedDate,experienceName,fallbackIconPath
-[DEBUG] [RNPS] [nexHEN] folders home [2/2] ,hubUri,iconPath,id,linkUri,localConceptId,pinnedStatus,spaceId,titleId (#3)
-[DEBUG] [RNPS] [nexHEN] folders home [1/2] folder tile nexhen-folder-4 'PC5' with 6 member(s) in the row, copied from PPSA99704 (hub "pshome:gamehub?titleId=PPSA99704", link "psgm:play?id=PPSA99704"), icon "/user/data/PS5 Folder Manager/folders/PC5.png?ts=1", opens pslibraryhub:main?space=game&nexhenFolder=PC5, tile keys bgImagePath,bgMusicPath,conceptId,conceptLastPlayedDate,experienceName,fallbackIconPath,hubUri,iconP
-[DEBUG] [RNPS] [nexHEN] folders home [2/2] ath,id,linkUri,localConceptId,pinnedStatus,spaceId,titleId (#2)
-[DEBUG] [RNPS] [nexHEN] folders home [1/2] folder tile nexhen-folder-3 'PCVR' with 6 member(s) in the row, copied from FAKE79001 (hub "pshome:gamehub?titleId=FAKE79001", link "psgm:play?id=FAKE79001"), icon "/user/data/PS5 Folder Manager/folders/PCVR.png?ts=1", opens pslibraryhub:main?space=game&nexhenFolder=PCVR, tile keys bgImagePath,bgMusicPath,conceptId,conceptLastPlayedDate,experienceName,fallbackIconPath,hubUri,ic
-[DEBUG] [RNPS] [nexHEN] folders home [2/2] onPath,id,linkUri,localConceptId,pinnedStatus,spaceId,titleId (#2)
-[DEBUG] [RNPS] [nexHEN] folders home game row: 85 tile(s) in, 1 hidden, 6 folder tile(s), 8 out [PlayStation VR2:24, Nintendo Switch 2:12, Recomps:15, PCVR:6, PC5:6, PlayStation 5:19, Homebrew:0], library tile at 7 (#3)
-[DEBUG] [RNPS] [nexHEN] folders home tile list asked for "game" (#100)
-[DEBUG] [RNPS] [nexHEN] folders home focus kept on folder nexhen-folder-5 while its row was rewritten
-[DEBUG] [RNPS] [nexHEN] folders home library tile NPXS40139 in the media row: at 12 with hub "pslibraryhub:main?space=media", link null (#3)
-[DEBUG] [RNPS] [nexHEN] folders home [1/2] folder tile nexhen-folder-media-6 'Homebrew' with 9 member(s) in the row, copied from PPSA99177 (hub "psmediahub:main?titleId=PPSA99177", link "psgm:play?id=PPSA99177"), icon "/user/data/PS5 Folder Manager/folders/Homebrew.png?ts=1", opens pslibraryhub:main?space=media&nexhenFolder=Homebrew, tile keys bgImagePath,bgMusicPath,conceptId,conceptLastPlayedDate,experienceName,fallba
-[DEBUG] [RNPS] [nexHEN] folders home [2/2] ckIconPath,hubUri,iconPath,id,linkUri,localConceptId,pinnedStatus,spaceId,titleId (#2)
-[DEBUG] [RNPS] [nexHEN] folders home media row: 13 tile(s) in, 0 hidden, 1 folder tile(s), 5 out [PlayStation VR2:0, Nintendo Switch 2:0, Recomps:0, PCVR:0, PC5:0, PlayStation 5:0, Homebrew:9], library tile at 4 (#3)
+[DEBUG] [RNPS] Library folder script ran in rnps-library (NPXS40071) [5c1ff7b4-1d5e-4730-999c-3dc1fbe8e5da] (84098 bytes)
 [DEBUG] [RNPS] [nexHEN] folders library element query params {"space":"game","nexhenFolder":"PlayStation 5"}
 [DEBUG] [RNPS] [nexHEN] folders library showing PlayStation 5 (19 title(s)) in game, from element
 [DEBUG] [RNPS] [nexHEN] folders library PlayStation 5 wants PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021
 [DEBUG] [RNPS] [nexHEN] folders library provider query params {"space":"game","nexhenFolder":"PlayStation 5"}
-[DEBUG] [Folders] Updating instance 2: it has version 1, the list is at 1, running app |game|nopsn|0 (changed)
-[DEBUG] [RNPS] Folder sync script ran in the library (650 bytes)
 [DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(1; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(198 chars); [{"fieldName":"title","ordering":"ascend"}])
 [DEBUG] [RNPS] [nexHEN] folders library list mode folder|PlayStation 5, sort <none>
+[DEBUG] [RNPS] [nexHEN] folders home asked for 91 more tile(s) so titles past the row can take the place of folder members, got {"game":71,"media":0}
 [DEBUG] [RNPS] [nexHEN] folders library element query params {"space":"game","nexhenFolder":"PlayStation 5"} (#2)
 [DEBUG] [RNPS] [nexHEN] folders library provider query params {"space":"game","nexhenFolder":"PlayStation 5"} (#2)
 [DEBUG] [RNPS] [nexHEN] folders library title ID text taken from a text element
+[INFO] [RNPS] [nexHEN] folders spaces game PPSA05666,PPSA13416,PPSA17014,PPSA27338,PPSA19589,PPSA15035,PPSA04813,PPSA28000,PPSA16064,PPSA04021,PPSA34056,PPSA58410,PPSA17162,PPSA99704,FAKE79001,NPXS40075,PPSA99198,PPSA99855,PPSA18054,PPSA33221,PPSA17943,PPSA14002,CUSA47891,PPSA99197,PPSA93222,PPSA17019,PPSA04962,PPSA16387,PPSA13339,PPSA10635,PPSA06448,PPSA13545,PPSA13640,PPSA19383,PPSA26528,PPSA99323,PPSA97884,PPSA01864,PPSA89208,CUSA15089,PPSA94011,PPSA99426,CUSA04145,PPSA16749,PPSA99205,PPSA99204,PPSA99771,PPSA99482,PPSA99453,PPSA99424,PPSA99421,PPSA99315,PPSA99312,PPSA99306,PPSA99246,PPSA99212,PPSA99206,PPSA99202,PPSA99201,PPSA99200,PPSA99180,PPSA99031,PPSA93004,PPSA31544,PPSA14218,PPSA01528,FAKE79010,FAKE79008,FAKE79007,FAKE79002,FAKE79000
+[DEBUG] [RNPS] [nexHEN] folders home library tile NPXS40071 in the game row: at 83 with hub "pslibraryhub:main?space=game", link null (#3)
 [DEBUG] [RNPS] [nexHEN] folders library tab bar element hidden, opacity value replaced
+[DEBUG] [RNPS] [nexHEN] folders home [1/2] folder tile nexhen-folder-5 'PlayStation 5' with 19 member(s) in the row, copied from PPSA13976 (hub "pshome:gamehub?titleId=PPSA13976", link "psgm:play?id=PPSA13976"), icon "/user/data/PS5 Folder Manager/folders/PlayStation_5.png?ts=1", opens pslibraryhub:main?space=game&nexhenFolder=PlayStation%205, tile keys bgImagePath,bgMusicPath,conceptId,conceptLastPlayedDate,experienceN
+[DEBUG] [RNPS] [nexHEN] folders home [2/2] ame,fallbackIconPath,hubUri,iconPath,id,linkUri,localConceptId,pinnedStatus,spaceId,titleId (#2)
 [DEBUG] [RNPS] [nexHEN] folders library listener for tbl_concepticoninfo set, context 2, 1 tracked
+[DEBUG] [RNPS] [nexHEN] folders home [1/2] folder tile nexhen-folder-0 'PlayStation VR2' with 24 member(s) in the row, copied from PPSA19789 (hub "pshome:gamehub?titleId=PPSA19789", link "psgm:play?id=PPSA19789"), icon "/user/data/PS5 Folder Manager/folders/PlayStation_VR2.png?ts=1", opens pslibraryhub:main?space=game&nexhenFolder=PlayStation%20VR2, tile keys bgImagePath,bgMusicPath,conceptId,conceptLastPlayedDate,exper
+[DEBUG] [RNPS] [nexHEN] folders home [2/2] ienceName,fallbackIconPath,hubUri,iconPath,id,linkUri,localConceptId,pinnedStatus,spaceId,titleId (#2)
 [DEBUG] [RNPS] [nexHEN] folders library scan of context 1: count result {"ctxId":1,"totalCount":83}, reading 83 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars)
+[DEBUG] [RNPS] [nexHEN] folders home [1/2] folder tile nexhen-folder-1 'Nintendo Switch 2' with 12 member(s) in the row, copied from SFRC00002 (hub "pshome:gamehub?titleId=SFRC00002", link "psgm:play?id=SFRC00002"), icon "/user/data/PS5 Folder Manager/folders/Nintendo_Switch_2.png?ts=1", opens pslibraryhub:main?space=game&nexhenFolder=Nintendo%20Switch%202, tile keys bgImagePath,bgMusicPath,conceptId,conceptLastPlayedDa
+[DEBUG] [RNPS] [nexHEN] folders home [2/2] te,experienceName,fallbackIconPath,hubUri,iconPath,id,linkUri,localConceptId,pinnedStatus,spaceId,titleId (#3)
 [DEBUG] [RNPS] [nexHEN] folders library scan of context 1: count result {"ctxId":1,"totalCount":83}, reading 83 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#2)
+[DEBUG] [RNPS] [nexHEN] folders home [1/2] folder tile nexhen-folder-2 'Recomps' with 15 member(s) in the row, copied from PPSA99321 (hub "pshome:gamehub?titleId=PPSA99321", link "psgm:play?id=PPSA99321"), icon "/user/data/PS5 Folder Manager/folders/Recomps.png?ts=1", opens pslibraryhub:main?space=game&nexhenFolder=Recomps, tile keys bgImagePath,bgMusicPath,conceptId,conceptLastPlayedDate,experienceName,fallbackIconPath
+[DEBUG] [RNPS] [nexHEN] folders home [2/2] ,hubUri,iconPath,id,linkUri,localConceptId,pinnedStatus,spaceId,titleId (#3)
+[DEBUG] [RNPS] [nexHEN] folders home [1/2] folder tile nexhen-folder-4 'PC5' with 6 member(s) in the row, copied from PPSA99704 (hub "pshome:gamehub?titleId=PPSA99704", link "psgm:play?id=PPSA99704"), icon "/user/data/PS5 Folder Manager/folders/PC5.png?ts=1", opens pslibraryhub:main?space=game&nexhenFolder=PC5, tile keys bgImagePath,bgMusicPath,conceptId,conceptLastPlayedDate,experienceName,fallbackIconPath,hubUri,iconP
+[DEBUG] [RNPS] [nexHEN] folders home [2/2] ath,id,linkUri,localConceptId,pinnedStatus,spaceId,titleId (#2)
 [DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 83 row(s) matched, list reports 83, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
+[DEBUG] [RNPS] [nexHEN] folders home [1/2] folder tile nexhen-folder-3 'PCVR' with 6 member(s) in the row, copied from FAKE79001 (hub "pshome:gamehub?titleId=FAKE79001", link "psgm:play?id=FAKE79001"), icon "/user/data/PS5 Folder Manager/folders/PCVR.png?ts=1", opens pslibraryhub:main?space=game&nexhenFolder=PCVR, tile keys bgImagePath,bgMusicPath,conceptId,conceptLastPlayedDate,experienceName,fallbackIconPath,hubUri,ic
+[DEBUG] [RNPS] [nexHEN] folders home [2/2] onPath,id,linkUri,localConceptId,pinnedStatus,spaceId,titleId (#2)
+[DEBUG] [RNPS] [nexHEN] folders home game row: 85 tile(s) in, 1 hidden, 6 folder tile(s), 8 out [PlayStation VR2:24, Nintendo Switch 2:12, Recomps:15, PCVR:6, PC5:6, PlayStation 5:19, Homebrew:0], library tile at 7 (#3)
 [DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA16749, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled
 [DEBUG] [RNPS] [nexHEN] folders library folder tiles open games directly; first row localConceptId=cid:scp:000000000098cfe7 | hubAppUri=pshome:gamehub?titleId=PPSA29920 | titleName=Aliens: Fireteam Elite 2 | deeplinkUri=psgm:play?id=PPSA29920 | lastPlayedDate=2027-01-01 08:21:29.411
 [DEBUG] [RNPS] [nexHEN] folders library [1/2] getItems(1; ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","u...(510 chars); 0; 15) for the folder -> 15 item(s), first titleId PPSA29920, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,a
 [DEBUG] [RNPS] [nexHEN] folders library [2/2] ppContentType,appDrmType,spaceType,isInstalled, result keys ctxId,offset,items
 [DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(1; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(198 chars); null)
 [DEBUG] [RNPS] [nexHEN] folders library list mode folder|PlayStation 5, sort <none> (#2)
+[DEBUG] [RNPS] [nexHEN] folders home tile list asked for "game" (#100)
 [DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(1; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(240 chars); null)
 [DEBUG] [RNPS] [nexHEN] folders library list mode folder|PlayStation 5, sort <none> (#3)
+[DEBUG] [Folders] Updating instance 2: it has version 1, the list is at 1, running app |game|nopsn|0 (changed)
+[DEBUG] [RNPS] Folder sync script ran in the library (650 bytes)
+[DEBUG] [RNPS] [nexHEN] folders home focus kept on folder nexhen-folder-5 while its row was rewritten
+[DEBUG] [RNPS] [nexHEN] folders home library tile NPXS40139 in the media row: at 12 with hub "pslibraryhub:main?space=media", link null (#3)
 [DEBUG] [RNPS] [nexHEN] folders library scan of context 1: count result {"ctxId":1,"totalCount":83}, reading 83 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#3)
+[DEBUG] [RNPS] [nexHEN] folders home [1/2] folder tile nexhen-folder-media-6 'Homebrew' with 9 member(s) in the row, copied from PPSA99177 (hub "psmediahub:main?titleId=PPSA99177", link "psgm:play?id=PPSA99177"), icon "/user/data/PS5 Folder Manager/folders/Homebrew.png?ts=1", opens pslibraryhub:main?space=media&nexhenFolder=Homebrew, tile keys bgImagePath,bgMusicPath,conceptId,conceptLastPlayedDate,experienceName,fallba
+[DEBUG] [RNPS] [nexHEN] folders home [2/2] ckIconPath,hubUri,iconPath,id,linkUri,localConceptId,pinnedStatus,spaceId,titleId (#2)
+[DEBUG] [RNPS] [nexHEN] folders home media row: 13 tile(s) in, 0 hidden, 1 folder tile(s), 5 out [PlayStation VR2:0, Nintendo Switch 2:0, Recomps:0, PCVR:0, PC5:0, PlayStation 5:0, Homebrew:9], library tile at 4 (#3)
+[DEBUG] [RNPS] [nexHEN] folders home tile list asked for "media" (#50)
 [DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 83 row(s) matched, list reports 83, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
 [DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA13976, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#2)
 [DEBUG] [RNPS] [nexHEN] folders library getTotalCount(1) for the folder -> {"ctxId":1,"totalCount":19}
@@ -217,8 +218,8 @@
 [DEBUG] [RNPS] [nexHEN] folders library tile data 4: app {"titleId":"PPSA17943","localConceptId":"cid:scp:000000000098b90a","hubAppUri":"psgm:play?id=PPSA17943","titleName":"DRAGON QUEST VII Reimagined","icon0PathWithTs":"/user/appmeta/PPSA17943/icon0.png?ts=1798808843","deeplinkUri":"psgm:play?i...(858 chars), concept null
 [DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(3; {"userId":273264374}; [])
 [DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(4; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(198 chars); null)
-[DEBUG] [Folders] Options for PPSA29920: it is in PlayStation 5, offering Remove
 [DEBUG] [RNPS] [nexHEN] folders library scan of context 4: count result {"ctxId":4,"totalCount":83}, reading 83 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#7)
+[DEBUG] [Folders] Options for PPSA29920: it is in PlayStation 5, offering Remove
 [DEBUG] [Folders] Options for PPSA14002: it is in PlayStation 5, offering Remove
 [DEBUG] [Folders] Options for PPSA26528: it is in PlayStation 5, offering Remove
 [DEBUG] [Folders] Options for PPSA17943: it is in PlayStation 5, offering Remove
@@ -245,30 +246,30 @@
 [DEBUG] [RNPS] [nexHEN] folders library scan of context 5: count result {"ctxId":5,"totalCount":80}, reading 80 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#11)
 [DEBUG] [Folders] Options for PPSA14002: it is in PlayStation 5, offering Remove
 [DEBUG] [Folders] Options for PPSA26528: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA17943: it is in PlayStation 5, offering Remove
 [DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 80 row(s) matched, list reports 80, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
 [DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA13976, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#6)
-[DEBUG] [Folders] Options for PPSA17943: it is in PlayStation 5, offering Remove
 [DEBUG] [RNPS] [nexHEN] folders library getTotalCount(5) for the folder -> {"ctxId":5,"totalCount":19} (#4)
 [DEBUG] [RNPS] [nexHEN] folders library scan of context 5: count result {"ctxId":5,"totalCount":3}, reading 3 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#13)
 [DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 0 of 3 row(s) matched, list reports 3, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","un
 [DEBUG] [RNPS] [nexHEN] folders library [2/2] ifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId CUSA47891, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#7)
 [DEBUG] [RNPS] [nexHEN] folders library getTotalCount(5) for the folder -> {"ctxId":5,"totalCount":0} (#5)
 [DEBUG] [RNPS] [nexHEN] folders library scan of context 5: count result {"ctxId":5,"totalCount":27}, reading 27 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#17)
+[DEBUG] [Folders] Options for PPSA33221: it is in PlayStation 5, offering Remove
 [DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 0 of 27 row(s) matched, list reports 27, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","
 [DEBUG] [RNPS] [nexHEN] folders library [2/2] unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA19789, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#9)
 [DEBUG] [RNPS] [nexHEN] folders library scan of context 5: count result {"ctxId":5,"totalCount":53}, reading 53 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#19)
-[DEBUG] [Folders] Options for PPSA33221: it is in PlayStation 5, offering Remove
 [DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 53 row(s) matched, list reports 53, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
 [DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA13976, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#10)
 [DEBUG] [RNPS] [nexHEN] folders library getTotalCount(5) for the folder -> {"ctxId":5,"totalCount":19} (#8)
 [DEBUG] [RNPS] [nexHEN] folders library scan of context 4: count result {"ctxId":4,"totalCount":83}, reading 83 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#21)
+[DEBUG] [Folders] Options for PPSA31544: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA17168: it is in PlayStation 5, offering Remove
 [DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 83 row(s) matched, list reports 83, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
-[DEBUG] [RNPS] [nexHEN] folders home watching after 5000 ms: 782 module(s) in the cache, load hook off; Database=448; useTileOptionsMenu=739; BROKEN_HUB_URI=283; useHubViewer=563; findSelectedExperienceId=100; useSpaceFocus=978; list true, image true, options true, viewer true, space focus true, 1 row setter(s) (#2)
 [DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA16749, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#11)
 [DEBUG] [RNPS] [nexHEN] folders library [1/2] getItems(4; ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","u...(510 chars); 15; 15) for the folder -> 4 item(s), first titleId PPSA13976, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,a
 [DEBUG] [RNPS] [nexHEN] folders library [2/2] ppContentType,appDrmType,spaceType,isInstalled, result keys ctxId,offset,items (#3)
-[DEBUG] [Folders] Options for PPSA31544: it is in PlayStation 5, offering Remove
-[DEBUG] [Folders] Options for PPSA17168: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders home watching after 5000 ms: 782 module(s) in the cache, load hook off; Database=448; useTileOptionsMenu=739; BROKEN_HUB_URI=283; useHubViewer=563; findSelectedExperienceId=100; useSpaceFocus=978; list true, image true, options true, viewer true, space focus true, 1 row setter(s) (#2)
 [DEBUG] [Folders] Options for PPSA21704: it is in PlayStation 5, offering Remove
 [DEBUG] [Folders] Options for PPSA01864: it is in PlayStation 5, offering Remove
 [DEBUG] [Folders] Options for PPSA15595: it is in PlayStation 5, offering Remove
@@ -289,77 +290,109 @@
 [INFO] [PFM Video] scan 1: opening video directory
 [INFO] [PFM Video] scan 2: opendir result=0
 [INFO] [PFM Video] scan: find_video returned=0 path=(none)
-[INFO] [PFM Video] scan: calling find_video
-[INFO] [PFM Video] scan 1: opening video directory
-[INFO] [PFM Video] scan 2: opendir result=0
-[INFO] [PFM Video] scan: find_video returned=0 path=(none)
-[INFO] [PFM Video] scan: calling find_video
-[INFO] [PFM Video] scan 1: opening video directory
-[INFO] [PFM Video] scan 2: opendir result=0
-[INFO] [PFM Video] scan: find_video returned=0 path=(none)
-[INFO] [PFM Video] scan: calling find_video
-[INFO] [PFM Video] scan 1: opening video directory
-[INFO] [PFM Video] scan 2: opendir result=0
-[INFO] [PFM Video] scan: find_video returned=0 path=(none)
-[INFO] [PFM Video] scan: calling find_video
-[INFO] [PFM Video] scan 1: opening video directory
-[INFO] [PFM Video] scan 2: opendir result=0
-[INFO] [PFM Video] scan: find_video returned=0 path=(none)
-[INFO] [PFM Video] scan: calling find_video
-[INFO] [PFM Video] scan 1: opening video directory
-[INFO] [PFM Video] scan 2: opendir result=0
-[INFO] [PFM Video] scan: find_video returned=0 path=(none)
-[INFO] [PFM Video] scan: calling find_video
-[INFO] [PFM Video] scan 1: opening video directory
-[INFO] [PFM Video] scan 2: opendir result=0
-[INFO] [PFM Video] scan: find_video returned=0 path=(none)
-[DEBUG] [RNPS] [nexHEN] folders home tile list asked for "media" (#50)
-[INFO] [PFM Video] scan: calling find_video
-[INFO] [PFM Video] scan 1: opening video directory
-[INFO] [PFM Video] scan 2: opendir result=0
-[INFO] [PFM Video] scan: find_video returned=0 path=(none)
-[DEBUG] [RNPS] [nexHEN] folders home folder titles drawn without a platform tag (#150)
-[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_concepticoninfo set, context 2, 1 tracked (#2)
 [DEBUG] [RNPS] [nexHEN] folders library element query params {"space":"game","nexhenFolder":"PlayStation 5"} (#3)
 [DEBUG] [RNPS] [nexHEN] folders library provider query params {"space":"game","nexhenFolder":"PlayStation 5"} (#3)
+[DEBUG] [RNPS] [nexHEN] folders home folder titles drawn without a platform tag (#150)
+[DEBUG] [RNPS] [nexHEN] folders library options menu element for PPSA29920
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo set, context 6, 2 tracked
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(8; {"userId":273264374,"filterType":"visible"}; [{"columnType":"lastAccessDate","ordering":"descend"}])
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 8, 2 tracked (#2)
+[DEBUG] [RNPS] [nexHEN] folders library options menu element for PPSA14002
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo set, context 9, 3 tracked (#3)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(11; {"userId":273264374,"filterType":"visible"}; [{"columnType":"lastAccessDate","ordering":"descend"}])
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 11, 3 tracked (#4)
+[DEBUG] [RNPS] [nexHEN] folders library options menu element for PPSA17168
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo set, context 12, 4 tracked (#5)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(14; {"userId":273264374,"filterType":"visible"}; [{"columnType":"lastAccessDate","ordering":"descend"}])
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 14, 4 tracked (#6)
+[DEBUG] [RNPS] [nexHEN] folders library options menu element for PPSA31544
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo set, context 15, 5 tracked (#7)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(17; {"userId":273264374,"filterType":"visible"}; [{"columnType":"lastAccessDate","ordering":"descend"}])
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 17, 5 tracked (#8)
+[DEBUG] [RNPS] [nexHEN] folders library options menu element for PPSA17221
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo set, context 18, 6 tracked (#9)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(20; {"userId":273264374,"filterType":"visible"}; [{"columnType":"lastAccessDate","ordering":"descend"}])
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 20, 6 tracked (#10)
+[DEBUG] [RNPS] [nexHEN] folders library options menu element for PPSA13976
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo set, context 21, 7 tracked (#11)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(23; {"userId":273264374,"filterType":"visible"}; [{"columnType":"lastAccessDate","ordering":"descend"}])
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 23, 7 tracked (#12)
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_concepticoninfo cleared (null), context 24, 7 tracked (#2)
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_concepticoninfo set, context 2, 7 tracked (#3)
+[INFO] [PFM Video] scan: calling find_video
+[INFO] [PFM Video] scan 1: opening video directory
+[INFO] [PFM Video] scan 2: opendir result=0
+[INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[DEBUG] [Folders] Updating instance 2: it has version 1, the list is at 1, running app PPSA13976|game|nopsn|0 (changed)
+[DEBUG] [RNPS] [nexHEN] folders library running title now PPSA13976, folder true
+[DEBUG] [RNPS] [nexHEN] folders library refreshing 7 list(s), folder PlayStation 5
+[DEBUG] [RNPS] Folder sync script ran in the library (659 bytes)
+[DEBUG] [Folders] Updating instance 1: it has version 1, the list is at 1, running app PPSA13976|game|nopsn|0 (changed)
+[DEBUG] [RNPS] Folder sync script ran in the home screen (659 bytes)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(26; {"userId":273264374,"filterType":"visible"}; [{"columnType":"lastAccessDate","ordering":"descend"}])
+[DEBUG] [RNPS] [nexHEN] folders home asked for 91 more tile(s) so titles past the row can take the place of folder members, got {"game":71,"media":0} (#3)
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 26, 7 tracked (#13)
+[DEBUG] [RNPS] [nexHEN] folders home [1/2] folder tile nexhen-folder-5 'PlayStation 5' with 19 member(s) in the row, copied from PPSA13976 (hub "pshome:gamehub?titleId=PPSA13976", link "psgm:play?id=PPSA13976"), icon "/user/data/PS5 Folder Manager/folders/PlayStation_5.png?ts=1", opens pslibraryhub:main?space=game&nexhenFolder=PlayStation%205, tile keys bgImagePath,bgMusicPath,conceptId,conceptLastPlayedDate,experienceN
+[DEBUG] [RNPS] [nexHEN] folders library refreshing 7 list(s), folder PlayStation 5 (#2)
+[DEBUG] [RNPS] [nexHEN] folders home [2/2] ame,fallbackIconPath,hubUri,iconPath,id,linkUri,localConceptId,pinnedStatus,spaceId,titleId (#3)
+[DEBUG] [RNPS] [nexHEN] folders home [1/2] folder tile nexhen-folder-0 'PlayStation VR2' with 24 member(s) in the row, copied from PPSA19789 (hub "pshome:gamehub?titleId=PPSA19789", link "psgm:play?id=PPSA19789"), icon "/user/data/PS5 Folder Manager/folders/PlayStation_VR2.png?ts=1", opens pslibraryhub:main?space=game&nexhenFolder=PlayStation%20VR2, tile keys bgImagePath,bgMusicPath,conceptId,conceptLastPlayedDate,exper
+[DEBUG] [RNPS] [nexHEN] folders home [2/2] ienceName,fallbackIconPath,hubUri,iconPath,id,linkUri,localConceptId,pinnedStatus,spaceId,titleId (#3)
+[DEBUG] [RNPS] [nexHEN] folders home [1/2] folder tile nexhen-folder-4 'PC5' with 6 member(s) in the row, copied from PPSA99704 (hub "pshome:gamehub?titleId=PPSA99704", link "psgm:play?id=PPSA99704"), icon "/user/data/PS5 Folder Manager/folders/PC5.png?ts=1", opens pslibraryhub:main?space=game&nexhenFolder=PC5, tile keys bgImagePath,bgMusicPath,conceptId,conceptLastPlayedDate,experienceName,fallbackIconPath,hubUri,iconP
+[DEBUG] [RNPS] [nexHEN] folders home [2/2] ath,id,linkUri,localConceptId,pinnedStatus,spaceId,titleId (#3)
+[DEBUG] [RNPS] [nexHEN] folders home [1/2] folder tile nexhen-folder-3 'PCVR' with 6 member(s) in the row, copied from FAKE79001 (hub "pshome:gamehub?titleId=FAKE79001", link "psgm:play?id=FAKE79001"), icon "/user/data/PS5 Folder Manager/folders/PCVR.png?ts=1", opens pslibraryhub:main?space=game&nexhenFolder=PCVR, tile keys bgImagePath,bgMusicPath,conceptId,conceptLastPlayedDate,experienceName,fallbackIconPath,hubUri,ic
+[DEBUG] [RNPS] [nexHEN] folders home [2/2] onPath,id,linkUri,localConceptId,pinnedStatus,spaceId,titleId (#3)
+[DEBUG] [RNPS] [nexHEN] folders home focus kept on folder nexhen-folder-5 while its row was rewritten (#2)
+[DEBUG] [RNPS] [nexHEN] folders home [1/2] folder tile nexhen-folder-media-6 'Homebrew' with 9 member(s) in the row, copied from PPSA99177 (hub "psmediahub:main?titleId=PPSA99177", link "psgm:play?id=PPSA99177"), icon "/user/data/PS5 Folder Manager/folders/Homebrew.png?ts=1", opens pslibraryhub:main?space=media&nexhenFolder=Homebrew, tile keys bgImagePath,bgMusicPath,conceptId,conceptLastPlayedDate,experienceName,fallba
+[DEBUG] [RNPS] [nexHEN] folders home [2/2] ckIconPath,hubUri,iconPath,id,linkUri,localConceptId,pinnedStatus,spaceId,titleId (#3)
+[DEBUG] [RNPS] [nexHEN] folders home tile list asked for "game" (#150)
+[INFO] [PFM Video] scan: calling find_video
+[INFO] [PFM Video] scan 1: opening video directory
+[INFO] [PFM Video] scan 2: opendir result=0
+[INFO] [PFM Video] scan: find_video returned=0 path=(none)
 [WARN] [HomeUI] Hermes bundle is missing the strings the top-nav button is built from, leaving it stock
-[INFO] [Settings] Patched the Settings bundle: icon 1, target 1, label 1, version 1
-[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_concepticoninfo set, context 2, 1 tracked (#3)
-[DEBUG] [Folders] Bundle /system_ex/rnps/apps/NPXS40008/application.ps.bundle ran in rnps-settings (NPXS40008) [fca639af-5a43-4710-ad72-873d647bc338]: not a folder app
+[DEBUG] [Folders] Bundle /system_ex/rnps/apps/NPXS40036/application.ps.bundle ran in rnps-action-cards (NPXS40036) [3787d675-3275-4cd8-9201-804a7b0750b9]: not a folder app
 [INFO] [PFM Video] scan: calling find_video
 [INFO] [PFM Video] scan 1: opening video directory
 [INFO] [PFM Video] scan 2: opendir result=0
 [INFO] [PFM Video] scan: find_video returned=0 path=(none)
-[INFO] [PFM Video] scan: calling find_video
-[INFO] [PFM Video] scan 1: opening video directory
-[INFO] [PFM Video] scan 2: opendir result=0
-[INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[DEBUG] [Folders] Updating instance 1: it has version 1, the list is at 1, running app |game|nopsn|0 (changed)
+[DEBUG] [RNPS] Folder sync script ran in the home screen (650 bytes)
+[DEBUG] [RNPS] [nexHEN] folders home folder titles drawn without a platform tag (#200)
+[DEBUG] [Folders] Updating instance 2: it has version 1, the list is at 1, running app |game|nopsn|0 (changed)
+[DEBUG] [RNPS] [nexHEN] folders library running title now <none>, folder true
+[DEBUG] [RNPS] [nexHEN] folders library refreshing 7 list(s), folder PlayStation 5 (#3)
+[DEBUG] [RNPS] Folder sync script ran in the library (650 bytes)
+[DEBUG] [RNPS] [nexHEN] folders home focus kept on folder nexhen-folder-5 while its row was rewritten (#3)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(28; {"userId":273264374,"filterType":"visible"}; [{"columnType":"lastAccessDate","ordering":"descend"}])
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 28, 7 tracked (#14)
 [DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(4; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(198 chars); null) (#2)
 [DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 83 row(s) matched, list reports 83, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
+[DEBUG] [RNPS] [nexHEN] folders home tile list asked for "game" (#200)
 [DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA13976, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#12)
 [DEBUG] [RNPS] [nexHEN] folders library getTotalCount(4) for the folder -> {"ctxId":4,"totalCount":19} (#9)
 [DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(4; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(198 chars); [{"fieldName":"title","ordering":"ascend"}]) (#2)
-[DEBUG] [RNPS] [nexHEN] folders home asked for 91 more tile(s) so titles past the row can take the place of folder members, got {"game":71,"media":0} (#3)
 [DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 83 row(s) matched, list reports 83, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
 [DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA16749, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#13)
-[DEBUG] [RNPS] [nexHEN] folders library [1/2] getItems(4; ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","u...(510 chars); 0; 15) for the folder -> 15 item(s), first titleId PPSA29920, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,a
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] getItems(4; ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","u...(510 chars); 5; 15) for the folder -> 14 item(s), first titleId PPSA31544, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,a
 [DEBUG] [RNPS] [nexHEN] folders library [2/2] ppContentType,appDrmType,spaceType,isInstalled, result keys ctxId,offset,items (#4)
 [DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(5; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(227 chars); undefined) (#3)
 [DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(5; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(221 chars); undefined) (#3)
 [DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(5; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(223 chars); undefined) (#2)
-[DEBUG] [Folders] Options for PPSA29920: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 6, 6 tracked (#15)
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 9, 5 tracked (#16)
+[DEBUG] [Folders] Options for PPSA31544: it is in PlayStation 5, offering Remove
 [DEBUG] [RNPS] [nexHEN] folders library scan of context 5: count result {"ctxId":5,"totalCount":80}, reading 80 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#27)
-[DEBUG] [Folders] Options for PPSA14002: it is in PlayStation 5, offering Remove
-[DEBUG] [Folders] Options for PPSA26528: it is in PlayStation 5, offering Remove
-[DEBUG] [Folders] Options for PPSA17943: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA17168: it is in PlayStation 5, offering Remove
 [DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 80 row(s) matched, list reports 80, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
+[DEBUG] [Folders] Options for PPSA21704: it is in PlayStation 5, offering Remove
 [DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA13976, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#14)
+[DEBUG] [Folders] Options for PPSA01864: it is in PlayStation 5, offering Remove
 [DEBUG] [RNPS] [nexHEN] folders library getTotalCount(5) for the folder -> {"ctxId":5,"totalCount":19} (#10)
+[DEBUG] [Folders] Options for PPSA15595: it is in PlayStation 5, offering Remove
 [DEBUG] [RNPS] [nexHEN] folders library scan of context 5: count result {"ctxId":5,"totalCount":3}, reading 3 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#29)
 [DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 0 of 3 row(s) matched, list reports 3, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","un
 [DEBUG] [RNPS] [nexHEN] folders library [2/2] ifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId CUSA47891, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#15)
 [DEBUG] [RNPS] [nexHEN] folders library getTotalCount(5) for the folder -> {"ctxId":5,"totalCount":0} (#11)
-[DEBUG] [Folders] Options for PPSA33221: it is in PlayStation 5, offering Remove
 [DEBUG] [RNPS] [nexHEN] folders library scan of context 5: count result {"ctxId":5,"totalCount":27}, reading 27 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#33)
 [DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 0 of 27 row(s) matched, list reports 27, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","
 [DEBUG] [RNPS] [nexHEN] folders library [2/2] unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA19789, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#17)
@@ -368,18 +401,220 @@
 [DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA13976, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#18)
 [DEBUG] [RNPS] [nexHEN] folders library getTotalCount(5) for the folder -> {"ctxId":5,"totalCount":19} (#14)
 [DEBUG] [RNPS] [nexHEN] folders library scan of context 4: count result {"ctxId":4,"totalCount":83}, reading 83 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#37)
+[DEBUG] [Folders] Options for PPSA17221: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA16064: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 83 row(s) matched, list reports 83, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
+[DEBUG] [Folders] Options for PPSA04813: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA16749, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#19)
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] getItems(4; ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","u...(510 chars); 0; 15) for the folder -> 15 item(s), first titleId PPSA29920, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,a
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] ppContentType,appDrmType,spaceType,isInstalled, result keys ctxId,offset,items (#5)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(4; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(198 chars); null) (#3)
+[DEBUG] [Folders] Options for PPSA29920: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA14002: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo set, context 29, 6 tracked (#17)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(31; {"userId":273264374,"filterType":"visible"}; [{"columnType":"lastAccessDate","ordering":"descend"}])
+[DEBUG] [Folders] Options for PPSA26528: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo set, context 32, 7 tracked (#18)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(34; {"userId":273264374,"filterType":"visible"}; [{"columnType":"lastAccessDate","ordering":"descend"}])
+[DEBUG] [Folders] Options for PPSA17943: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA33221: it is in PlayStation 5, offering Remove
 [DEBUG] [Folders] Options for PPSA31544: it is in PlayStation 5, offering Remove
 [DEBUG] [Folders] Options for PPSA17168: it is in PlayStation 5, offering Remove
-[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 83 row(s) matched, list reports 83, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
 [DEBUG] [Folders] Options for PPSA21704: it is in PlayStation 5, offering Remove
-[DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA16749, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#19)
-[DEBUG] [RNPS] [nexHEN] folders library [1/2] getItems(4; ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","u...(510 chars); 15; 15) for the folder -> 4 item(s), first titleId PPSA13976, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,a
-[DEBUG] [RNPS] [nexHEN] folders library [2/2] ppContentType,appDrmType,spaceType,isInstalled, result keys ctxId,offset,items (#5)
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 83 row(s) matched, list reports 83, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA13976, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#20)
+[DEBUG] [RNPS] [nexHEN] folders library getTotalCount(4) for the folder -> {"ctxId":4,"totalCount":19} (#15)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(4; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(198 chars); [{"fieldName":"title","ordering":"ascend"}]) (#3)
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 34, 7 tracked (#19)
 [DEBUG] [Folders] Options for PPSA01864: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 31, 7 tracked (#20)
+[DEBUG] [Folders] Options for PPSA15595: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA17221: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 83 row(s) matched, list reports 83, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA16749, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#21)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(5; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(223 chars); undefined) (#3)
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 21, 6 tracked (#21)
+[DEBUG] [Folders] Options for PPSA29920: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library scan of context 5: count result {"ctxId":5,"totalCount":80}, reading 80 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#43)
+[DEBUG] [Folders] Options for PPSA14002: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA26528: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA17943: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA33221: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 80 row(s) matched, list reports 80, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA13976, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#22)
+[DEBUG] [RNPS] [nexHEN] folders library getTotalCount(5) for the folder -> {"ctxId":5,"totalCount":19} (#16)
+[DEBUG] [RNPS] [nexHEN] folders library scan of context 5: count result {"ctxId":5,"totalCount":3}, reading 3 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#45)
+[DEBUG] [Folders] Options for PPSA31544: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 0 of 3 row(s) matched, list reports 3, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","un
+[DEBUG] [Folders] Options for PPSA17168: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] ifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId CUSA47891, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#23)
+[DEBUG] [RNPS] [nexHEN] folders library getTotalCount(5) for the folder -> {"ctxId":5,"totalCount":0} (#17)
+[DEBUG] [RNPS] [nexHEN] folders library scan of context 5: count result {"ctxId":5,"totalCount":27}, reading 27 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#49)
+[DEBUG] [RNPS] [nexHEN] folders library scan of context 5: count result {"ctxId":5,"totalCount":27}, reading 27 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#50)
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 0 of 27 row(s) matched, list reports 27, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA19789, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#25)
+[DEBUG] [RNPS] [nexHEN] folders library scan of context 5: count result {"ctxId":5,"totalCount":53}, reading 53 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#51)
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 53 row(s) matched, list reports 53, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA13976, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#26)
+[DEBUG] [RNPS] [nexHEN] folders library getTotalCount(5) for the folder -> {"ctxId":5,"totalCount":19} (#20)
+[DEBUG] [RNPS] [nexHEN] folders library scan of context 4: count result {"ctxId":4,"totalCount":83}, reading 83 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#53)
+[DEBUG] [Folders] Options for PPSA21704: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA01864: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 83 row(s) matched, list reports 83, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
+[DEBUG] [Folders] Options for PPSA15595: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA16749, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#27)
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] getItems(4; ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","u...(510 chars); 15; 15) for the folder -> 4 item(s), first titleId PPSA13976, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,a
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] ppContentType,appDrmType,spaceType,isInstalled, result keys ctxId,offset,items (#7)
+[DEBUG] [Folders] Options for PPSA17221: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA16064: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA04813: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA01528: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA34056: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA13976: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA18054: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo set, context 35, 7 tracked (#22)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(37; {"userId":273264374,"filterType":"visible"}; [{"columnType":"lastAccessDate","ordering":"descend"}])
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 37, 7 tracked (#23)
+[DEBUG] [Folders] Options for PPSA28000: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA04021: it is in PlayStation 5, offering Remove
 [INFO] [PFM Video] scan: calling find_video
 [INFO] [PFM Video] scan 1: opening video directory
 [INFO] [PFM Video] scan 2: opendir result=0
 [INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[DEBUG] [RNPS] [nexHEN] folders library element query params {"space":"game","nexhenFolder":"PlayStation VR2"} (#8)
+[DEBUG] [RNPS] [nexHEN] folders library showing PlayStation VR2 (24 title(s)) in game, from element
+[DEBUG] [RNPS] [nexHEN] folders library PlayStation VR2 wants PPSA06448,PPSA19589,PPSA17162,PPSA16749,PPSA13545,PPSA15035,PPSA13339,PPSA10635,PPSA17014,PPSA01316,PPSA16387,PPSA05666,PPSA13416,PPSA27338,PPSA19383,PPSA19789,PPSA14218,PPSA04962,FAKE79007,PPSA17019,PPSA13640,CUSA47891,CUSA15089,CUSA04145 (#2)
+[DEBUG] [RNPS] [nexHEN] folders library provider query params {"space":"game","nexhenFolder":"PlayStation VR2"} (#8)
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 1, 7 tracked (#24)
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 3, 7 tracked (#25)
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_concepticoninfo cleared (null), context 2, 6 tracked (#6)
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 4, 6 tracked (#26)
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 5, 6 tracked (#27)
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 29, 5 tracked (#28)
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 32, 4 tracked (#29)
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 15, 3 tracked (#30)
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 12, 2 tracked (#31)
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 18, 1 tracked (#32)
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 35, 0 tracked (#33)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(38; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(198 chars); [{"fieldName":"title","ordering":"ascend"}])
+[DEBUG] [RNPS] [nexHEN] folders library list mode folder|PlayStation VR2, sort <none> (#28)
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_concepticoninfo set, context 39, 1 tracked (#7)
+[DEBUG] [RNPS] [nexHEN] folders library scan of context 38: count result {"ctxId":38,"totalCount":83}, reading 83 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#55)
+[DEBUG] [RNPS] [nexHEN] folders library [1/3] PlayStation VR2: 24 of 83 row(s) matched, list reports 83, wanted PPSA06448,PPSA19589,PPSA17162,PPSA16749,PPSA13545,PPSA15035,PPSA13339,PPSA10635,PPSA17014,PPSA01316,PPSA16387,PPSA05666,PPSA13416,PPSA27338,PPSA19383,PPSA19789,PPSA14218,PPSA04962,FAKE79007,PPSA17019,PPSA13640,CUSA47891,CUSA15089,CUSA04145, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWith
+[DEBUG] [RNPS] [nexHEN] folders library [2/3] Ts","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA16749, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceT
+[DEBUG] [RNPS] [nexHEN] folders library [3/3] ype,isInstalled
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] getItems(38; ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","u...(510 chars); 0; 15) for the folder -> 15 item(s), first titleId PPSA06448, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] appContentType,appDrmType,spaceType,isInstalled, result keys ctxId,offset,items (#8)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(38; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(198 chars); null)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(38; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(240 chars); null)
+[DEBUG] [RNPS] [nexHEN] folders library [1/3] PlayStation VR2: 24 of 83 row(s) matched, list reports 83, wanted PPSA06448,PPSA19589,PPSA17162,PPSA16749,PPSA13545,PPSA15035,PPSA13339,PPSA10635,PPSA17014,PPSA01316,PPSA16387,PPSA05666,PPSA13416,PPSA27338,PPSA19383,PPSA19789,PPSA14218,PPSA04962,FAKE79007,PPSA17019,PPSA13640,CUSA47891,CUSA15089,CUSA04145, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWith
+[DEBUG] [RNPS] [nexHEN] folders library [2/3] Ts","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA13976, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceT
+[DEBUG] [RNPS] [nexHEN] folders library [3/3] ype,isInstalled (#2)
+[DEBUG] [RNPS] [nexHEN] folders library getTotalCount(38) for the folder -> {"ctxId":38,"totalCount":24} (#21)
+[DEBUG] [RNPS] [nexHEN] folders library scan of context 38: count result {"ctxId":38,"totalCount":0}, reading 0 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#59)
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation VR2: 0 of 0 row(s) matched, list reports 0, wanted PPSA06448,PPSA19589,PPSA17162,PPSA16749,PPSA13545,PPSA15035,PPSA13339,PPSA10635,PPSA17014,PPSA01316,PPSA16387,PPSA05666,PPSA13416,PPSA27338,PPSA19383,PPSA19789,PPSA14218,PPSA04962,FAKE79007,PPSA17019,PPSA13640,CUSA47891,CUSA15089,CUSA04145, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs"
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] ,"deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row none (#3)
+[DEBUG] [RNPS] [nexHEN] folders library getTotalCount(38) for the folder -> {"ctxId":38,"totalCount":0} (#22)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(40; {"userId":273264374}; [])
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(41; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(198 chars); null)
+[DEBUG] [Folders] Options for PPSA06448: it is in PlayStation VR2, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library scan of context 41: count result {"ctxId":41,"totalCount":83}, reading 83 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#61)
+[DEBUG] [Folders] Options for PPSA19589: it is in PlayStation VR2, offering Remove
+[DEBUG] [Folders] Options for PPSA17162: it is in PlayStation VR2, offering Remove
+[DEBUG] [Folders] Options for PPSA16749: it is in PlayStation VR2, offering Remove
+[DEBUG] [Folders] Options for PPSA13545: it is in PlayStation VR2, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library [1/3] PlayStation VR2: 24 of 83 row(s) matched, list reports 83, wanted PPSA06448,PPSA19589,PPSA17162,PPSA16749,PPSA13545,PPSA15035,PPSA13339,PPSA10635,PPSA17014,PPSA01316,PPSA16387,PPSA05666,PPSA13416,PPSA27338,PPSA19383,PPSA19789,PPSA14218,PPSA04962,FAKE79007,PPSA17019,PPSA13640,CUSA47891,CUSA15089,CUSA04145, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWith
+[DEBUG] [RNPS] [nexHEN] folders home folder titles drawn without a platform tag (#250)
+[DEBUG] [RNPS] [nexHEN] folders library [2/3] Ts","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA13976, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceT
+[DEBUG] [RNPS] [nexHEN] folders library [3/3] ype,isInstalled (#4)
+[DEBUG] [RNPS] [nexHEN] folders library getTotalCount(41) for the folder -> {"ctxId":41,"totalCount":24} (#23)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(41; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(198 chars); [{"fieldName":"title","ordering":"ascend"}])
+[DEBUG] [Folders] Options for PPSA15035: it is in PlayStation VR2, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library element query params {"space":"game","nexhenFolder":"PlayStation 5"} (#10)
+[DEBUG] [RNPS] [nexHEN] folders library showing PlayStation 5 (19 title(s)) in game, from element
+[DEBUG] [RNPS] [nexHEN] folders library PlayStation 5 wants PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021 (#3)
+[DEBUG] [Folders] Options for PPSA13339: it is in PlayStation VR2, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library provider query params {"space":"game","nexhenFolder":"PlayStation 5"} (#10)
+[DEBUG] [Folders] Options for PPSA10635: it is in PlayStation VR2, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 38, 1 tracked (#34)
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 40, 1 tracked (#35)
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_concepticoninfo cleared (null), context 39, 0 tracked (#8)
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_iconinfo cleared (null), context 41, 0 tracked (#36)
+[DEBUG] [RNPS] [nexHEN] folders library [1/3] PlayStation VR2: 24 of 83 row(s) matched, list reports 83, wanted PPSA06448,PPSA19589,PPSA17162,PPSA16749,PPSA13545,PPSA15035,PPSA13339,PPSA10635,PPSA17014,PPSA01316,PPSA16387,PPSA05666,PPSA13416,PPSA27338,PPSA19383,PPSA19789,PPSA14218,PPSA04962,FAKE79007,PPSA17019,PPSA13640,CUSA47891,CUSA15089,CUSA04145, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWith
+[DEBUG] [RNPS] [nexHEN] folders library [2/3] Ts","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA16749, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceT
+[DEBUG] [RNPS] [nexHEN] folders library [3/3] ype,isInstalled (#5)
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] getItems(41; ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","u...(510 chars); 0; 15) for the folder -> 15 item(s), first titleId PPSA06448, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] appContentType,appDrmType,spaceType,isInstalled, result keys ctxId,offset,items (#9)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(42; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(198 chars); [{"fieldName":"title","ordering":"ascend"}])
+[DEBUG] [RNPS] [nexHEN] folders library list mode folder|PlayStation 5, sort <none> (#33)
+[DEBUG] [RNPS] [nexHEN] folders library listener for tbl_concepticoninfo set, context 43, 1 tracked (#9)
+[DEBUG] [RNPS] [nexHEN] folders library scan of context 42: count result {"ctxId":42,"totalCount":83}, reading 83 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#65)
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] getItems(42; ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","u...(510 chars); 0; 15) for the folder -> 15 item(s), first titleId PPSA29920, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] appContentType,appDrmType,spaceType,isInstalled, result keys ctxId,offset,items (#10)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(42; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(198 chars); null)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(42; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(240 chars); null)
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 83 row(s) matched, list reports 83, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA13976, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#29)
+[DEBUG] [RNPS] [nexHEN] folders library getTotalCount(42) for the folder -> {"ctxId":42,"totalCount":19} (#24)
+[DEBUG] [RNPS] [nexHEN] folders library scan of context 42: count result {"ctxId":42,"totalCount":0}, reading 0 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#69)
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 0 of 0 row(s) matched, list reports 0, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","un
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] ifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row none (#30)
+[DEBUG] [RNPS] [nexHEN] folders library getTotalCount(42) for the folder -> {"ctxId":42,"totalCount":0} (#25)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(44; {"userId":273264374}; [])
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(45; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(198 chars); null)
+[DEBUG] [RNPS] [nexHEN] folders library scan of context 45: count result {"ctxId":45,"totalCount":83}, reading 83 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#71)
+[DEBUG] [Folders] Options for PPSA29920: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA14002: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA26528: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA17943: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA33221: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 83 row(s) matched, list reports 83, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA13976, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#31)
+[DEBUG] [RNPS] [nexHEN] folders library getTotalCount(45) for the folder -> {"ctxId":45,"totalCount":19} (#26)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(45; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(198 chars); [{"fieldName":"title","ordering":"ascend"}])
+[DEBUG] [Folders] Options for PPSA31544: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA17168: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA21704: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA01864: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA15595: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 83 row(s) matched, list reports 83, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA16749, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#32)
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] getItems(45; ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","u...(510 chars); 0; 15) for the folder -> 15 item(s), first titleId PPSA29920, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] appContentType,appDrmType,spaceType,isInstalled, result keys ctxId,offset,items (#11)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(46; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(227 chars); undefined)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(46; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(227 chars); undefined) (#2)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(46; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(221 chars); undefined)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(46; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(221 chars); undefined) (#2)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(46; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(223 chars); undefined)
+[DEBUG] [Folders] Options for PPSA29920: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library scan of context 46: count result {"ctxId":46,"totalCount":80}, reading 80 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#75)
+[DEBUG] [Folders] Options for PPSA14002: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA26528: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 80 row(s) matched, list reports 80, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
+[DEBUG] [Folders] Options for PPSA17943: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA13976, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#33)
+[DEBUG] [RNPS] [nexHEN] folders library getTotalCount(46) for the folder -> {"ctxId":46,"totalCount":19} (#27)
+[DEBUG] [RNPS] [nexHEN] folders library scan of context 46: count result {"ctxId":46,"totalCount":3}, reading 3 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#77)
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 0 of 3 row(s) matched, list reports 3, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","un
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] ifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId CUSA47891, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#34)
+[DEBUG] [RNPS] [nexHEN] folders library getTotalCount(46) for the folder -> {"ctxId":46,"totalCount":0} (#28)
+[DEBUG] [RNPS] [nexHEN] folders library scan of context 46: count result {"ctxId":46,"totalCount":27}, reading 27 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#81)
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 0 of 27 row(s) matched, list reports 27, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA19789, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#36)
+[DEBUG] [RNPS] [nexHEN] folders library scan of context 46: count result {"ctxId":46,"totalCount":53}, reading 53 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#83)
+[DEBUG] [Folders] Options for PPSA33221: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 53 row(s) matched, list reports 53, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA13976, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#37)
+[DEBUG] [RNPS] [nexHEN] folders library getTotalCount(46) for the folder -> {"ctxId":46,"totalCount":19} (#31)
+[DEBUG] [RNPS] [nexHEN] folders library scan of context 45: count result {"ctxId":45,"totalCount":83}, reading 83 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#85)
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 83 row(s) matched, list reports 83, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA16749, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#38)
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] getItems(45; ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","u...(510 chars); 15; 15) for the folder -> 4 item(s), first titleId PPSA13976, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] appContentType,appDrmType,spaceType,isInstalled, result keys ctxId,offset,items (#12)
+[DEBUG] [Folders] Options for PPSA31544: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA17168: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA21704: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA01864: it is in PlayStation 5, offering Remove
 [DEBUG] [Folders] Options for PPSA15595: it is in PlayStation 5, offering Remove
 [DEBUG] [Folders] Options for PPSA17221: it is in PlayStation 5, offering Remove
 [DEBUG] [Folders] Options for PPSA16064: it is in PlayStation 5, offering Remove
@@ -390,10 +625,96 @@
 [DEBUG] [Folders] Options for PPSA18054: it is in PlayStation 5, offering Remove
 [DEBUG] [Folders] Options for PPSA28000: it is in PlayStation 5, offering Remove
 [DEBUG] [Folders] Options for PPSA04021: it is in PlayStation 5, offering Remove
-[DEBUG] [RNPS] [nexHEN] folders title ID label fades when the hub opens
-[DEBUG] [RNPS] [nexHEN] folders home tile list asked for "game" (#150)
+[INFO] [PFM Video] scan: calling find_video
+[INFO] [PFM Video] scan 1: opening video directory
+[INFO] [PFM Video] scan 2: opendir result=0
+[INFO] [PFM Video] scan: find_video returned=0 path=(none)
 [WARN] [HomeUI] Hermes bundle is missing the strings the top-nav button is built from, leaving it stock
-[DEBUG] [Folders] Bundle /system_ex/rnps/apps/NPXS40016/application.ps.bundle ran in monte-carlo (NPXS40016) [5c666a90-d646-4ac9-bf8e-0facbc473d34]: not a folder app
+[INFO] [Settings] Patched the Settings bundle: icon 1, target 1, label 1, version 1
+[DEBUG] [Folders] Bundle /system_ex/rnps/apps/NPXS40008/application.ps.bundle ran in rnps-settings (NPXS40008) [e0d111fe-d659-43d0-9650-c6ddbeb72eb2]: not a folder app
+[INFO] [PFM Video] scan: calling find_video
+[INFO] [PFM Video] scan 1: opening video directory
+[INFO] [PFM Video] scan 2: opendir result=0
+[INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[INFO] [PFM Video] scan: calling find_video
+[INFO] [PFM Video] scan 1: opening video directory
+[INFO] [PFM Video] scan 2: opendir result=0
+[INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[INFO] [PFM Video] scan: calling find_video
+[INFO] [PFM Video] scan 1: opening video directory
+[INFO] [PFM Video] scan 2: opendir result=0
+[INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[INFO] [PFM Video] scan: calling find_video
+[INFO] [PFM Video] scan 1: opening video directory
+[INFO] [PFM Video] scan 2: opendir result=0
+[INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[INFO] [PFM Video] scan: calling find_video
+[INFO] [PFM Video] scan 1: opening video directory
+[INFO] [PFM Video] scan 2: opendir result=0
+[INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[INFO] [PFM Video] scan: calling find_video
+[INFO] [PFM Video] scan 1: opening video directory
+[INFO] [PFM Video] scan 2: opendir result=0
+[INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(45; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(198 chars); null) (#2)
+[DEBUG] [RNPS] [nexHEN] folders home tile list asked for "game" (#250)
+[DEBUG] [RNPS] [nexHEN] folders home folder titles drawn without a platform tag (#300)
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 83 row(s) matched, list reports 83, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA13976, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#39)
+[DEBUG] [RNPS] [nexHEN] folders library getTotalCount(45) for the folder -> {"ctxId":45,"totalCount":19} (#32)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(45; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(198 chars); [{"fieldName":"title","ordering":"ascend"}]) (#2)
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 83 row(s) matched, list reports 83, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA16749, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#40)
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] getItems(45; ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","u...(510 chars); 0; 15) for the folder -> 15 item(s), first titleId PPSA29920, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] appContentType,appDrmType,spaceType,isInstalled, result keys ctxId,offset,items (#13)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(46; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(227 chars); undefined) (#3)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(46; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(221 chars); undefined) (#3)
+[DEBUG] [RNPS] [nexHEN] folders library setSearchCondition(46; {"userId":273264374,"filterTypeDispLocationLibrary":"display","filterTypeDispLocationSpace":"game","filterTypeInstall":"...(223 chars); undefined) (#2)
+[DEBUG] [RNPS] [nexHEN] folders library list mode folder|PlayStation 5, sort <none> (#50)
+[DEBUG] [RNPS] [nexHEN] folders library scan of context 46: count result {"ctxId":46,"totalCount":80}, reading 80 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#91)
+[DEBUG] [Folders] Options for PPSA29920: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA14002: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA26528: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA17943: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 80 row(s) matched, list reports 80, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA13976, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#41)
+[DEBUG] [RNPS] [nexHEN] folders library getTotalCount(46) for the folder -> {"ctxId":46,"totalCount":19} (#33)
+[DEBUG] [Folders] Options for PPSA33221: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library scan of context 46: count result {"ctxId":46,"totalCount":3}, reading 3 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#93)
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 0 of 3 row(s) matched, list reports 3, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","un
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] ifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId CUSA47891, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#42)
+[DEBUG] [RNPS] [nexHEN] folders library getTotalCount(46) for the folder -> {"ctxId":46,"totalCount":0} (#34)
+[DEBUG] [RNPS] [nexHEN] folders library scan of context 46: count result {"ctxId":46,"totalCount":27}, reading 27 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#97)
+[DEBUG] [Folders] Options for PPSA31544: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 0 of 27 row(s) matched, list reports 27, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","
+[DEBUG] [Folders] Options for PPSA17168: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA19789, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#44)
+[DEBUG] [Folders] Options for PPSA21704: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library scan of context 46: count result {"ctxId":46,"totalCount":53}, reading 53 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#99)
+[DEBUG] [RNPS] [nexHEN] folders library scan of context 46: count result {"ctxId":46,"totalCount":53}, reading 53 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#100)
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 53 row(s) matched, list reports 53, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA13976, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#45)
+[DEBUG] [RNPS] [nexHEN] folders library getTotalCount(46) for the folder -> {"ctxId":46,"totalCount":19} (#37)
+[DEBUG] [RNPS] [nexHEN] folders library scan of context 45: count result {"ctxId":45,"totalCount":83}, reading 83 row(s) with fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars) (#101)
+[DEBUG] [Folders] Options for PPSA01864: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] PlayStation 5: 19 of 83 row(s) matched, list reports 83, wanted PPSA29920,PPSA14002,PPSA26528,PPSA17943,PPSA33221,PPSA31544,PPSA17168,PPSA21704,PPSA01864,PPSA15595,PPSA17221,PPSA16064,PPSA04813,PPSA01528,PPSA34056,PPSA13976,PPSA18054,PPSA28000,PPSA04021, fields ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo",
+[DEBUG] [Folders] Options for PPSA15595: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] "unifiedEntitlementInfo","streamEntitlementInfo","platform","betaFlag","appContent...(510 chars), first row titleId PPSA16749, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,appContentType,appDrmType,spaceType,isInstalled (#46)
+[DEBUG] [RNPS] [nexHEN] folders library [1/2] getItems(45; ["titleId","localConceptId","hubAppUri","titleName","icon0PathWithTs","deeplinkUri","contentStatus","entitlementInfo","u...(510 chars); 15; 15) for the folder -> 4 item(s), first titleId PPSA13976, keys titleId,localConceptId,hubAppUri,titleName,icon0PathWithTs,deeplinkUri,contentStatus,entitlementInfo,unifiedEntitlementInfo,streamEntitlementInfo,platform,betaFlag,
+[DEBUG] [RNPS] [nexHEN] folders library [2/2] appContentType,appDrmType,spaceType,isInstalled, result keys ctxId,offset,items (#14)
+[DEBUG] [Folders] Options for PPSA17221: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA16064: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA04813: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA01528: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA34056: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA13976: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA18054: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA28000: it is in PlayStation 5, offering Remove
+[DEBUG] [Folders] Options for PPSA04021: it is in PlayStation 5, offering Remove
+[DEBUG] [RNPS] [nexHEN] folders home tile list asked for "media" (#100)
+[DEBUG] [RNPS] [nexHEN] folders title ID label fades when the hub opens
+[WARN] [HomeUI] Hermes bundle is missing the strings the top-nav button is built from, leaving it stock
+[DEBUG] [Folders] Bundle /system_ex/rnps/apps/NPXS40016/application.ps.bundle ran in monte-carlo (NPXS40016) [76e20adb-59d0-49be-b1a4-5bb45c24e465]: not a folder app
 [INFO] [PFM Video] scan: calling find_video
 [INFO] [PFM Video] scan 1: opening video directory
 [INFO] [PFM Video] scan 2: opendir result=0
