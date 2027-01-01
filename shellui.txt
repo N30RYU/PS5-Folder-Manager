@@ -831,3 +831,120 @@
 [INFO] [PFM Video] scan 8: closing directory
 [INFO] [PFM Video] scan 9: directory closed; candidates=0
 [INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[INFO] [PFM Video] scan: calling find_video
+[INFO] [PFM Video] scan 1: opening video directory
+[INFO] [PFM Video] scan 2: opendir result=201b19d80
+[INFO] [PFM Video] scan 3: allocating candidate list
+[INFO] [PFM Video] scan 4: readdir complete
+[INFO] [PFM Video] scan 8: closing directory
+[INFO] [PFM Video] scan 9: directory closed; candidates=0
+[INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[INFO] [PFM Video] scan: calling find_video
+[INFO] [PFM Video] scan 1: opening video directory
+[INFO] [PFM Video] scan 2: opendir result=201b19680
+[INFO] [PFM Video] scan 3: allocating candidate list
+[INFO] [PFM Video] scan 4: readdir complete
+[INFO] [PFM Video] scan 8: closing directory
+[INFO] [PFM Video] scan 9: directory closed; candidates=0
+[INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[INFO] [PFM Video] scan: calling find_video
+[INFO] [PFM Video] scan 1: opening video directory
+[INFO] [PFM Video] scan 2: opendir result=201b19d80
+[INFO] [PFM Video] scan 3: allocating candidate list
+[INFO] [PFM Video] scan 4: readdir complete
+[INFO] [PFM Video] scan 8: closing directory
+[INFO] [PFM Video] scan 9: directory closed; candidates=0
+[INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[INFO] [PFM Video] scan: calling find_video
+[INFO] [PFM Video] scan 1: opening video directory
+[INFO] [PFM Video] scan 2: opendir result=201b19680
+[INFO] [PFM Video] scan 3: allocating candidate list
+[INFO] [PFM Video] scan 4: readdir complete
+[INFO] [PFM Video] scan 8: closing directory
+[INFO] [PFM Video] scan 9: directory closed; candidates=0
+[INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[INFO] [PFM Video] scan: calling find_video
+[INFO] [PFM Video] scan 1: opening video directory
+[INFO] [PFM Video] scan 2: opendir result=201b19d80
+[INFO] [PFM Video] scan 3: allocating candidate list
+[INFO] [PFM Video] scan 4: readdir complete
+[INFO] [PFM Video] scan 8: closing directory
+[INFO] [PFM Video] scan 9: directory closed; candidates=0
+[INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[INFO] [PFM Video] scan: calling find_video
+[INFO] [PFM Video] scan 1: opening video directory
+[INFO] [PFM Video] scan 2: opendir result=201b19680
+[INFO] [PFM Video] scan 3: allocating candidate list
+[INFO] [PFM Video] scan 4: readdir complete
+[INFO] [PFM Video] scan 8: closing directory
+[INFO] [PFM Video] scan 9: directory closed; candidates=0
+[INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[INFO] [PFM Video] scan: calling find_video
+[INFO] [PFM Video] scan 1: opening video directory
+[INFO] [PFM Video] scan 2: opendir result=201b19b80
+[INFO] [PFM Video] scan 3: allocating candidate list
+[INFO] [PFM Video] scan 4: readdir complete
+[INFO] [PFM Video] scan 8: closing directory
+[INFO] [PFM Video] scan 9: directory closed; candidates=0
+[INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[INFO] [PFM Video] scan: calling find_video
+[INFO] [PFM Video] scan 1: opening video directory
+[INFO] [PFM Video] scan 2: opendir result=201b19a00
+[INFO] [PFM Video] scan 3: allocating candidate list
+[INFO] [PFM Video] scan 4: readdir complete
+[INFO] [PFM Video] scan 8: closing directory
+[INFO] [PFM Video] scan 9: directory closed; candidates=0
+[INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[INFO] [PFM Video] scan: calling find_video
+[INFO] [PFM Video] scan 1: opening video directory
+[INFO] [PFM Video] scan 2: opendir result=201b19b80
+[INFO] [PFM Video] scan 3: allocating candidate list
+[INFO] [PFM Video] scan 4: readdir complete
+[INFO] [PFM Video] scan 8: closing directory
+[INFO] [PFM Video] scan 9: directory closed; candidates=0
+[INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[INFO] [PFM Video] scan: calling find_video
+[INFO] [PFM Video] scan 1: opening video directory
+[INFO] [PFM Video] scan 2: opendir result=201b19a00
+[INFO] [PFM Video] scan 3: allocating candidate list
+[INFO] [PFM Video] scan 4: readdir complete
+[INFO] [PFM Video] scan 8: closing directory
+[INFO] [PFM Video] scan 9: directory closed; candidates=0
+[INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[INFO] [PFM Video] scan: calling find_video
+[INFO] [PFM Video] scan 1: opening video directory
+[INFO] [PFM Video] scan 2: opendir result=201b19b80
+[INFO] [PFM Video] scan 3: allocating candidate list
+[INFO] [PFM Video] scan 4: readdir complete
+[INFO] [PFM Video] scan 8: closing directory
+[INFO] [PFM Video] scan 9: directory closed; candidates=0
+[INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[INFO] [PFM Video] scan: calling find_video
+[INFO] [PFM Video] scan 1: opening video directory
+[INFO] [PFM Video] scan 2: opendir result=201b19a00
+[INFO] [PFM Video] scan 3: allocating candidate list
+[INFO] [PFM Video] scan 4: readdir complete
+[INFO] [PFM Video] scan 8: closing directory
+[INFO] [PFM Video] scan 9: directory closed; candidates=0
+[INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[INFO] [PFM Video] scan: calling find_video
+[INFO] [PFM Video] scan 1: opening video directory
+[INFO] [PFM Video] scan 2: opendir result=201b19b80
+[INFO] [PFM Video] scan 3: allocating candidate list
+[INFO] [PFM Video] scan 4: readdir complete
+[INFO] [PFM Video] scan 8: closing directory
+[INFO] [PFM Video] scan 9: directory closed; candidates=0
+[INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[INFO] [PFM Video] scan: calling find_video
+[INFO] [PFM Video] scan 1: opening video directory
+[INFO] [PFM Video] scan 2: opendir result=201b19a00
+[INFO] [PFM Video] scan 3: allocating candidate list
+[INFO] [PFM Video] scan 4: readdir complete
+[INFO] [PFM Video] scan 8: closing directory
+[INFO] [PFM Video] scan 9: directory closed; candidates=0
+[INFO] [PFM Video] scan: find_video returned=0 path=(none)
+[WARN] [PFM Video] Original LiveShell is active in this ShellUI; PFM video player skipped to avoid two VideoViews
+[DEBUG] [RNPS] [nexHEN] folders home tile list asked for "game" (#150)
+[WARN] [HomeUI] Hermes bundle is missing the strings the top-nav button is built from, leaving it stock
+[INFO] [Settings] Patched the Settings bundle: icon 1, target 1, label 1, version 1
+[DEBUG] [Folders] Bundle /system_ex/rnps/apps/NPXS40008/application.ps.bundle ran in rnps-settings (NPXS40008) [2ca9981d-27d6-433b-ae91-8934720bddb8]: not a folder app

@@ -75,3 +75,45 @@
 [INFO] [PFM Mount DIAG] Found 2 sandboxes; selected=/mnt/sandbox/NPXS40087_001/ processes=87
 [INFO] [PFM Mount DIAG] Sandbox settled: /mnt/sandbox/NPXS40087_001/
 [INFO] [PFM Mount DIAG] Mount already present: /mnt/sandbox/NPXS40087_001/system_tmp/nexHEN/pfm-video
+[INFO] [PFM Mount DIAG] Found 2 sandboxes; selected=/mnt/sandbox/NPXS40087_001/ processes=87
+[INFO] [PFM Mount DIAG] Sandbox settled: /mnt/sandbox/NPXS40087_001/
+[INFO] [PFM Mount DIAG] Mount already present: /mnt/sandbox/NPXS40087_001/system_tmp/nexHEN/pfm-video
+[INFO] [PFM Mount DIAG] Found 2 sandboxes; selected=/mnt/sandbox/NPXS40087_001/ processes=87
+[INFO] [PFM Mount DIAG] Sandbox settled: /mnt/sandbox/NPXS40087_001/
+[INFO] [PFM Mount DIAG] Mount already present: /mnt/sandbox/NPXS40087_001/system_tmp/nexHEN/pfm-video
+[INFO] [PFM Mount DIAG] Found 2 sandboxes; selected=/mnt/sandbox/NPXS40087_001/ processes=87
+[INFO] [PFM Mount DIAG] Sandbox settled: /mnt/sandbox/NPXS40087_001/
+[INFO] [PFM Mount DIAG] Mount already present: /mnt/sandbox/NPXS40087_001/system_tmp/nexHEN/pfm-video
+[INFO] [PFM Mount DIAG] Found 2 sandboxes; selected=/mnt/sandbox/NPXS40087_001/ processes=87
+[INFO] [PFM Mount DIAG] Sandbox settled: /mnt/sandbox/NPXS40087_001/
+[INFO] [PFM Mount DIAG] Mount already present: /mnt/sandbox/NPXS40087_001/system_tmp/nexHEN/pfm-video
+[INFO] [PFM Mount DIAG] Found 2 sandboxes; selected=/mnt/sandbox/NPXS40087_001/ processes=87
+[INFO] [PFM Mount DIAG] Sandbox settled: /mnt/sandbox/NPXS40087_001/
+[INFO] [PFM Mount DIAG] Mount already present: /mnt/sandbox/NPXS40087_001/system_tmp/nexHEN/pfm-video
+[INFO] [PFM Mount DIAG] Found 2 sandboxes; selected=/mnt/sandbox/NPXS40087_001/ processes=87
+[INFO] [PFM Mount DIAG] Sandbox settled: /mnt/sandbox/NPXS40087_001/
+[INFO] [PFM Mount DIAG] Mount already present: /mnt/sandbox/NPXS40087_001/system_tmp/nexHEN/pfm-video
+[INFO] [PFM Mount DIAG] Found 2 sandboxes; selected=/mnt/sandbox/NPXS40087_001/ processes=87
+[INFO] [PFM Mount DIAG] Sandbox settled: /mnt/sandbox/NPXS40087_001/
+[INFO] [PFM Mount DIAG] Mount already present: /mnt/sandbox/NPXS40087_001/system_tmp/nexHEN/pfm-video
+[INFO] [PFM Mount DIAG] Found 2 sandboxes; selected=/mnt/sandbox/NPXS40087_001/ processes=87
+[INFO] [PFM Mount DIAG] Sandbox settled: /mnt/sandbox/NPXS40087_001/
+[INFO] [PFM Mount DIAG] Mount already present: /mnt/sandbox/NPXS40087_001/system_tmp/nexHEN/pfm-video
+[INFO] [PFM Mount DIAG] Found 2 sandboxes; selected=/mnt/sandbox/NPXS40087_001/ processes=88
+[INFO] [PFM Mount DIAG] Sandbox settled: /mnt/sandbox/NPXS40087_001/
+[INFO] [PFM Mount DIAG] Mount already present: /mnt/sandbox/NPXS40087_001/system_tmp/nexHEN/pfm-video
+[INFO] [PFM Mount DIAG] Found 2 sandboxes; selected=/mnt/sandbox/NPXS40087_001/ processes=88
+[INFO] [PFM Mount DIAG] Sandbox settled: /mnt/sandbox/NPXS40087_001/
+[INFO] [PFM Mount DIAG] Mount already present: /mnt/sandbox/NPXS40087_001/system_tmp/nexHEN/pfm-video
+[INFO] [PFM Mount DIAG] Found 2 sandboxes; selected=/mnt/sandbox/NPXS40087_001/ processes=88
+[INFO] [PFM Mount DIAG] Sandbox settled: /mnt/sandbox/NPXS40087_001/
+[INFO] [PFM Mount DIAG] Mount already present: /mnt/sandbox/NPXS40087_001/system_tmp/nexHEN/pfm-video
+[INFO] [PFM Mount DIAG] Found 2 sandboxes; selected=/mnt/sandbox/NPXS40087_001/ processes=88
+[INFO] [PFM Mount DIAG] Sandbox settled: /mnt/sandbox/NPXS40087_001/
+[INFO] [PFM Mount DIAG] Mount already present: /mnt/sandbox/NPXS40087_001/system_tmp/nexHEN/pfm-video
+[INFO] [PFM Mount DIAG] Found 2 sandboxes; selected=/mnt/sandbox/NPXS40087_001/ processes=88
+[INFO] [PFM Mount DIAG] Sandbox settled: /mnt/sandbox/NPXS40087_001/
+[INFO] [PFM Mount DIAG] Mount already present: /mnt/sandbox/NPXS40087_001/system_tmp/nexHEN/pfm-video
+[INFO] [PFM Mount DIAG] Found 2 sandboxes; selected=/mnt/sandbox/NPXS40087_001/ processes=88
+[INFO] [PFM Mount DIAG] Sandbox settled: /mnt/sandbox/NPXS40087_001/
+[INFO] [PFM Mount DIAG] Mount already present: /mnt/sandbox/NPXS40087_001/system_tmp/nexHEN/pfm-video
