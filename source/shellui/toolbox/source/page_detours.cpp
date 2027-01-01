@@ -632,7 +632,8 @@ int sbl_minimum_debug_menu_detour() {
   return SblAllowMinimumDebugMenu_orig();
 }
 
-static bool replace_debug_settings_label(std::string &json) {
+static bool replace_debug_settings_label(std::string &json,
+                                         const std::string &replacement_label) {
   const std::string key = "\"label\":\"";
   bool changed = false;
 
@@ -644,12 +645,12 @@ static bool replace_debug_settings_label(std::string &json) {
     if (to == std::string::npos)
       break;
 
-    std::string label = json.substr(from, to - from);
+    std::string current_label = json.substr(from, to - from);
 
-    if (label.find(debug_settings_stock_label) == std::string::npos)
+    if (current_label.find(debug_settings_stock_label) == std::string::npos)
       continue;
 
-    json.replace(from, to - from, toolbox_entry_label);
+    json.replace(from, to - from, replacement_label);
     changed = true;
     break;
   }
@@ -661,9 +662,10 @@ static std::string inject_toolbox_entry(const std::string &json) {
   const std::string stock_entry =
       std::string("\"itemId\":\"") + toolbox_entry_id +
       "\",\"itemProps\":{\"label\":\"" + toolbox_entry_stock_label + "\"}";
+  const std::string localized_toolbox_label = folder_text("toolbox_title");
   const std::string toolbox_entry =
       std::string("\"itemId\":\"") + toolbox_entry_id +
-      "\",\"itemProps\":{\"label\":\"" + toolbox_entry_label + "\"}";
+      "\",\"itemProps\":{\"label\":\"" + localized_toolbox_label + "\"}";
 
   std::string out = json;
   size_t pos = out.find(stock_entry);
@@ -671,7 +673,7 @@ static std::string inject_toolbox_entry(const std::string &json) {
   if (pos != std::string::npos)
     out.replace(pos, stock_entry.size(), toolbox_entry);
 
-  replace_debug_settings_label(out);
+  replace_debug_settings_label(out, localized_toolbox_label);
 
   return out;
 }

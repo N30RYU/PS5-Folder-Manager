@@ -66,6 +66,11 @@ const char *linked_file(const char *id) {
   if (!strcmp(id, "id_nexhen_debug_settings"))
     return kDebugSettingsFile;
 
+#ifdef __PROSPERO__
+  if (!strcmp(id, "id_folder_order"))
+    return "folder_order.xml";
+#endif
+
   if (!strcmp(id, "id_overlay_order"))
     return kOverlayOrderFile;
 
@@ -127,12 +132,21 @@ void append_item(XMLDocument &doc, XMLElement *list, const ToolboxItem &item,
   if (gated)
     file = nullptr;
 
+  std::string title = item.title;
+  std::string detail = item_detail(item);
+#ifdef __PROSPERO__
+  if (!strcmp(item.id, "id_folder_order")) {
+    title = folder_text("edit_folder_order");
+    detail = folder_text("choose_folder_to_sort");
+  }
+#endif
+
   XMLElement *element =
       add_row(doc, list,
               file    ? "link"
               : gated ? "button"
                       : item.type,
-              item.id, item.title, item_detail(item), icon_for(item));
+              item.id, title, detail, icon_for(item));
 
   if (file) {
     element->SetAttribute("file", file);

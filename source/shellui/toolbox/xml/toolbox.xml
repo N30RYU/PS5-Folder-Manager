@@ -16,12 +16,14 @@ along with this program; see the file COPYING. If not, see
 <http://www.gnu.org/licenses/>.
 -->
 <toolbox>
-  <include file="packages.xml"/>
-  <include file="payloads.xml"/>
-  <include file="plugins.xml"/>
-  <include file="cheats.xml"/>
-  <include file="config.xml"/>
-  <include file="debug.xml"/>
-  <button id="id_button_update_toolbox" title="Update {NAME_SYM}" detail="Checks for and installs updates" icon="update"/>
-  <include file="about.xml"/>
+  <!-- Keep the original nexHEN pages available on PS4. PS5 exposes only PFM. -->
+  <include file="packages.xml" console="ps4"/>
+  <include file="payloads.xml" console="ps4"/>
+  <include file="plugins.xml" console="ps4"/>
+  <include file="cheats.xml" console="ps4"/>
+  <include file="config.xml" console="ps4"/>
+  <include file="debug.xml" console="ps4"/>
+  <button id="id_button_update_toolbox" title="Update {NAME_SYM}" detail="Checks for and installs updates" icon="update" console="ps4"/>
+  <include file="about.xml" console="ps4"/>
+  <link id="id_folder_order" title="Sort Content" detail="Choose a folder to reorder its games" icon="folder" console="ps5"/>
 </toolbox>
