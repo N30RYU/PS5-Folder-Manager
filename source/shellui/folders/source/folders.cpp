@@ -124,6 +124,8 @@ std::string folder_text_impl(const char *key) {
       {"toolbox_title", "Toolbox", "Herramientas", "Outils", "Strumenti", "Werkzeugkasten"},
       {"select_image_source", "Select an image source.", "Selecciona el origen de las imágenes.", "Sélectionnez une source d’images.", "Seleziona la fonte delle immagini.", "Bildquelle auswählen."},
       {"usb_source", "USB", "USB", "USB", "USB", "USB"},
+      {"select_image_source", "Select an image source.", "Selecciona el origen de las imágenes.", "Sélectionnez une source d’images.", "Seleziona la fonte delle immagini.", "Bildquelle auswählen."},
+      {"usb_source", "USB", "USB", "USB", "USB", "USB"},
       {"remove_from_folder", "Remove from Folder", "Quitar de la carpeta", "Retirer du dossier", "Rimuovi dalla cartella", "Aus Ordner entfernen"},
       {"choose_image", "Choose Image", "Elegir imagen", "Choisir une image", "Scegli immagine", "Bild auswählen"},
       {"internal_images_auto", "Internal images are loaded automatically.", "Las imágenes internas se cargan automáticamente.", "Les images internes sont chargées automatiquement.", "Le immagini interne vengono caricate automaticamente.", "Interne Bilder werden automatisch geladen."},
@@ -2532,10 +2534,19 @@ static void append_folder_image_directory(const std::string &directory) {
 void folder_image_set_source(int usb_index) {
   folder_image_entries.clear();
 
-  if (usb_index < 0) {
+  if (usb_index == -2) {
+    folder_image_source = "USB";
+
+    for (int usb = 0; usb < 8; ++usb)
+      append_folder_image_directory("/mnt/usb" + std::to_string(usb) + "/");
+
+    return;
+  }
+
+  if (usb_index == -1) {
     folder_image_source = DATA_DIR "PS5 Folder Manager/images/";
   } else {
-    if (usb_index > 7) {
+    if (usb_index < 0 || usb_index > 7) {
       folder_image_source.clear();
       return;
     }

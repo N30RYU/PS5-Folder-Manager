@@ -228,22 +228,12 @@ std::string folder_image_xml() {
       begin_settings_doc(doc, "id_folder_image", folder_text("choose_image"));
 
   add_label(doc, list, "id_folder_image_sources",
-            folder_text("internal_images_auto"));
+            folder_text("select_image_source"));
 
   add_row(doc, list, "button", "id_folder_image_source_internal",
           folder_text("internal"), folder_text("internal_images_auto"), nullptr);
-  add_row(doc, list, "button", "id_folder_image_add_usb",
-          folder_text("add_usb_images"), folder_text("image_source_hint"), nullptr);
-
-  // Expose only USB mount directories that currently exist.
-  for (int usb = 0; usb < 8; ++usb) {
-    const std::string directory = "/mnt/usb" + std::to_string(usb) + "/";
-    struct stat usb_stat {};
-    if (stat(directory.c_str(), &usb_stat) == 0 && S_ISDIR(usb_stat.st_mode))
-      add_row(doc, list, "button",
-              "id_folder_image_source_usb_" + std::to_string(usb),
-              "USB " + std::to_string(usb), folder_text("external"), nullptr);
-  }
+  add_row(doc, list, "button", "id_folder_image_source_usb_all",
+          folder_text("usb_source"), folder_text("image_source_hint"), nullptr);
 
   std::vector<std::string> images = folder_image_files();
 

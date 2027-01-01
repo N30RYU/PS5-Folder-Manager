@@ -357,6 +357,7 @@ void on_render_detour(MonoObject *Instance) {
   align_right_hints();
   poll_hint_buttons();
   run_pending_page_refresh();
+  sync_folder_image_grid();
   sync_debug_row();
   run_clock_pass();
   pump_debug_notifications();

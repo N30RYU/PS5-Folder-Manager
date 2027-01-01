@@ -560,6 +560,9 @@ int on_press_detour(MonoObject *Instance, MonoObject *element, MonoObject *e) {
   } else if (id == "id_folder_image_source_internal") {
     folder_image_set_source(-1);
     queue_page_refresh(element, "folder_image");
+  } else if (id == "id_folder_image_source_usb_all") {
+    folder_image_set_source(-2);
+    queue_page_refresh(element, "folder_image");
   } else if (id.starts_with("id_folder_image_source_usb_")) {
     const int usb = atoi(id.c_str() + strlen("id_folder_image_source_usb_"));
     folder_image_set_source(usb);
