@@ -1,7 +1,0 @@
-
-DECIMAL       HEXADECIMAL     DESCRIPTION
---------------------------------------------------------------------------------
-0             0x0             ELF, 64-bit LSB shared object, AMD x86-64, version 1 (FreeBSD)
-69670         0x11026         xz compressed data
-98332         0x1801C         xz compressed data
-

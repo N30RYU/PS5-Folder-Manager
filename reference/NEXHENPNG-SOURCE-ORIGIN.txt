@@ -1,3 +1,0 @@
-Source import commit: 593b1b72ab2a3f74805d5671be595179144c4f5a
-Upstream release commit: d28ee44c20797b213c6fa4b062f8b53acbfb08cc
-Copy policy: additive only; rsync --ignore-existing. Existing files are never replaced.
