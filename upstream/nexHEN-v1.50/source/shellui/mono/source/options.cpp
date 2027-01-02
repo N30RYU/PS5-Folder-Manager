@@ -161,8 +161,12 @@ void set_title_name(const std::string &id, const std::string &text) {
   refresh_home_titles();
 #endif
 #ifdef __PROSPERO__
-  refresh_home_folders();
-  push_title_names();
+  // Avoid reloading the home UI when its folder scripts are not active.
+  // Active home/library contexts receive the updated names through folder sync.
+  if (home_folders_active())
+    refresh_home_folders();
+  // Do not EvalScript into cached game-hub executors here: a stale hub context
+  // can disrupt LiveShell's background video while the title is being renamed.
 #endif
 }
 }
