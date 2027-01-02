@@ -1407,45 +1407,44 @@ std::vector<std::string> folder_image_files() {
 
 bool folder_image_restore() {
   const int target = folder_image_target;
+  if (target != 1 && target != 2)
+    return false;
+
+  std::string name;
+  std::string source;
   if (target == 1) {
-    const std::string title = folder_image_target_id;
-    if (!valid_title(title))
+    if (!valid_title(folder_image_target_id))
       return false;
-    const std::string source = std::string(kPfmGames) + title + ".png";
-    struct stat st {};
-    if (!lstat(source.c_str(), &st)) {
-      if (!S_ISREG(st.st_mode))
-        return false;
-      mkdir(kPfmRoot, 0777);
-      chmod(kPfmRoot, 0777);
-      mkdir(kPfmCustom, 0777);
-      chmod(kPfmCustom, 0777);
-      bool preserved = false;
-      for (unsigned suffix = 0; suffix <= 9999; ++suffix) {
-        const std::string name = title +
-            (suffix ? "_" + std::to_string(suffix) : "") + ".png";
-        const std::string dest = std::string(kPfmCustom) + name;
-        if (!link(source.c_str(), dest.c_str())) {
-          if (!unlink(source.c_str())) { preserved = true; break; }
-          unlink(dest.c_str());
-          return false;
-        }
-        if (errno != EEXIST)
-          return false;
-      }
-      if (!preserved)
-        return false;
-    } else if (errno != ENOENT)
-      return false;
-  } else if (target == 2) {
+    name = folder_image_target_id + ".png";
+    source = std::string(kPfmGames) + name;
+  } else {
     const std::string safe = folder_custom_name(folder_image_target_id);
     if (safe.empty())
       return false;
-    const std::string custom = std::string(kPfmFolders) + safe + ".png";
-    if (unlink(custom.c_str()) && errno != ENOENT)
-      return false;
-  } else
+    name = safe + ".png";
+    source = std::string(kPfmFolders) + name;
+  }
+
+  struct stat st {};
+  if (lstat(source.c_str(), &st) || !S_ISREG(st.st_mode) ||
+      st.st_size <= 0 || st.st_size > 64 * 1024 * 1024 ||
+      !valid_png(source))
     return false;
+
+  mkdir(kPfmRoot, 0777);
+  chmod(kPfmRoot, 0777);
+  mkdir(kPfmCustom, 0777);
+  chmod(kPfmCustom, 0777);
+
+  // link() fails if the destination exists, so the original is never overwritten.
+  const std::string destination = std::string(kPfmCustom) + name;
+  if (link(source.c_str(), destination.c_str()))
+    return false;
+
+  if (unlink(source.c_str())) {
+    unlink(destination.c_str());
+    return false;
+  }
 
   folder_image_target = 0;
   folder_image_target_id.clear();
@@ -1455,6 +1454,55 @@ bool folder_image_restore() {
     refresh_game_icons();
   else
     refresh_home_folders();
+  return true;
+}
+
+const char *folder_image_page_id() {
+  if (folder_image_target == 1)
+    return kFolderGameImagePage;
+  if (folder_image_target == 2)
+    return kFolderFolderImagePage;
+  return kFolderImagePage;
+}
+
+const char *folder_image_page_title() {
+  if (folder_image_target == 1)
+    return "Choose Game Image";
+  if (folder_image_target == 2)
+    return "Choose Folder Image";
+  return "Choose Image";
+}
+
+bool folder_image_can_delete(const std::string &path) {
+  const std::string prefix = kPfmCustom;
+  if (!path.starts_with(prefix))
+    return false;
+
+  const std::string name = path.substr(prefix.size());
+  if (name.empty() || name == "." || name == ".." ||
+      name.find('/') != std::string::npos || path != prefix + name ||
+      name.size() < 5)
+    return false;
+
+  std::string extension = name.substr(name.size() - 4);
+  std::transform(extension.begin(), extension.end(), extension.begin(),
+                 [](unsigned char c) { return (char)std::tolower(c); });
+  if (extension != ".png")
+    return false;
+
+  struct stat st {};
+  return !lstat(path.c_str(), &st) && S_ISREG(st.st_mode) &&
+         st.st_size > 0 && st.st_size <= 64 * 1024 * 1024 &&
+         valid_png(path);
+}
+
+bool folder_image_delete(const std::string &path) {
+  if (!folder_image_can_delete(path) || unlink(path.c_str()))
+    return false;
+
+  folder_image_entries.erase(
+      std::remove(folder_image_entries.begin(), folder_image_entries.end(), path),
+      folder_image_entries.end());
   return true;
 }
 
