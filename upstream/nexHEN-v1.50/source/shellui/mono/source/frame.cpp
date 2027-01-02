@@ -160,6 +160,10 @@ static const char *refresh_key_for_page(const std::string &id) {
   if (id == kFolderSortPage)
     return kFolderSortKey;
 
+  if (id == kFolderImagePage || id == kFolderGameImagePage ||
+      id == kFolderFolderImagePage)
+    return kFolderImageKey;
+
   static std::string keyed;
 
   if (id.starts_with(kPluginAutoPage)) {
@@ -211,6 +215,92 @@ static bool remove_focused_queue_entry() {
   }
 
   return false;
+}
+
+static uint32_t folder_image_delete_dialog = 0;
+static bool folder_image_delete_dialog_shown = false;
+static std::string folder_image_delete_path;
+
+static bool begin_folder_image_delete() {
+  if (folder_image_delete_dialog)
+    return false;
+
+  const std::string id = focused_item_id();
+  constexpr char prefix[] = "id_folder_image_file_";
+  if (!id.starts_with(prefix))
+    return false;
+
+  const std::string suffix = id.substr(sizeof(prefix) - 1);
+  if (suffix.empty() ||
+      !std::all_of(suffix.begin(), suffix.end(),
+                   [](unsigned char c) { return std::isdigit(c); }))
+    return false;
+
+  char *end = nullptr;
+  const unsigned long index = std::strtoul(suffix.c_str(), &end, 10);
+  if (!end || *end)
+    return false;
+
+  const std::vector<std::string> entries = folder_image_files();
+  if (index >= entries.size())
+    return false;
+
+  const std::string path = entries[(size_t)index];
+  if (!folder_image_can_delete(path)) {
+    notify("Only PNG images in the PS5 Folder Manager custom folder can be deleted.");
+    return false;
+  }
+
+  MonoRoot manager(app_singleton("Sce.Vsh.ShellUI.Settings.Core", "UIManager"));
+  MonoRoot scene(manager.get()
+                     ? get_property_object(mono_object_get_class(manager.get()),
+                                           manager.get(), "CurrentScene")
+                     : nullptr);
+  if (!scene.get()) {
+    notify("The image delete confirmation could not be opened.");
+    return false;
+  }
+
+  const std::string name = path.substr(path.find_last_of('/') + 1);
+  const std::string message = "Delete " + name + "?";
+  MonoRoot dialog(show_message_dialog(scene.get(), "DELETE IMAGE",
+                                      message.c_str(), "DELETE", "CANCEL"));
+  if (!dialog.get()) {
+    notify("The image delete confirmation could not be opened.");
+    return false;
+  }
+
+  folder_image_delete_path = path;
+  folder_image_delete_dialog_shown = false;
+  folder_image_delete_dialog = mono_gchandle_new(dialog.get(), 1);
+  return folder_image_delete_dialog != 0;
+}
+
+static void poll_folder_image_delete_dialog() {
+  if (!folder_image_delete_dialog)
+    return;
+
+  MonoObject *dialog = mono_gchandle_get_target(folder_image_delete_dialog);
+  const int answer =
+      message_dialog_answer(dialog, folder_image_delete_dialog_shown);
+  if (answer < 0)
+    return;
+
+  mono_gchandle_free(folder_image_delete_dialog);
+  folder_image_delete_dialog = 0;
+  folder_image_delete_dialog_shown = false;
+
+  const std::string path = std::move(folder_image_delete_path);
+  folder_image_delete_path.clear();
+
+  if (answer == 1) {
+    if (folder_image_delete(path)) {
+      if (MonoObject *page = current_setting_page())
+        queue_page_refresh(page, kFolderImageKey);
+    } else {
+      notify("The selected image could not be deleted.");
+    }
+  }
 }
 
 static bool move_focused_payload(MonoObject *page, int delta) {
@@ -295,7 +385,7 @@ static bool move_focused_folder_game(MonoObject *page, int delta) {
 }
 
 static void poll_hint_buttons() {
-  if (refresh_manager || !our_settings_page())
+  if (folder_image_delete_dialog || refresh_manager || !our_settings_page())
     return;
 
   int down = read_pad_buttons_down();
@@ -316,6 +406,8 @@ static void poll_hint_buttons() {
   if (down & kPadSquare) {
     if (strcmp(key, "pkg_queue") == 0 && remove_focused_queue_entry())
       queue_page_refresh(page, key);
+    else if (strcmp(key, kFolderImageKey) == 0)
+      begin_folder_image_delete();
 
     return;
   }
@@ -334,7 +426,8 @@ static void poll_hint_buttons() {
     return;
   }
 
-  if (strcmp(key, kFolderSortKey) == 0)
+  if (strcmp(key, kFolderSortKey) == 0 ||
+      strcmp(key, kFolderImageKey) == 0)
     return;
 
   if (strcmp(key, "cheats") == 0)
@@ -353,6 +446,7 @@ void on_render_detour(MonoObject *Instance) {
   run_keyboard();
 
   align_right_hints();
+  poll_folder_image_delete_dialog();
   poll_hint_buttons();
   run_pending_page_refresh();
   sync_debug_row();
