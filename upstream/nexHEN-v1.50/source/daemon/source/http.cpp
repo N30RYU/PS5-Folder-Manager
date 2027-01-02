@@ -854,30 +854,12 @@ static void *update_check_thread(void *) {
   hen_log(PASS, "[Update] %s %s is available, running %s", channel,
           release_text(latest).c_str(), release_text(running).c_str());
 
-  if (!config_enabled("debug.auto_update")) {
-    remove(UPDATE_FILE ".tmp");
-    notify(NAME_SYM " %s is available. Update it from the toolbox",
-           release_text(latest).c_str());
-    return nullptr;
-  }
-
-  std::string message;
-
-  if (!nightly) {
-    if (!start_update(UPDATE_URL, message))
-      hen_log(WARN, "[Update] %s", message.c_str());
-
-    return nullptr;
-  }
-
-  notify("Updating " NAME_SYM " to %s...", release_text(latest).c_str());
-
-  if (!apply_update(UPDATE_FILE ".tmp", message)) {
-    hen_log(WARN, "[Update] %s", message.c_str());
-    notify("%s", message.c_str());
-    remove(UPDATE_FILE ".tmp");
-  }
-
+  // PS5 Folder Manager never installs updates automatically.
+  // Keep the update check informational; installation remains a manual action
+  // from the Toolbox and is resolved through this repository's release URL.
+  remove(UPDATE_FILE ".tmp");
+  notify(NAME_SYM " %s is available. Update it manually from the toolbox",
+         release_text(latest).c_str());
   return nullptr;
 }
 

@@ -27,7 +27,7 @@ bool hook_rn_scripts(MonoImage *image);
 bool home_folders_active();
 bool rn_scripts_adopted();
 
-enum class FolderUri { NotOurs, Done, OpenRename, OpenPick, OpenEdit };
+enum class FolderUri { NotOurs, Done, OpenRename, OpenPick, OpenEdit, OpenImage };
 enum class FolderMenuStep { None, Start, Drop };
 
 struct FolderOption {
@@ -50,6 +50,8 @@ struct FolderDraftView {
 
 inline constexpr char kFolderPickPage[] = "folder_pick";
 inline constexpr char kFolderEditPage[] = "folder_edit";
+inline constexpr char kFolderImageKey[] = "folder_image";
+inline constexpr char kFolderImagePage[] = "id_folder_image";
 inline constexpr char kFolderPickPrefix[] = "id_folder_pick_";
 inline constexpr char kFolderSortKey[] = "folder_sort";
 inline constexpr char kFolderSortPage[] = "id_folder_sort_page";
@@ -73,7 +75,18 @@ void close_folder_pages(int pages);
 void request_search_keyboard(const std::string &current);
 int take_search_result(std::string &text);
 void run_pending_folder_edit();
-std::string folder_icon(const std::vector<std::string> &titles);
+bool folder_image_begin_game(const std::string &title);
+bool folder_image_begin_folder();
+bool folder_image_begin_folder(const std::string &name);
+void folder_image_set_source(int usb_index);
+void folder_image_add_usb(int usb_index);
+std::vector<std::string> folder_image_files();
+bool folder_image_select(size_t index);
+bool folder_image_restore();
+std::string folder_icon(const std::vector<std::string> &titles,
+                        const std::string &folder_name);
+std::string folder_custom_name(const std::string &name);
+bool valid_png(const std::string &path);
 void folder_note_spaces(const std::string &text);
 bool folder_matches_pick(const FolderSummary &folder);
 void folder_icons_prune(const std::vector<std::string> &keep);
@@ -87,5 +100,7 @@ void push_title_names();
 bool close_settings_page();
 bool settings_page_open();
 std::string folder_sort_xml();
+std::string folder_image_xml();
+
 
 #endif

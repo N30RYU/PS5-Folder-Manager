@@ -90,12 +90,42 @@ static std::string title_name(const std::string &title) {
   return names[title];
 }
 
+
+std::string folder_image_xml() {
+  XMLDocument doc;
+  XMLElement *list =
+      begin_settings_doc(doc, kFolderImagePage, "Choose Image");
+
+  add_row(doc, list, "button", "id_folder_image_restore",
+          "Restore Original", "", nullptr);
+
+  const std::vector<std::string> images = folder_image_files();
+  if (images.empty()) {
+    add_label(doc, list, "id_folder_image_empty",
+              "No valid PNG images found.");
+  } else {
+    for (size_t i = 0; i < images.size(); ++i) {
+      const std::string &path = images[i];
+      const size_t slash = path.find_last_of('/');
+      const std::string name =
+          slash == std::string::npos ? path : path.substr(slash + 1);
+      XMLElement *row =
+          add_row(doc, list, "button",
+                  "id_folder_image_file_" + std::to_string(i),
+                  name, "", nullptr);
+      row->SetAttribute("icon", doubled_slashes(path).c_str());
+    }
+  }
+
+  return print_settings_doc(doc);
+}
+
 std::string folder_sort_xml() {
   XMLDocument doc;
   FolderDraftView draft = folder_draft();
   XMLElement *list =
       begin_settings_doc(doc, kFolderSortPage,
-                         draft.edit ? "Edit Folder" : "Add to Existing Folder");
+                         draft.edit ? "Sort Folder Contents" : "Add to Existing Folder");
 
   if (!draft.active) {
     add_label(doc, list, "id_folder_draft_none",

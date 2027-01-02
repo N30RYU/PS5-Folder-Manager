@@ -32,12 +32,10 @@ along with this program; see the file COPYING. If not, see
 #include "nineS.hpp"
 #include "pkg.h"
 
-#define UPDATE_URL                                                             \
-  "https://github.com/ItsJokerZz/nexHEN/releases/latest/download/" NAME        \
-  "-" PLATFORM_NAME ".elf"
-#define NIGHTLY_URL                                                            \
-  "https://nightly.link/ItsJokerZz/nexHEN/workflows/build.yml/nightly/" NAME   \
-  "-" PLATFORM_NAME ".zip"
+#define UPDATE_URL                                                            \
+  "https://github.com/N30RYU/PS5-Folder-Manager/releases/latest/download/"     \
+  "PS5FMv0.1.elf"
+#define NIGHTLY_URL UPDATE_URL
 
 struct IpcListeners {
   int network = -1;

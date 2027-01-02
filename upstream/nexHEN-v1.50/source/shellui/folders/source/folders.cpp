@@ -38,7 +38,9 @@ along with this program; see the file COPYING. If not, see
 
 #include <atomic>
 #include <chrono>
+#include <dirent.h>
 #include <map>
+#include <sys/stat.h>
 #include <mutex>
 #include <set>
 
@@ -96,6 +98,113 @@ bool valid_title(const std::string &id) {
 
   return true;
 }
+
+int folder_index_from_menu_id(const std::vector<Folder> &folders,
+                              const std::string &id) {
+  if (id.size() != 9 || id.compare(0, 4, "NEXF") != 0)
+    return -1;
+
+  for (size_t i = 4; i < id.size(); ++i)
+    if (!isdigit((unsigned char)id[i]))
+      return -1;
+
+  const unsigned long slot = strtoul(id.c_str() + 4, nullptr, 10);
+
+  return slot > 0 && slot <= folders.size() ? (int)slot - 1 : -1;
+}
+
+
+constexpr char kPfmRoot[] = DATA_DIR "PS5 Folder Manager/";
+constexpr char kPfmGames[] = DATA_DIR "PS5 Folder Manager/games/";
+std::map<std::string, std::string> game_icons;
+std::string game_icons_state;
+unsigned game_icons_version = 0;
+bool game_icons_initialized = false;
+
+void folders_changed();
+
+std::string game_icons_fingerprint() {
+  std::string result;
+  DIR *dir = opendir(kPfmGames);
+  if (!dir)
+    return result;
+  std::vector<std::string> names;
+  while (dirent *entry = readdir(dir))
+    if (entry->d_name[0] != '.')
+      names.emplace_back(entry->d_name);
+  closedir(dir);
+  std::sort(names.begin(), names.end());
+  for (const std::string &name : names) {
+    if (name.size() != 13 || name.compare(9, 4, ".png") != 0)
+      continue;
+    const std::string title = name.substr(0, 9);
+    if (!valid_title(title))
+      continue;
+    const std::string path = std::string(kPfmGames) + name;
+    struct stat st {};
+    if (stat(path.c_str(), &st) || !S_ISREG(st.st_mode))
+      continue;
+    result += path + "|" + std::to_string((long long)st.st_size) + "|" +
+              std::to_string((long long)st.st_mtime) + "\n";
+  }
+  return result;
+}
+
+void refresh_game_icons() {
+  mkdir(kPfmRoot, 0777);
+  chmod(kPfmRoot, 0777);
+  mkdir(kPfmGames, 0777);
+  chmod(kPfmGames, 0777);
+  const std::string fingerprint = game_icons_fingerprint();
+  if (game_icons_initialized && fingerprint == game_icons_state)
+    return;
+  const bool changed = game_icons_initialized;
+  game_icons_state = fingerprint;
+  game_icons.clear();
+  DIR *dir = opendir(kPfmGames);
+  if (dir) {
+    while (dirent *entry = readdir(dir)) {
+      const std::string name = entry->d_name;
+      if (name.size() != 13 || name.compare(9, 4, ".png") != 0)
+        continue;
+      const std::string title = name.substr(0, 9);
+      if (!valid_title(title))
+        continue;
+      const std::string path = std::string(kPfmGames) + name;
+      struct stat st {};
+      if (stat(path.c_str(), &st) || !S_ISREG(st.st_mode) ||
+          st.st_size <= 0 || st.st_size > 64 * 1024 * 1024 ||
+          !valid_png(path)) {
+        hen_log(WARN, "[Folders] Ignoring invalid game image: %s", path.c_str());
+        continue;
+      }
+      game_icons[title] = path;
+    }
+    closedir(dir);
+  }
+  if (++game_icons_version == 0)
+    game_icons_version = 1;
+  game_icons_initialized = true;
+  hen_log(INFO, "[Folders] Game image catalog v%u: %lu image(s)",
+          game_icons_version, (unsigned long)game_icons.size());
+  if (changed)
+    folders_changed();
+}
+
+json game_icons_json() {
+  json result = json::object();
+  for (const auto &entry : game_icons)
+    result[entry.first] =
+        entry.second + "?ts=" + std::to_string(game_icons_version);
+  return result;
+}
+
+constexpr char kPfmFolders[] = DATA_DIR "PS5 Folder Manager/folders/";
+constexpr char kPfmCustom[] = DATA_DIR "PS5 Folder Manager/custom/";
+static int folder_image_target = 0;
+static std::string folder_image_target_id;
+static std::string folder_image_source;
+static std::vector<std::string> folder_image_entries;
 
 std::string describe_folders(const std::vector<Folder> &folders) {
   std::string text = std::to_string(folders.size()) + " folder(s)";
@@ -162,7 +271,7 @@ json folders_json(const std::vector<Folder> &folders, bool icons = false) {
   std::vector<std::string> kept;
 
   for (const Folder &folder : folders) {
-    std::string icon = icons ? folder_icon(folder.titles) : "";
+    std::string icon = icons ? folder_icon(folder.titles, folder.name) : "";
 
     if (!icon.empty())
       kept.push_back(icon);
@@ -520,11 +629,14 @@ std::vector<FolderOption> folder_options(const std::string &title) {
   std::string suffix = "&titleid=" + title;
 
   if (current >= 0) {
-    hen_log(DEBUG, "[Folders] Options for %s: it is in %s, offering Remove",
+    hen_log(DEBUG, "[Folders] Options for %s: it is in %s",
             title.c_str(), folders[current].name.c_str());
     options.push_back({"MENU_ID_FOLDER_REMOVE",
                        "★ Remove from " + folders[current].name,
                        prefix + "Remove" + suffix});
+    options.push_back({"MENU_ID_FOLDER_IMAGE",
+                       "★ Change Game Image",
+                       prefix + "Image" + suffix});
     return options;
   }
 
@@ -550,6 +662,19 @@ FolderUri handle_folder_uri(const std::string &uri) {
     return FolderUri::Done;
   }
 
+  if (action.starts_with("Image")) {
+    if (title.starts_with("NEXF")) {
+      const std::vector<Folder> folders = folder_list();
+      const int index = folder_index_from_menu_id(folders, title);
+      return index >= 0 && folder_image_begin_folder(folders[index].name)
+                 ? FolderUri::OpenImage
+                 : FolderUri::Done;
+    }
+
+    return folder_image_begin_game(title) ? FolderUri::OpenImage
+                                          : FolderUri::Done;
+  }
+
   std::lock_guard<std::mutex> guard(folders_lock);
   std::vector<Folder> folders = load_folders();
   std::string result;
@@ -565,8 +690,10 @@ FolderUri handle_folder_uri(const std::string &uri) {
     return FolderUri::OpenPick;
   }
 
-  if (action.starts_with("Edit")) {
-    int index = folder_of(folders, title);
+  if (action.starts_with("Order") || action.starts_with("Edit")) {
+    int index = folder_index_from_menu_id(folders, title);
+    if (index < 0)
+      index = folder_of(folders, title);
 
     if (index < 0) {
       hen_log(WARN, "[Folders] No folder holds %s to edit", title.c_str());
@@ -584,7 +711,9 @@ FolderUri handle_folder_uri(const std::string &uri) {
   }
 
   if (action.starts_with("Rename")) {
-    int index = folder_of(folders, title);
+    int index = folder_index_from_menu_id(folders, title);
+    if (index < 0)
+      index = folder_of(folders, title);
 
     if (index < 0) {
       hen_log(WARN, "[Folders] No folder holds %s to rename", title.c_str());
@@ -602,7 +731,9 @@ FolderUri handle_folder_uri(const std::string &uri) {
   }
 
   if (action.starts_with("Delete")) {
-    int index = folder_of(folders, title);
+    int index = folder_index_from_menu_id(folders, title);
+    if (index < 0)
+      index = folder_of(folders, title);
 
     if (index >= 0) {
       result = "is no longer in " + folders[index].name + ", folder deleted";
@@ -753,6 +884,7 @@ std::string title_versions_data(bool fresh) {
 std::string home_folders_data(unsigned *version) {
   std::lock_guard<std::mutex> guard(folders_lock);
 
+  refresh_game_icons();
   drop_uninstalled(false);
 
   std::vector<Folder> folders = load_folders();
@@ -768,7 +900,10 @@ std::string home_folders_data(unsigned *version) {
          folders_json(folders, true).dump(-1, ' ', true) + ";\n" +
          std::string(kScriptGlobal) +
          ".__nexhenFoldersVersion = " + std::to_string(folders_version) +
-         ";\n" + home_running_data() + title_versions_data(false);
+         ";\n" +
+         std::string(kScriptGlobal) + ".__nexhenGameIcons = " +
+         game_icons_json().dump(-1, ' ', true) + ";\n" +
+         home_running_data() + title_versions_data(false);
 }
 
 std::string home_folders_update(unsigned instance, unsigned seen,
@@ -780,6 +915,7 @@ std::string home_folders_update(unsigned instance, unsigned seen,
   if (now >= next_check) {
     next_check = now + kInstalledCheck;
     drop_uninstalled(true);
+    refresh_game_icons();
   }
 
   *version = folders_version;
@@ -815,7 +951,9 @@ std::string home_folders_update(unsigned instance, unsigned seen,
   if (seen != folders_version)
     script += std::string(kScriptGlobal) + ".__nexhenFoldersSync(" +
               folders_json(load_folders(), true).dump(-1, ' ', true) + ", " +
-              std::to_string(folders_version) + ");\n";
+              std::to_string(folders_version) + ", " +
+              game_icons_json().dump(-1, ' ', true) + ", " +
+              std::to_string(game_icons_version) + ");\n";
 
   return script;
 }
@@ -1147,5 +1285,253 @@ bool folder_matches_pick(const FolderSummary &folder) {
 
   return true;
 }
+
+
+bool folder_image_begin_game(const std::string &title) {
+  if (!valid_title(title))
+    return false;
+  bool installed_in_folder = false;
+  for (const FolderSummary &folder : folder_list())
+    if (std::find(folder.titles.begin(), folder.titles.end(), title) !=
+        folder.titles.end()) {
+      installed_in_folder = true;
+      break;
+    }
+  if (!installed_in_folder)
+    return false;
+  folder_image_target = 1;
+  folder_image_target_id = title;
+  folder_image_source.clear();
+  folder_image_entries.clear();
+  folder_image_set_source(-1);
+  return true;
+}
+
+bool folder_image_begin_folder(const std::string &name) {
+  if (name.empty())
+    return false;
+  const auto folders = folder_list();
+  auto found = std::find_if(folders.begin(), folders.end(),
+      [&](const FolderSummary &folder) { return folder.name == name; });
+  if (found == folders.end())
+    return false;
+  const std::string safe = folder_custom_name(name);
+  if (safe.empty())
+    return false;
+  for (const FolderSummary &folder : folders)
+    if (folder.name != name && folder_custom_name(folder.name) == safe)
+      return false;
+  folder_image_target = 2;
+  folder_image_target_id = name;
+  folder_image_source.clear();
+  folder_image_entries.clear();
+  folder_image_set_source(-1);
+  return true;
+}
+
+bool folder_image_begin_folder() {
+  const FolderDraftView current = folder_draft();
+  return current.active && current.edit &&
+         folder_image_begin_folder(current.folder);
+}
+
+static void append_folder_image_directory(const std::string &directory) {
+  DIR *dir = opendir(directory.c_str());
+  if (!dir)
+    return;
+  std::vector<std::string> names;
+  while (dirent *entry = readdir(dir))
+    if (entry->d_name[0] != '.')
+      names.emplace_back(entry->d_name);
+  closedir(dir);
+  std::sort(names.begin(), names.end());
+  for (const std::string &name : names) {
+    if (name.size() < 5)
+      continue;
+    std::string extension = name.substr(name.size() - 4);
+    std::transform(extension.begin(), extension.end(), extension.begin(),
+                   [](unsigned char c) { return (char)std::tolower(c); });
+    if (extension != ".png")
+      continue;
+    const std::string path = directory + name;
+    struct stat st {};
+    if (stat(path.c_str(), &st) || !S_ISREG(st.st_mode) ||
+        st.st_size <= 0 || st.st_size > 64 * 1024 * 1024 ||
+        !valid_png(path))
+      continue;
+    bool duplicate = false;
+    for (const std::string &existing : folder_image_entries) {
+      if (existing == path) {
+        duplicate = true;
+        break;
+      }
+      struct stat previous {};
+      if (!stat(existing.c_str(), &previous) &&
+          previous.st_dev == st.st_dev && previous.st_ino == st.st_ino) {
+        duplicate = true;
+        break;
+      }
+    }
+    if (!duplicate)
+      folder_image_entries.push_back(path);
+  }
+}
+
+void folder_image_set_source(int usb_index) {
+  folder_image_entries.clear();
+  if (usb_index < 0)
+    folder_image_source = kPfmCustom;
+  else if (usb_index <= 7)
+    folder_image_source = "/mnt/usb" + std::to_string(usb_index) + "/";
+  else {
+    folder_image_source.clear();
+    return;
+  }
+  if (usb_index < 0) {
+    mkdir(kPfmRoot, 0777);
+    chmod(kPfmRoot, 0777);
+    mkdir(kPfmCustom, 0777);
+    chmod(kPfmCustom, 0777);
+  }
+  append_folder_image_directory(folder_image_source);
+}
+
+void folder_image_add_usb(int usb_index) {
+  if (usb_index >= 0 && usb_index <= 7)
+    append_folder_image_directory("/mnt/usb" + std::to_string(usb_index) + "/");
+}
+
+std::vector<std::string> folder_image_files() {
+  return folder_image_entries;
+}
+
+bool folder_image_restore() {
+  const int target = folder_image_target;
+  if (target == 1) {
+    const std::string title = folder_image_target_id;
+    if (!valid_title(title))
+      return false;
+    const std::string source = std::string(kPfmGames) + title + ".png";
+    struct stat st {};
+    if (!lstat(source.c_str(), &st)) {
+      if (!S_ISREG(st.st_mode))
+        return false;
+      mkdir(kPfmRoot, 0777);
+      chmod(kPfmRoot, 0777);
+      mkdir(kPfmCustom, 0777);
+      chmod(kPfmCustom, 0777);
+      bool preserved = false;
+      for (unsigned suffix = 0; suffix <= 9999; ++suffix) {
+        const std::string name = title +
+            (suffix ? "_" + std::to_string(suffix) : "") + ".png";
+        const std::string dest = std::string(kPfmCustom) + name;
+        if (!link(source.c_str(), dest.c_str())) {
+          if (!unlink(source.c_str())) { preserved = true; break; }
+          unlink(dest.c_str());
+          return false;
+        }
+        if (errno != EEXIST)
+          return false;
+      }
+      if (!preserved)
+        return false;
+    } else if (errno != ENOENT)
+      return false;
+  } else if (target == 2) {
+    const std::string safe = folder_custom_name(folder_image_target_id);
+    if (safe.empty())
+      return false;
+    const std::string custom = std::string(kPfmFolders) + safe + ".png";
+    if (unlink(custom.c_str()) && errno != ENOENT)
+      return false;
+  } else
+    return false;
+
+  folder_image_target = 0;
+  folder_image_target_id.clear();
+  folder_image_entries.clear();
+  folder_image_source.clear();
+  if (target == 1)
+    refresh_game_icons();
+  else
+    refresh_home_folders();
+  return true;
+}
+
+bool folder_image_select(size_t index) {
+  if (index >= folder_image_entries.size() ||
+      (folder_image_target != 1 && folder_image_target != 2))
+    return false;
+  const std::string source = folder_image_entries[index];
+  if (!valid_png(source))
+    return false;
+  struct stat st {};
+  if (stat(source.c_str(), &st) || !S_ISREG(st.st_mode) ||
+      st.st_size <= 0 || st.st_size > 64 * 1024 * 1024)
+    return false;
+  std::vector<uint8_t> data((size_t)st.st_size);
+  int input = open(source.c_str(), O_RDONLY);
+  if (input < 0)
+    return false;
+  size_t got = 0;
+  while (got < data.size()) {
+    ssize_t n = read(input, data.data() + got, data.size() - got);
+    if (n <= 0) break;
+    got += (size_t)n;
+  }
+  const int input_close = close(input);
+  if (got != data.size() || input_close)
+    return false;
+
+  const int target = folder_image_target;
+  std::string destination;
+  if (target == 1) {
+    if (!valid_title(folder_image_target_id))
+      return false;
+    destination = std::string(kPfmGames) + folder_image_target_id + ".png";
+  } else {
+    const std::string safe = folder_custom_name(folder_image_target_id);
+    if (safe.empty())
+      return false;
+    destination = std::string(kPfmFolders) + safe + ".png";
+  }
+
+  mkdir(kPfmRoot, 0777);
+  chmod(kPfmRoot, 0777);
+  mkdir(target == 1 ? kPfmGames : kPfmFolders, 0777);
+  chmod(target == 1 ? kPfmGames : kPfmFolders, 0777);
+  const std::string temp = destination + ".pfm-tmp-" +
+                           std::to_string((unsigned)getpid());
+  int output = open(temp.c_str(), O_WRONLY | O_CREAT | O_EXCL, 0666);
+  if (output < 0)
+    return false;
+  size_t written = 0;
+  while (written < data.size()) {
+    ssize_t n = write(output, data.data() + written, data.size() - written);
+    if (n <= 0) break;
+    written += (size_t)n;
+  }
+  bool ok = written == data.size() && fsync(output) == 0;
+  if (close(output))
+    ok = false;
+  if (!ok || !valid_png(temp)) {
+    unlink(temp.c_str());
+    return false;
+  }
+  if (rename(temp.c_str(), destination.c_str())) {
+    unlink(temp.c_str());
+    return false;
+  }
+  folder_image_target = 0;
+  folder_image_target_id.clear();
+  folder_image_entries.clear();
+  folder_image_source.clear();
+  if (target == 1)
+    refresh_game_icons();
+  else
+    refresh_home_folders();
+  return true;
+}
+
 
 #endif

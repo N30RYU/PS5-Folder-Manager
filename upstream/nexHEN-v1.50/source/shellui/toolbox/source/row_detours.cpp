@@ -438,6 +438,30 @@ int on_press_detour(MonoObject *Instance, MonoObject *element, MonoObject *e) {
 
     if (folder_draft_commit())
       close_folder_pages(editing ? 1 : 2);
+  } else if (id == "id_folder_image_source_internal") {
+    folder_image_set_source(-1);
+    queue_page_refresh(element, kFolderImageKey);
+  } else if (id.starts_with("id_folder_image_source_usb_")) {
+    const std::string suffix = id.substr(strlen("id_folder_image_source_usb_"));
+    if (!suffix.empty() &&
+        std::all_of(suffix.begin(), suffix.end(), ::isdigit)) {
+      folder_image_set_source(std::atoi(suffix.c_str()));
+      queue_page_refresh(element, kFolderImageKey);
+    }
+  } else if (id.starts_with("id_folder_image_file_")) {
+    const std::string suffix = id.substr(strlen("id_folder_image_file_"));
+    if (!suffix.empty() &&
+        std::all_of(suffix.begin(), suffix.end(), ::isdigit)) {
+      if (folder_image_select((size_t)std::strtoul(suffix.c_str(), nullptr, 10)))
+        close_settings_page();
+      else
+        notify("The PNG could not be assigned.");
+    }
+  } else if (id == "id_folder_image_restore") {
+    if (folder_image_restore())
+      close_settings_page();
+    else
+      notify("The original image could not be restored.");
   } else if (id == "id_button_update_toolbox") {
     open_update_prompt(current_setting_page());
   } else if (id == "id_datetime_update") {

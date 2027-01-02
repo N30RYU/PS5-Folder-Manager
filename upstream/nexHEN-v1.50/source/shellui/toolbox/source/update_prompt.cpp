@@ -36,8 +36,8 @@ void open_update_prompt(MonoObject *scene) {
     return;
 
   MonoObject *dialog = show_message_dialog(scene, "Update " NAME,
-                                           update_prompt_text, "RELEASE",
-                                           "NIGHTLY");
+                                           update_prompt_text, "UPDATE",
+                                           "CANCEL");
 
   if (!dialog) {
     send_update(UPDATE_RELEASE);
@@ -63,6 +63,4 @@ void poll_update_prompt() {
 
   if (choice == 0)
     send_update(UPDATE_RELEASE);
-  else if (choice == 1)
-    send_update(UPDATE_NIGHTLY);
 }
