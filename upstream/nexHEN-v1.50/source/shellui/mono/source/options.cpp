@@ -745,17 +745,23 @@ void create_json_detour(MonoObject *inst, MonoObject *array, MonoString *id,
     MonoRoot no_action(
         reinterpret_cast<MonoObject *>(mono_string_new(Root_Domain, "")));
     MonoString *action = reinterpret_cast<MonoString *>(no_action.get());
-    std::string suffix = "&titleid=" + folder_title;
+    const std::string suffix = "&titleid=" + folder_title;
 
-    add_option_entry(inst, array, "MENU_ID_FOLDER_EDIT", "★ Edit Folder",
-                     std::string(NAME) + "?FolderEdit" + suffix, action,
+    add_option_entry(inst, array, "MENU_ID_FOLDER_IMAGE",
+                     "★ Change Folder Image",
+                     std::string(NAME) + "?FolderImage" + suffix, action,
                      nullptr, true);
-
-    add_option_entry(inst, array, "MENU_ID_FOLDER_RENAME", "★ Rename Folder",
+    add_option_entry(inst, array, "MENU_ID_FOLDER_RENAME",
+                     "★ Rename Folder",
                      std::string(NAME) + "?FolderRename" + suffix, action,
                      nullptr, true);
-    add_option_entry(inst, array, "MENU_ID_FOLDER_DELETE", "★ Delete Folder",
+    add_option_entry(inst, array, "MENU_ID_FOLDER_DELETE",
+                     "★ Delete Folder",
                      std::string(NAME) + "?FolderDelete" + suffix, action,
+                     nullptr, true);
+    add_option_entry(inst, array, "MENU_ID_FOLDER_ORDER",
+                     "★ Sort Folder Contents",
+                     std::string(NAME) + "?FolderOrder" + suffix, action,
                      nullptr, true);
 
     return;
@@ -769,6 +775,36 @@ void create_json_detour(MonoObject *inst, MonoObject *array, MonoString *id,
   if (id_string == "MENU_ID_CHECK_PATCH") {
     MonoRoot array_root(array), sub_root(subMenu);
     MonoRoot action_root(reinterpret_cast<MonoObject *>(actionId));
+
+    if (!title.empty() && home_folders_active()) {
+      const std::vector<FolderOption> folder_actions = folder_options(title);
+      bool already_in_folder = false;
+
+      for (const FolderOption &option : folder_actions)
+        if (option.id == "MENU_ID_FOLDER_REMOVE") {
+          already_in_folder = true;
+          break;
+        }
+
+      if (already_in_folder) {
+        add_option_entry(inst, array, "MENU_ID_RENAME_TITLE", "★ Rename",
+                         rename_option_uri(title), actionId, subMenu, enable);
+        add_option_entry(inst, array, "MENU_ID_FOLDER_IMAGE",
+                         "★ Change Game Image",
+                         std::string(NAME) + "?FolderImage&titleid=" + title,
+                         actionId, subMenu, true);
+        for (const FolderOption &option : folder_actions)
+          if (option.id == "MENU_ID_FOLDER_REMOVE")
+            add_option_entry(inst, array, option.id.c_str(), option.label,
+                             option.url, actionId, subMenu, true);
+      } else {
+        for (const FolderOption &option : folder_actions)
+          add_option_entry(inst, array, option.id.c_str(), option.label,
+                           option.url, actionId, subMenu, true);
+      }
+
+      return;
+    }
 
     add_option_entry(inst, array, "MENU_ID_CHEATS", "★ Cheats & Patches",
                      std::string(NAME) + "?Cheats" +
@@ -784,11 +820,6 @@ void create_json_detour(MonoObject *inst, MonoObject *array, MonoString *id,
                        "psappinst:pat-uninstall?titleid=" + title, actionId,
                        subMenu, enable);
     }
-
-    if (!title.empty() && home_folders_active())
-      for (const FolderOption &option : folder_options(title))
-        add_option_entry(inst, array, option.id.c_str(), option.label,
-                         option.url, actionId, subMenu, true);
 
     return;
   }
