@@ -101,6 +101,6 @@ bool close_settings_page();
 bool settings_page_open();
 std::string folder_sort_xml();
 std::string folder_image_xml();
-std::string folder_image_xml();
+
 
 #endif
