@@ -40,7 +40,7 @@ jobs:
             git rm -r --cached --ignore-unmatch "$path" >/dev/null
             rm -rf -- "$path"
             git submodule add --depth 1 "$url" "$path"
-          done < <(git config -f .gitmodules --get-regexp '^submodule\\..*\\.path$')
+          done < <(git config -f .gitmodules --get-regexp '^submodule\..*\.path$')
           git submodule status
 
       - name: Checkout PS5 SDK
