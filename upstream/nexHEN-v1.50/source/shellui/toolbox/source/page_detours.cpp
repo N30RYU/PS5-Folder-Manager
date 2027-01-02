@@ -363,7 +363,7 @@ const char *toolbox_refresh_key() {
   if (toolbox_page == kFolderEditPage)
     return kFolderSortKey;
 
-  if (toolbox_page == kFolderImagePage)
+  if (toolbox_page == kFolderImageKey)
     return kFolderImageKey;
 
   return nullptr;
@@ -803,7 +803,7 @@ static bool route_boot(MonoString *uri, int opt,
     open_folder_page(kFolderEditPage);
     return true;
   case FolderUri::OpenImage:
-    open_folder_page(kFolderImagePage);
+    open_folder_page(kFolderImageKey);
     return true;
   case FolderUri::NotOurs:
     break;
