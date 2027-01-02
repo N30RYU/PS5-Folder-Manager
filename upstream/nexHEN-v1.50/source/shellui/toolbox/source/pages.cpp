@@ -888,6 +888,9 @@ static bool page_resource_for(const std::string &page, const char **file,
   } else if (page == "overlay_order") {
     *file = kOverlayOrderFile;
     *root = kOverlayOrderPage;
+  } else if (page == kFolderImageKey) {
+    *file = "folder_image.xml";
+    *root = kFolderImagePage;
   } else if (page == kFolderSortKey) {
     static std::string sort_file;
 
@@ -1020,6 +1023,8 @@ static bool generate_page_xml(const std::string &page, std::string &xml) {
     xml = overlay_order_xml();
   else if (page == kFolderSortKey)
     xml = folder_sort_xml();
+  else if (page == kFolderImageKey)
+    xml = folder_image_xml();
   else if (page.starts_with(kPackageSourceFile))
     xml = package_source_xml(page.substr(strlen(kPackageSourceFile)));
   else if (page.starts_with(kPluginAutoFile))
