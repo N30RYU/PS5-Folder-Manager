@@ -120,6 +120,7 @@ along with this program; see the file COPYING. If not, see
   var searchPoll = null;
   var searchTagged = null;
   var folders = readFolders(g.__nexhenFolders);
+  var gameIcons = g.__nexhenGameIcons || {};
   var names = NX.titleNames();
   var view = null;
   var userSort = typeof g.__nexhenFolderSort === "string" ? g.__nexhenFolderSort : "";
@@ -2014,19 +2015,31 @@ along with this program; see the file COPYING. If not, see
   }
 
   function launchable(data) {
-    if (!data || typeof data !== "object" ||
-        typeof data.tileDeeplinkUri !== "string" ||
-        data.tileDeeplinkUri.indexOf(STORE_HUB) !== 0 ||
-        typeof data.titleId !== "string" || !TITLE_ID.test(data.titleId) ||
-        FOLDER_ID.test(data.titleId) ||
-        data.isInMediaSpace || data.isInstalled === false ||
-        data.isExtHDDDisconnectedTitle || data.numTitles > 1)
+    if (!data || typeof data !== "object")
+      return data;
+
+    var customIcon = typeof data.titleId === "string"
+                         ? gameIcons[data.titleId] : null;
+    var canLaunch =
+        typeof data.tileDeeplinkUri === "string" &&
+        data.tileDeeplinkUri.indexOf(STORE_HUB) === 0 &&
+        typeof data.titleId === "string" && TITLE_ID.test(data.titleId) &&
+        !FOLDER_ID.test(data.titleId) &&
+        !data.isInMediaSpace && data.isInstalled !== false &&
+        !data.isExtHDDDisconnectedTitle && !(data.numTitles > 1);
+
+    if (!canLaunch && !(typeof customIcon === "string" && customIcon))
       return data;
 
     var out = NX.copy(data);
 
-    out.tileDeeplinkUri = LAUNCH_URI + data.titleId;
-    once("launch", "tiles open the title directly");
+    if (canLaunch) {
+      out.tileDeeplinkUri = LAUNCH_URI + data.titleId;
+      once("launch", "tiles open the title directly");
+    }
+
+    if (typeof customIcon === "string" && customIcon)
+      out.icon0PathWithTs = customIcon;
 
     return out;
   }
@@ -2193,8 +2206,10 @@ along with this program; see the file COPYING. If not, see
     return best;
   }
 
-  g.__nexhenFoldersSync = function (saved, next) {
+  g.__nexhenFoldersSync = function (saved, next, savedIcons, iconsNext) {
     version = next;
+    if (savedIcons && typeof savedIcons === "object")
+      gameIcons = savedIcons;
     folders = readFolders(saved);
     names = NX.titleNames();
     view = null;
