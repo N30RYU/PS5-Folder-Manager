@@ -90,6 +90,54 @@ static std::string title_name(const std::string &title) {
   return names[title];
 }
 
+
+std::string folder_image_xml() {
+  XMLDocument doc;
+  XMLElement *list =
+      begin_settings_doc(doc, kFolderImagePage, "Choose Image");
+
+  add_row(doc, list, "button", "id_folder_image_source_internal",
+          "Internal custom images", "Browse data/PS5 Folder Manager/custom/",
+          nullptr);
+
+  for (int usb = 0; usb < 8; ++usb) {
+    const std::string directory = "/mnt/usb" + std::to_string(usb) + "/";
+    struct stat st {};
+    if (!stat(directory.c_str(), &st) && S_ISDIR(st.st_mode))
+      add_row(doc, list, "button",
+              "id_folder_image_source_usb_" + std::to_string(usb),
+              "USB " + std::to_string(usb), "Browse PNG images", nullptr);
+  }
+
+  add_row(doc, list, "button", "id_folder_image_restore",
+          "Restore Original", "Remove the custom image", nullptr);
+
+  const std::vector<std::string> images = folder_image_files();
+  if (images.empty()) {
+    add_label(doc, list, "id_folder_image_empty",
+              "No valid PNG images found in this source.");
+  } else {
+    for (size_t i = 0; i < images.size(); ++i) {
+      const std::string &path = images[i];
+      const size_t slash = path.find_last_of('/');
+      const std::string name =
+          slash == std::string::npos ? path : path.substr(slash + 1);
+      struct stat st {};
+      std::string details = path;
+      if (!stat(path.c_str(), &st))
+        details += " · " + std::to_string((unsigned long long)st.st_size) +
+                   " bytes";
+      XMLElement *row =
+          add_row(doc, list, "button",
+                  "id_folder_image_file_" + std::to_string(i),
+                  name, details, nullptr);
+      row->SetAttribute("icon", doubled_slashes(path).c_str());
+    }
+  }
+
+  return print_settings_doc(doc);
+}
+
 std::string folder_sort_xml() {
   XMLDocument doc;
   FolderDraftView draft = folder_draft();
@@ -101,6 +149,13 @@ std::string folder_sort_xml() {
     add_label(doc, list, "id_folder_draft_none",
               "Choose the game again with Add to Folder in its Options menu.");
     return print_settings_doc(doc);
+  }
+
+  if (draft.edit) {
+    XMLElement *image = add_row(doc, list, "link", "id_folder_edit_image",
+                                "Change Folder Image",
+                                "Choose a PNG for this folder", nullptr);
+    image->SetAttribute("file", "folder_image.xml");
   }
 
   for (size_t i = 0; i < draft.titles.size(); i++) {
