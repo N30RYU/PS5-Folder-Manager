@@ -772,7 +772,67 @@ void paint(std::vector<uint8_t> &card, const Image &image, int left, int top,
 }
 }
 
-std::string folder_icon(const std::vector<std::string> &titles) {
+std::string folder_custom_name(const std::string &name) {
+  std::string safe;
+  bool underscore = false;
+
+  for (unsigned char c : name) {
+    bool valid = (c >= 'a' && c <= 'z') ||
+                 (c >= 'A' && c <= 'Z') ||
+                 (c >= '0' && c <= '9') || c == '-' || c == '_';
+
+    if (valid) {
+      safe.push_back((char)c);
+      underscore = false;
+    } else if (!underscore && !safe.empty()) {
+      safe.push_back('_');
+      underscore = true;
+    }
+  }
+
+  while (!safe.empty() && safe.back() == '_')
+    safe.pop_back();
+
+  return safe;
+}
+
+bool valid_png(const std::string &path) {
+  Image image;
+  return decode_png(path, image);
+}
+
+std::string folder_icon(const std::vector<std::string> &titles,
+                        const std::string &folder_name) {
+  const std::string safe_name = folder_custom_name(folder_name);
+
+  if (!safe_name.empty()) {
+    const std::string root = DATA_DIR "PS5 Folder Manager/";
+    const std::string directory = root + "folders/";
+    const std::string custom = directory + safe_name + ".png";
+    const std::string legacy =
+        std::string(kIconDir) + "custom/" + safe_name + ".png";
+
+    mkdir(root.c_str(), 0777);
+    chmod(root.c_str(), 0777);
+    mkdir(directory.c_str(), 0777);
+    chmod(directory.c_str(), 0777);
+
+    Image image;
+    if (decode_png(custom, image)) {
+      hen_log(INFO, "[Folders] Using PFM folder icon %s", custom.c_str());
+      return custom;
+    }
+    if (access(custom.c_str(), R_OK) == 0)
+      hen_log(WARN, "[Folders] Invalid PFM folder icon: %s", custom.c_str());
+
+    if (decode_png(legacy, image)) {
+      hen_log(INFO, "[Folders] Using legacy custom icon %s", legacy.c_str());
+      return legacy;
+    }
+    if (access(legacy.c_str(), R_OK) == 0)
+      hen_log(WARN, "[Folders] Invalid legacy folder icon: %s", legacy.c_str());
+  }
+
   std::vector<std::string> files;
   uint32_t hash = 2166136261u;
 
