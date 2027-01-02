@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - fix/folder-image-navigation-liveshell-rename
     paths-ignore:
       - "**/*.md"
       - ".github/ISSUE_TEMPLATE/**"
@@ -144,13 +145,22 @@ jobs:
           print("Verified compressed bootstrapper payload inside final nexHEN.elf")
           PY
           sha256sum "$packed_blob" "$unpacked_bootstrapper" "$container"
-          cp output/nexHEN-PS5.elf "$GITHUB_WORKSPACE/PS5FMv0.1.elf"
-          sha256sum "$GITHUB_WORKSPACE/PS5FMv0.1.elf"
+          if [[ "$GITHUB_REF_NAME" == "main" ]]; then
+            artifact_file="PS5FMv0.1.elf"
+            artifact_name="PS5FMv0.1"
+          else
+            artifact_file="PS5FM-test.elf"
+            artifact_name="PS5FM-test"
+          fi
+          cp output/nexHEN-PS5.elf "$GITHUB_WORKSPACE/$artifact_file"
+          sha256sum "$GITHUB_WORKSPACE/$artifact_file"
+          echo "PS5FM_ARTIFACT_FILE=$artifact_file" >> "$GITHUB_ENV"
+          echo "PS5FM_ARTIFACT_NAME=$artifact_name" >> "$GITHUB_ENV"
 
-      - name: Upload PS5FMv0.1.elf
+      - name: Upload PS5FM build
         uses: actions/upload-artifact@v4
         with:
-          name: PS5FMv0.1
-          path: PS5FMv0.1.elf
+          name: ${{ env.PS5FM_ARTIFACT_NAME }}
+          path: ${{ env.PS5FM_ARTIFACT_FILE }}
           if-no-files-found: error
           retention-days: 30
