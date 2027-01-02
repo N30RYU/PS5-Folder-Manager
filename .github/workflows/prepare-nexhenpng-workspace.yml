@@ -72,6 +72,8 @@ jobs:
           readelf -rW "$INNER" > "$META/readelf-relocations-inner.txt"
           readelf -nW "$INNER" > "$META/readelf-notes-inner.txt"
           objdump -x -h "$INNER" > "$META/objdump-inner.txt" 2>&1 || true
+          objdump -T "$INNER" > "$META/objdump-dynamic-symbols-inner.txt" 2>&1 || true
+          objdump -d -M intel "$INNER" > "$META/disassembly-inner.txt" 2>&1 || true
           strings -a -n 4 "$INNER" > "$META/strings-ascii-inner.txt"
           strings -a -el -n 4 "$INNER" > "$META/strings-utf16le-inner.txt"
           sha256sum nexHENpng.elf "$INNER" > "$META/SHA256SUMS-inner.txt"
