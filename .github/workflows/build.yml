@@ -1,0 +1,138 @@
+name: PS5 Folder Manager Build
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "**/*.md"
+      - ".github/ISSUE_TEMPLATE/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ps5fm-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-ps5:
+    runs-on: ubuntu-latest
+    env:
+      PS5_PAYLOAD_SDK: ${{ runner.tool_cache }}/ps-payload-sdk/ps5
+    steps:
+      - name: Checkout PS5 Folder Manager
+        uses: actions/checkout@v5
+
+      - name: Prepare nexHEN build repository and dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd upstream/nexHEN-v1.50
+          git init -q
+          git config user.name "GitHub Actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Prepare imported nexHEN source for CI"
+          while read -r key path; do
+            name="${key#submodule.}"
+            name="${name%.path}"
+            url="$(git config -f .gitmodules --get "submodule.$name.url")"
+            git rm -r --cached --ignore-unmatch "$path" >/dev/null
+            rm -rf -- "$path"
+            git submodule add --depth 1 "$url" "$path"
+          done < <(git config -f .gitmodules --get-regexp '^submodule\\..*\\.path$')
+          git submodule status
+
+      - name: Checkout PS5 SDK
+        uses: actions/checkout@v5
+        with:
+          repository: ps-payload-dev/sdk-nxg
+          path: .sdk
+
+      - name: Install host tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y cmake wget xz-utils python3
+          wget -q https://apt.llvm.org/llvm.sh
+          chmod +x llvm.sh
+          sudo ./llvm.sh 23
+          sudo apt-get install -y llvm-23 llvm-23-dev lld-23
+
+      - name: Install PS5 SDK
+        working-directory: .sdk
+        shell: bash
+        run: |
+          set -euo pipefail
+          export DESTDIR="$PS5_PAYLOAD_SDK"
+          make ps5 install NO_SETENV=1
+          ./libcxx.sh ps5
+
+      - name: Install PS5 libraries
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$PS5_PAYLOAD_SDK/target"
+          wget -q https://github.com/ps5-payload-dev/pacbrew-repo/releases/latest/download/ps5-payload-dev.tar.gz
+          tar xf ps5-payload-dev.tar.gz -C "$PS5_PAYLOAD_SDK/target" --strip-components=3 opt/ps5-payload-sdk/target/user/homebrew
+          rm ps5-payload-dev.tar.gz
+
+      - name: Fetch kstuff-ng
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p upstream/nexHEN-v1.50/assets/PS5
+          gh release download -R EchoStretch/kstuff-ng -p kstuff.elf -O upstream/nexHEN-v1.50/assets/PS5/kstuff-ng.elf --clobber
+
+      - name: Build PS5 payload
+        working-directory: upstream/nexHEN-v1.50
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./source/build_project.sh ps5 --no-color < /dev/null
+          test -s output/nexHEN-PS5.elf
+          test -s assets/PS5/shellui.elf
+          test -s assets/PS5/daemon.elf
+          test -s output/PS5/bin/shellui.elf
+          test -s output/PS5/bin/daemon.elf
+          test -s output/PS5/bin/bootstrapper.elf
+
+      - name: Verify embedded shellui and daemon payloads
+        working-directory: upstream/nexHEN-v1.50
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in shellui daemon; do
+            object="assets/PS5/objects/$name.elf.o"
+            source="assets/PS5/$name.elf"
+            extracted="$RUNNER_TEMP/$name.embedded.elf"
+            test -s "$object"
+            test -s "$source"
+            objcopy --dump-section ".data=$extracted" "$object"
+            cmp --silent "$source" "$extracted"
+            sha256sum "$source" "$extracted"
+            python3 - "$source" output/PS5/bin/bootstrapper.elf "$name" <<'PY'
+          import pathlib, sys
+          asset = pathlib.Path(sys.argv[1]).read_bytes()
+          container = pathlib.Path(sys.argv[2]).read_bytes()
+          name = sys.argv[3]
+          if container.find(asset) < 0:
+              raise SystemExit(f"{name}.elf bytes not found in linked bootstrapper.elf")
+          print(f"Verified {name}.elf bytes inside bootstrapper.elf")
+          PY
+          done
+          cp output/nexHEN-PS5.elf "$GITHUB_WORKSPACE/PS5FMv0.1.elf"
+          sha256sum "$GITHUB_WORKSPACE/PS5FMv0.1.elf"
+
+      - name: Upload PS5FMv0.1.elf
+        uses: actions/upload-artifact@v4
+        with:
+          name: PS5FMv0.1
+          path: PS5FMv0.1.elf
+          if-no-files-found: error
+          retention-days: 30
