@@ -91,6 +91,7 @@ Además:
 - Se simplificó el selector PNG a la lista de la carpeta interna, sin contador ni detalles de tamaño/ruta.
 - Se añadió la resolución de IDs sintéticos `NEXFxxxxx` para que las acciones de imagen, renombrado, eliminación y ordenación identifiquen la carpeta correcta.
 - Se añadió el handler de `FolderOrder` para abrir el editor del contenido de la carpeta.
+- Se conectaron L1/R1 con `folder_draft_swap` y la actualización de la lista para mover los juegos dentro de la carpeta; no cambia el orden de las carpetas de la biblioteca.
 - Se actualizó el menú OPTIONS en `options.cpp` para ajustarlo a la estructura definida en la sección 2.
 - Se cambió el origen del actualizador a los releases de PS5 Folder Manager y se eliminó la instalación automática.
 - Las ramas de referencia no se modificaron.

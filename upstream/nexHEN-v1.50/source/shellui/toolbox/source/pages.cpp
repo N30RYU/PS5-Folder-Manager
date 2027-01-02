@@ -76,6 +76,22 @@ static bool movable_row(const std::string &id) {
   return payload_row_key(id, prefix, key) || overlay_row_number(id) >= 0;
 }
 
+static bool folder_slot_index(const std::string &id, int &slot) {
+  if (!id.starts_with(kFolderSlotPrefix))
+    return false;
+
+  const std::string suffix = id.substr(strlen(kFolderSlotPrefix));
+  if (suffix.empty())
+    return false;
+
+  for (char c : suffix)
+    if (!isdigit((unsigned char)c))
+      return false;
+
+  slot = atoi(suffix.c_str());
+  return true;
+}
+
 static std::vector<std::string> live_payload_rows(MonoObject *element) {
   std::vector<std::string> ids;
   MonoRoot parent(
@@ -643,7 +659,10 @@ void sync_footer_hints() {
   MonoRoot focused(call_method(manager.get(), "GetFocusedMenuItem", 0));
   std::string id =
       focused.get() ? get_property_value(focused.get(), "Id") : std::string();
-  const bool wanted = movable_row(id);
+  int folder_slot = -1;
+  const bool folder_row =
+      page == kFolderSortPage && folder_slot_index(id, folder_slot);
+  const bool wanted = movable_row(id) || folder_row;
   const bool cheats = page == "id_cheats";
 
   if (cheats)
@@ -717,6 +736,16 @@ void handle_pad_buttons() {
   }
 
   const std::string id = get_property_value(focused.get(), "Id");
+  const std::string page = current_page_id(manager.get());
+
+  if (page == kFolderSortPage) {
+    int slot = -1;
+    if (folder_slot_index(id, slot)) {
+      if (folder_draft_swap(slot, up ? -1 : 1) >= 0)
+        refresh_now();
+      return;
+    }
+  }
 
   move_payload_row(manager.get(), focused.get(), id, up);
 }
