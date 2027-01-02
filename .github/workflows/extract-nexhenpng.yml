@@ -1,0 +1,86 @@
+name: Extract nexHENpng ELF
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/extract-nexhenpng.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install analysis tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y binutils file binwalk
+          python3 -m pip install --break-system-packages pyelftools
+      - name: Extract and inspect ELF
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p extraction/nexHENpng/{metadata,carved,sections}
+          test -s nexHENpng.elf
+          sha256sum nexHENpng.elf > extraction/nexHENpng/metadata/SHA256SUMS.txt
+          sha1sum nexHENpng.elf > extraction/nexHENpng/metadata/SHA1SUMS.txt
+          file nexHENpng.elf > extraction/nexHENpng/metadata/file.txt
+          readelf -aW nexHENpng.elf > extraction/nexHENpng/metadata/readelf.txt 2>&1 || true
+          objdump -x -h nexHENpng.elf > extraction/nexHENpng/metadata/objdump.txt 2>&1 || true
+          strings -a -n 4 nexHENpng.elf > extraction/nexHENpng/metadata/strings-ascii.txt
+          strings -a -el -n 4 nexHENpng.elf > extraction/nexHENpng/metadata/strings-utf16le.txt
+          binwalk nexHENpng.elf > extraction/nexHENpng/metadata/binwalk-signatures.txt 2>&1 || true
+          binwalk -eM --directory extraction/nexHENpng/carved nexHENpng.elf > extraction/nexHENpng/metadata/binwalk-extract.txt 2>&1 || true
+          python3 - <<'PY'
+          from elftools.elf.elffile import ELFFile
+          import json, os, hashlib
+          src='nexHENpng.elf'
+          with open(src,'rb') as f:
+              elf=ELFFile(f)
+              data={'class':elf.elfclass,'endianness':'little' if elf.little_endian else 'big','machine':elf['e_machine'],'type':elf['e_type'],'entry_point':hex(elf['e_entry']),'sections':[],'segments':[]}
+              for s in elf.iter_sections():
+                  item={'name':s.name,'type':s['sh_type'],'address':hex(s['sh_addr']),'offset':s['sh_offset'],'size':s['sh_size'],'flags':s['sh_flags']}
+                  data['sections'].append(item)
+                  if s['sh_type'] != 'SHT_NOBITS' and s['sh_size'] and s.name:
+                      out='extraction/nexHENpng/sections/'+s.name.replace('/','_')
+                      with open(out,'wb') as g: g.write(s.data())
+              for p in elf.iter_segments():
+                  data['segments'].append({'type':p['p_type'],'offset':p['p_offset'],'virtual_address':hex(p['p_vaddr']),'file_size':p['p_filesz'],'memory_size':p['p_memsz'],'flags':p['p_flags']})
+          with open('extraction/nexHENpng/metadata/elf-structure.json','w') as f: json.dump(data,f,indent=2)
+          # Carve complete embedded PNG files, preserving their original bytes.
+          raw=open(src,'rb').read()
+          sig=b'\x89PNG\r\n\x1a\n'
+          pos=0; n=0
+          while True:
+              start=raw.find(sig,pos)
+              if start<0: break
+              end=raw.find(b'IEND\xaeB\x60\x82',start)
+              if end<0: pos=start+len(sig); continue
+              end+=8; n+=1
+              with open(f'extraction/nexHENpng/carved/png-{n:03d}-offset-{start:08x}.png','wb') as f: f.write(raw[start:end])
+              pos=end
+          with open('extraction/nexHENpng/metadata/png-carve-count.txt','w') as f: f.write(f'{n} PNG image(s) carved\n')
+          PY
+      - name: Commit extraction to main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add extraction/nexHENpng
+          if git diff --cached --quiet; then
+            echo "No extraction output to commit"
+          else
+            git commit -m "Extract and inspect nexHENpng ELF"
+            git push origin HEAD:main
+          fi
+      - name: Upload extraction artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexHENpng-elf-extraction
+          path: extraction/nexHENpng/
+          if-no-files-found: error
