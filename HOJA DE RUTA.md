@@ -67,7 +67,7 @@ Este documento es la referencia persistente del trabajo. Antes de continuar una 
 
 ## 1. Reglas de trabajo no negociables
 
-- Las ramas de trabajo son temporales: se utilizarán solo durante el desarrollo y hasta obtener compilaciones satisfactorias, verificadas y listas para que el usuario las pruebe en una PS5. Tras alcanzar ese hito, integrar/publicar el resultado en `main`; no mantener ramas de trabajo como destino permanente. Antes de modificar archivos originales de `main`, conservar un backup verificable. La hoja de ruta se mantiene en `main` como referencia.
+- Las ramas `backup/main-before-nexhen-v1.50-2027-01-02`, `experiment/nexhen-v1.50-import` y `work/pfm-folder-images-v1.50` se conservan como referencias permanentes del proyecto; no eliminarlas ni reutilizarlas para otros fines. `main` es la rama principal actual. Las ramas de referencia no se integran automáticamente: comparar sus cambios con `main` y decidir cada integración por separado. Antes de modificar archivos originales de `main`, conservar un backup verificable. La hoja de ruta se mantiene en `main` como referencia.
 - No tocar la instalación local del usuario, bases de datos Sony ni datos de usuario.
 - No compilar la ELF de PS4: esa build se descarta y no se volverá a generar. La única compilación prevista es el target/branch PS5 de nexHEN; el archivo de salida debe llamarse exactamente `PS5 Folder Manager.elf`. No iniciar la compilación hasta completar todas las funciones previstas. El usuario ha especificado y autorizado el objetivo/nombre de salida; la condición de finalización funcional sigue vigente. No instalar sin autorización expresa.
 - No modificar `pfm_video.cpp`, LiveShell ni código/repositorios PS3.
@@ -307,3 +307,31 @@ Aún no implementada.
 - Prioridad 4: ocultar Toolbox, preservando las dependencias necesarias para el flujo contextual.
 - Prioridad 5: pestañas LaunchBox y SteamGridDB en el selector PNG, cuadrícula 2 × 3 y seis búsquedas por juego (tres por nombre completo y tres por las dos palabras más largas).
 - Este cambio actualiza únicamente la hoja de ruta de `main`; no modifica código fuente ni inicia una compilación.
+
+
+---
+
+## 7. Ramas conservadas y finalidad — 2027-01-02
+
+Estas ramas se mantienen en el repositorio como referencias permanentes. No eliminarlas, renombrarlas, sobrescribirlas ni reutilizarlas para otro trabajo sin autorización expresa.
+
+| Rama | Finalidad | Uso previsto |
+|---|---|---|
+| `main` | Rama principal actual. Su árbol corresponde a la importación de `experiment/nexhen-v1.50-import`, con `README.md` y esta hoja de ruta conservados. | Desarrollo principal y publicación de cambios aprobados. |
+| `backup/main-before-nexhen-v1.50-2027-01-02` | Copia de seguridad del antiguo `main`, anterior al reemplazo por nexHEN v1.50. Conserva el estado íntegro anterior. | Referencia histórica para consultar y recuperar código anterior. Mantener intacta. |
+| `experiment/nexhen-v1.50-import` | Rama de la importación original de nexHEN v1.50 que sirvió como base del nuevo `main`. | Referencia de la importación limpia, útil para comparar la base original con cambios posteriores. |
+| `work/pfm-folder-images-v1.50` | Rama derivada del experimento con 15 commits adicionales de desarrollo del sistema de imágenes de PS5 Folder Manager. Incluye trabajo de imágenes personalizadas, catálogo, selector/importación y presentación en las tarjetas. | Fuente de cambios candidatos para recuperar e integrar en `main`, previa comparación y revisión. No asumir que sus 15 commits ya están en `main`. |
+
+### Reglas para estas ramas
+
+- Las tres ramas de referencia deben permanecer disponibles aunque sus cambios se integren posteriormente en `main`.
+- No hacer merges automáticos ni copiar árboles completos sin revisar el diff.
+- Antes de recuperar trabajo de `work/pfm-folder-images-v1.50`, comparar sus 15 commits y archivos modificados con el `main` actual; integrar solo lo necesario y resolver conflictos conservando el comportamiento definido en esta hoja.
+- El backup del antiguo `main` es de solo referencia: no usarlo como rama de desarrollo ordinaria.
+- Actualizar esta sección si se crea una nueva rama permanente o cambia justificadamente la finalidad de una existente.
+
+### Registro de esta actualización
+
+- Verificadas en GitHub las tres ramas de referencia indicadas en la tabla.
+- Confirmado que la hoja de ruta se actualiza en `main`.
+- Esta modificación documenta y preserva las ramas; no fusiona ramas, no cambia código fuente y no inicia una compilación.
