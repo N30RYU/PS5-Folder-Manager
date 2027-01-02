@@ -340,6 +340,7 @@ static bool is_cheats_settings = false;
 static bool is_config_settings = false;
 static bool is_overlay_order = false;
 static bool is_folder_sort = false;
+static bool is_folder_image = false;
 static bool cheats_shortcut = false;
 static bool stock_debug_open = false;
 static bool stock_debug_mini = false;
@@ -361,6 +362,9 @@ const char *toolbox_refresh_key() {
 
   if (toolbox_page == kFolderEditPage)
     return kFolderSortKey;
+
+  if (toolbox_page == kFolderImagePage)
+    return kFolderImageKey;
 
   return nullptr;
 }
@@ -393,7 +397,7 @@ bool our_settings_page() {
   return is_debug_settings || is_pkg_installer || is_pkg_queue ||
          is_payloads_settings || is_auto_payloads_settings ||
          is_plugins_settings || is_cheats_settings || is_config_settings ||
-         is_overlay_order || is_folder_sort || !pkg_source_page.empty() ||
+         is_overlay_order || is_folder_sort || is_folder_image || !pkg_source_page.empty() ||
          !plugin_auto_page.empty() || !storage_folder_page.empty();
 }
 
@@ -449,6 +453,7 @@ uint64_t manifest_stream_detour(uint64_t Instance, MonoString *FileName) {
   is_cheats_settings = resource_is(resourceName, cheats_settings_xml);
   is_config_settings = resource_is(resourceName, config_settings_xml);
   is_overlay_order = is_overlay_order_resource(resourceName);
+  is_folder_image = resource_is(resourceName, "folder_image.xml");
 
   int folder_slot = folder_sort_slot(resourceName);
 
@@ -471,6 +476,8 @@ uint64_t manifest_stream_detour(uint64_t Instance, MonoString *FileName) {
     open_page = "overlay_order";
   else if (is_folder_sort)
     open_page = kFolderSortKey;
+  else if (is_folder_image)
+    open_page = kFolderImageKey;
   else if (!pkg_source_page.empty())
     open_page = kPackageSourceFile + pkg_source_page;
   else if (!plugin_auto_page.empty())
@@ -577,6 +584,10 @@ uint64_t manifest_stream_detour(uint64_t Instance, MonoString *FileName) {
   else if (is_folder_sort) {
     folder_draft_begin(folder_slot);
     new_xml_string = folder_sort_xml();
+  } else if (is_folder_image) {
+    if (toolbox_page == kFolderEditPage)
+      folder_image_begin_folder();
+    new_xml_string = folder_image_xml();
   } else if (!pkg_source_page.empty())
     new_xml_string = package_source_xml(pkg_source_page);
   else if (!plugin_auto_page.empty())
@@ -790,6 +801,9 @@ static bool route_boot(MonoString *uri, int opt,
     return true;
   case FolderUri::OpenEdit:
     open_folder_page(kFolderEditPage);
+    return true;
+  case FolderUri::OpenImage:
+    open_folder_page(kFolderImagePage);
     return true;
   case FolderUri::NotOurs:
     break;
