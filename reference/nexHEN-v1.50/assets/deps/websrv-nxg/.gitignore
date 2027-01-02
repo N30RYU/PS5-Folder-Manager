@@ -1,0 +1,6 @@
+*~
+*.o
+*.a
+build/
+deps/
+websrv_nxg-linux.elf

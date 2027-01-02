@@ -1,0 +1,22 @@
+Upstream: https://github.com/ItsJokerZz/nexHEN
+Tag: v1.50
+Commit: d28ee44c20797b213c6fa4b062f8b53acbfb08cc
+
+Pinned recursive submodule revisions:
+ 35619f78af989bad10bbbf837350c4b11790cea3 assets/deps/NineS (35619f7)
+ 3b921d8f8c6306f357e7cc9e677f138a7ff874cd assets/deps/binldr (heads/main)
+ 90a06cf17874f63d90c187333a6115e1f03b06f7 assets/deps/elfldr-nxg (90a06cf)
+ 17607284b7a8283694f8f238c03284cee4080740 assets/deps/ftpsrv-nxg (1760728)
+ fc4df38d8d4b122c2830d0bda3a20802f4fd2aa7 assets/deps/gdbsrv-nxg (fc4df38)
+ cd8d087dd7d6b0e2cc19cc2a4bcf11e4a5577945 assets/deps/klogsrv-nxg (heads/main)
+ acccaa9fbfd6ed66777f2a9a91dc771d11c28834 assets/deps/lib-ptrace (acccaa9)
+ e1a9a8dc1cb777e789fe310bdf11928f86dbc81a assets/deps/minhook (e1a9a8d)
+ 00db8a4bcf2013c4b2e98e04baf0c5c4e109baf7 assets/deps/ps4-kstuff (00db8a4)
+ 0f934052c0552fa696beed9624c17639ff36c33e assets/deps/rnps-dumper (0f93405)
+ b5d0aa2337bd75219df5c905425aa352887481ac assets/deps/rpcsrv (heads/main)
+ 9ea328e06070ecdc8990d6e79c6c1499ef7d37c0 assets/deps/shsrv-nxg (9ea328e)
+ 23856752fbd139da0b8ca6e471a13d5bcc99a08d assets/deps/tiny-aes (heads/master)
+ 8224e427b655b83dae5e2298f1e6919523a78737 assets/deps/tinyxml2 (heads/master)
+ b53485f6506c4f5a7ec46697744348e7795b5e22 assets/deps/websrv-nxg (b53485f)
+ 52f2742ffcc8e19ad8fed94c03b8b16337b28bd0 assets/deps/xz-embedded (heads/master)
+ 3a4e51569cbdf19726935cd308e69d395d051935 assets/deps/zlib (heads/develop)

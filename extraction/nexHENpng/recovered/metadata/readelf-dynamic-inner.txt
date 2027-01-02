@@ -1,0 +1,29 @@
+
+Dynamic section at offset 0x70000 contains 26 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libkernel_sys.sprx]
+ 0x0000000000000001 (NEEDED)             Shared library: [libSceNotification.sprx]
+ 0x0000000000000001 (NEEDED)             Shared library: [libSceSystemService.sprx]
+ 0x0000000000000001 (NEEDED)             Shared library: [libSceSysCore.sprx]
+ 0x0000000000000001 (NEEDED)             Shared library: [libSceUserService.sprx]
+ 0x0000000000000001 (NEEDED)             Shared library: [libSceLibcInternal.sprx]
+ 0x0000000000000001 (NEEDED)             Shared library: [libSceNet.sprx]
+ 0x0000000000000001 (NEEDED)             Shared library: [libkernel_web.sprx]
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
+ 0x0000000000000007 (RELA)               0x72270
+ 0x0000000000000008 (RELASZ)             51984 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffff9 (RELACOUNT)          2064
+ 0x0000000000000006 (SYMTAB)             0x6c1a0
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000005 (STRTAB)             0x6ff98
+ 0x000000000000000a (STRSZ)              8917 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x6f338
+ 0x0000000000000020 (PREINIT_ARRAY)      0x0
+ 0x0000000000000021 (PREINIT_ARRAYSZ)    0 (bytes)
+ 0x0000000000000019 (INIT_ARRAY)         0x6a188
+ 0x000000000000001b (INIT_ARRAYSZ)       152 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x6a220
+ 0x000000000000001c (FINI_ARRAYSZ)       0 (bytes)
+ 0x0000000000000000 (NULL)               0x0

@@ -1,0 +1,88 @@
+
+extraction/nexHENpng/carved/_nexHENpng.elf.extracted/1801C:     file format elf64-x86-64
+extraction/nexHENpng/carved/_nexHENpng.elf.extracted/1801C
+architecture: i386:x86-64, flags 0x00000150:
+HAS_SYMS, DYNAMIC, D_PAGED
+start address 0x0000000000000000
+
+Program Header:
+    LOAD off    0x0000000000004000 vaddr 0x0000000000000000 paddr 0x0000000000000000 align 2**14
+         filesz 0x00000000000445fb memsz 0x00000000000445fb flags rwx
+    LOAD off    0x000000000004c000 vaddr 0x0000000000048000 paddr 0x0000000000048000 align 2**14
+         filesz 0x0000000000036da0 memsz 0x0000000000036da0 flags rw-
+    LOAD off    0x0000000000084000 vaddr 0x0000000000080000 paddr 0x0000000000080000 align 2**14
+         filesz 0x00000000008a9684 memsz 0x00000000008aad58 flags rw-
+ DYNAMIC off    0x0000000000070000 vaddr 0x000000000006c000 paddr 0x000000000006c000 align 2**14
+         filesz 0x0000000000012da0 memsz 0x0000000000012da0 flags r--
+
+Dynamic Section:
+  NEEDED               libkernel_sys.sprx
+  NEEDED               libSceNotification.sprx
+  NEEDED               libSceSystemService.sprx
+  NEEDED               libSceSysCore.sprx
+  NEEDED               libSceUserService.sprx
+  NEEDED               libSceLibcInternal.sprx
+  NEEDED               libSceNet.sprx
+  NEEDED               libkernel_web.sprx
+  FLAGS                0x0000000000000008
+  FLAGS_1              0x0000000008000001
+  RELA                 0x0000000000072270
+  RELASZ               0x000000000000cb10
+  RELAENT              0x0000000000000018
+  RELACOUNT            0x0000000000000810
+  SYMTAB               0x000000000006c1a0
+  SYMENT               0x0000000000000018
+  STRTAB               0x000000000006ff98
+  STRSZ                0x00000000000022d5
+  GNU_HASH             0x000000000006f338
+  PREINIT_ARRAY        0x0000000000000000
+  PREINIT_ARRAYSZ      0x0000000000000000
+  INIT_ARRAY           0x000000000006a188
+  INIT_ARRAYSZ         0x0000000000000098
+  FINI_ARRAY           0x000000000006a220
+  FINI_ARRAYSZ         0x0000000000000000
+
+Sections:
+Idx Name          Size      VMA               LMA               File off  Algn
+  0 .text         000445fb  0000000000000000  0000000000000000  00004000  2**14
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .eh_frame_hdr 00002e4c  0000000000048000  0000000000048000  0004c000  2**14
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  2 .eh_frame     0000cf64  000000000004ae50  000000000004ae50  0004ee50  2**3
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  3 .gcc_except_table 00001f18  0000000000057db4  0000000000057db4  0005bdb4  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  4 .data.rel.ro  00004b70  0000000000059cd0  0000000000059cd0  0005dcd0  2**4
+                  CONTENTS, ALLOC, LOAD, DATA
+  5 .got          000003e0  000000000005e840  000000000005e840  00062840  2**3
+                  CONTENTS, ALLOC, LOAD, DATA
+  6 .rodata       0000b565  000000000005ec20  000000000005ec20  00062c20  2**5
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  7 .init_array   00000098  000000000006a188  000000000006a188  0006e188  2**3
+                  CONTENTS, ALLOC, LOAD, DATA
+  8 .fini_array   00000000  000000000006a220  000000000006a220  0006e220  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  9 .dynamic      000001a0  000000000006c000  000000000006c000  00070000  2**14
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+ 10 .dynsym       00003198  000000000006c1a0  000000000006c1a0  000701a0  2**3
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+ 11 .gnu.hash     00000c60  000000000006f338  000000000006f338  00073338  2**3
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+ 12 .dynstr       000022d5  000000000006ff98  000000000006ff98  00073f98  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+ 13 .rela.dyn     0000cb10  0000000000072270  0000000000072270  00076270  2**3
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+ 14 .note.gnu.build-id 00000020  000000000007ed80  000000000007ed80  00082d80  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+ 15 .data         008a9684  0000000000080000  0000000000080000  00084000  2**14
+                  CONTENTS, ALLOC, LOAD, DATA
+ 16 .bss          000016c8  0000000000929690  0000000000929690  0092d684  2**4
+                  ALLOC
+ 17 .comment      0000011b  0000000000000000  0000000000000000  0092d684  2**0
+                  CONTENTS, READONLY
+ 18 .llvm_jump_table_sizes 00000360  0000000000000000  0000000000000000  0092d79f  2**0
+                  CONTENTS, READONLY
+SYMBOL TABLE:
+no symbols
+
+

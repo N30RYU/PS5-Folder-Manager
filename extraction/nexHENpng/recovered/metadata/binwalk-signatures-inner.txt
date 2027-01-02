@@ -1,0 +1,449 @@
+
+DECIMAL       HEXADECIMAL     DESCRIPTION
+--------------------------------------------------------------------------------
+0             0x0             ELF, 64-bit LSB shared object, AMD x86-64, version 1 (FreeBSD)
+467352        0x72198         ESP Image (ESP32): segment count: 3, flash mode: QUIO, flash speed: 40MHz, flash size: 1MB, entry address: 0x10012, hash: none
+471648        0x73260         ESP Image (ESP32): segment count: 9, flash mode: QUIO, flash speed: 40MHz, flash size: 1MB, entry address: 0x50011, hash: none
+513152        0x7D480         mcrypt 2.2 encrypted data, algorithm: blowfish-448, mode: CBC, keymode: 8bit
+540792        0x84078         ELF, 64-bit LSB shared object, AMD x86-64, version 1 (FreeBSD)
+871102        0xD4ABE         Zip archive data, compressed size: 734028, uncompressed size: 1053747303, name:
+2241619       0x223453        ESP Image (ESP32): segment count: 11, flash mode: QUIO, flash size: 64MB, entry address: 0x841f0f2e, hash: sha256
+2241659       0x22347B        ESP Image (ESP32): segment count: 11, flash mode: QUIO, flash speed: 26MHz, flash size: 1MB, entry address: 0x1b848, hash: none
+2318658       0x236142        JBOOT STAG header, image id: 0, timestamp 0x38280000, image size: 26804215 bytes, image JBOOT checksum: 0x0, header JBOOT checksum: 0x4100
+2561104       0x271450        Base64 standard index table
+2584133       0x276E45        Copyright string: "Copyright (C) 2026 ItsJokerZz"
+2585157       0x277245        Copyright string: "Copyright (C) 2026 ItsJokerZz"
+2586133       0x277615        Copyright string: "Copyright (C) 2026 ItsJokerZz"
+2587077       0x2779C5        Copyright string: "Copyright (C) 2026 ItsJokerZz"
+2587893       0x277CF5        Copyright string: "Copyright (C) 2026 ItsJokerZz"
+2589941       0x2784F5        Copyright string: "Copyright (C) 2026 ItsJokerZz"
+2602149       0x27B4A5        Copyright string: "Copyright (C) 2026 ItsJokerZz"
+2604821       0x27BF15        Copyright string: "Copyright (C) 2026 ItsJokerZz"
+2627768       0x2818B8        ESP Image (ESP32): segment count: 3, flash mode: QUIO, flash speed: 40MHz, flash size: 1MB, entry address: 0x10012, hash: none
+2635856       0x283850        ESP Image (ESP32): segment count: 9, flash mode: QUIO, flash speed: 40MHz, flash size: 1MB, entry address: 0x50011, hash: none
+2665017       0x28AA39        ESP Image (ESP32): segment count: 12, flash mode: QUIO, flash speed: 40MHz, flash size: 1MB, entry address: 0x8000000, hash: none
+2681374       0x28EA1E        JBOOT STAG header, image id: 0, timestamp 0x2, image size: 13631488 bytes, image JBOOT checksum: 0xD, header JBOOT checksum: 0x0
+2738019       0x29C763        Copyright string: "Copyright (C) 2026 ItsJokerZz"
+2741061       0x29D345        Copyright string: "Copyright (C) 2026 ItsJokerZz"
+2755230       0x2A0A9E        Copyright string: "Copyright (C) 2026 ItsJokerZz"
+2807796       0x2AD7F4        Copyright string: "Copyright (C) 2026 ItsJokerZz"
+2869753       0x2BC9F9        Copyright string: "Copyright (C) 2026 ItsJokerZz"
+2874118       0x2BDB06        Copyright string: "Copyright (C) 2026 ItsJokerZz"
+2888056       0x2C1178        ELF, 64-bit LSB shared object, AMD x86-64, version 1 (FreeBSD)
+3006824       0x2DE168        ELF, 64-bit LSB shared object, AMD x86-64, version 1 (FreeBSD)
+3125384       0x2FB088        ELF, 64-bit LSB shared object, AMD x86-64, version 1 (FreeBSD)
+3348160       0x3316C0        ELF, 64-bit LSB shared object, AMD x86-64, version 1 (FreeBSD)
+3487712       0x3537E0        SHA256 hash constants, little endian
+3514824       0x35A1C8        ELF, 64-bit LSB shared object, AMD x86-64, version 1 (FreeBSD)
+3616318       0x372E3E        JBOOT STAG header, image id: 0, timestamp 0x1, image size: 508559360 bytes, image JBOOT checksum: 0x1, header JBOOT checksum: 0x0
+3631568       0x3769D0        ELF, 64-bit LSB shared object, AMD x86-64, version 1 (FreeBSD)
+3694002       0x385DB2        ESP Image (ESP32): segment count: 6, flash mode: QUIO, flash size: 16MB, entry address: 0xc7d84589, hash: none
+3758454       0x395976        bix header, header size: 64 bytes, header CRC: 0x0, created: 1970-05-31 13:47:50, image size: 33554433 bytes, Data Address: 0xB90B0000, Entry Point: 0x898B0C, data CRC: 0x2000080, image type: OS Kernel Image, compression type: none, image name: ""
+4067603       0x3E1113        HTML document header
+4067978       0x3E128A        HTML document footer
+4067986       0x3E1292        HTML document header
+4068335       0x3E13EF        HTML document footer
+4072347       0x3E239B        HTML document header
+4072422       0x3E23E6        HTML document footer
+4076014       0x3E31EE        HTML document header
+4076148       0x3E3274        HTML document footer
+4076225       0x3E32C1        HTML document header
+4076362       0x3E334A        HTML document footer
+4079098       0x3E3DFA        HTML document header
+4079217       0x3E3E71        HTML document footer
+4079225       0x3E3E79        HTML document header
+4079359       0x3E3EFF        HTML document footer
+4079367       0x3E3F07        HTML document header
+4079549       0x3E3FBD        HTML document footer
+4085998       0x3E58EE        HTML document header
+4086136       0x3E5978        HTML document footer
+4086160       0x3E5990        HTML document header
+4086274       0x3E5A02        HTML document footer
+4086282       0x3E5A0A        HTML document header
+4086391       0x3E5A77        HTML document footer
+4091674       0x3E6F1A        HTML document header
+4091800       0x3E6F98        HTML document footer
+4091808       0x3E6FA0        HTML document header
+4091934       0x3E701E        HTML document footer
+4096163       0x3E80A3        HTML document header
+4096262       0x3E8106        HTML document footer
+4100176       0x3E9050        HTML document header
+4100310       0x3E90D6        HTML document footer
+4101942       0x3E9736        HTML document header
+4102048       0x3E97A0        HTML document footer
+4103171       0x3E9C03        HTML document header
+4103298       0x3E9C82        HTML document footer
+4105918       0x3EA6BE        HTML document header
+4106053       0x3EA745        HTML document footer
+4106061       0x3EA74D        HTML document header
+4106188       0x3EA7CC        HTML document footer
+4106196       0x3EA7D4        HTML document header
+4106302       0x3EA83E        HTML document footer
+4106310       0x3EA846        HTML document header
+4106653       0x3EA99D        HTML document footer
+4106661       0x3EA9A5        HTML document header
+4106792       0x3EAA28        HTML document footer
+4113931       0x3EC60B        HTML document header
+4114061       0x3EC68D        HTML document footer
+4114131       0x3EC6D3        HTML document header
+4114338       0x3EC7A2        HTML document footer
+4121299       0x3EE2D3        HTML document header
+4121705       0x3EE469        HTML document footer
+4124225       0x3EEE41        HTML document header
+4124333       0x3EEEAD        HTML document footer
+4124341       0x3EEEB5        HTML document header
+4124454       0x3EEF26        HTML document footer
+4128893       0x3F007D        HTML document header
+4129002       0x3F00EA        HTML document footer
+4129010       0x3F00F2        HTML document header
+4129131       0x3F016B        HTML document footer
+4129204       0x3F01B4        HTML document header
+4129603       0x3F0343        HTML document footer
+4136890       0x3F1FBA        HTML document header
+4136969       0x3F2009        HTML document footer
+4137250       0x3F2122        HTML document header
+4137354       0x3F218A        HTML document footer
+4137362       0x3F2192        HTML document header
+4137476       0x3F2204        HTML document footer
+4137484       0x3F220C        HTML document header
+4137587       0x3F2273        HTML document footer
+4140081       0x3F2C31        HTML document header
+4140187       0x3F2C9B        HTML document footer
+4142325       0x3F34F5        HTML document header
+4142463       0x3F357F        HTML document footer
+4142471       0x3F3587        HTML document header
+4142574       0x3F35EE        HTML document footer
+4142582       0x3F35F6        HTML document header
+4142720       0x3F3680        HTML document footer
+4150549       0x3F5515        HTML document header
+4150683       0x3F559B        HTML document footer
+4153312       0x3F5FE0        PNG image, 660 x 660, 8-bit/color RGBA, non-interlaced
+4153403       0x3F603B        Zlib compressed data, compressed
+4320880       0x41EE70        AES S-Box
+4321136       0x41EF70        AES Inverse S-Box
+4322064       0x41F310        SHA256 hash constants, little endian
+4385905       0x42EC71        ESP Image (ESP32): segment count: 11, flash mode: QUIO, flash speed: 40MHz, flash size: 1MB, entry address: 0x8000000, hash: none
+4437315       0x43B543        Copyright string: "Copyright (C) 2024 idlesauce"
+4447891       0x43DE93        Copyright string: "Copyright (C) 2024 idlesauce"
+4461173       0x441275        Copyright string: "Copyright (C) 2024 idlesauce"
+4461843       0x441513        HTML document header
+4470089       0x443549        HTML document footer
+4470115       0x443563        Copyright string: "Copyright (C) 2024 idlesauce"
+4472783       0x443FCF        HTML document header
+4474321       0x4445D1        HTML document footer
+4478979       0x445803        Copyright string: "Copyright (C) 2024 idlesauce"
+4497571       0x44A0A3        Copyright string: "Copyright (C) 2024 idlesauce"
+4499267       0x44A743        Copyright string: "Copyright (C) 2024 idlesauce"
+4502549       0x44B415        Copyright string: "Copyright (C) 2024 idlesauce"
+4503219       0x44B6B3        HTML document header
+4513475       0x44DEC3        HTML document footer
+4513491       0x44DED3        Copyright string: "Copyright (C) 2024 idlesauce"
+4518627       0x44F2E3        Copyright string: "Copyright (C) 2024 idlesauce"
+4527235       0x451483        Copyright string: "Copyright (C) 2024 idlesauce"
+4534067       0x452F33        Copyright string: "Copyright (C) 2024 idlesauce"
+4536979       0x453A93        Copyright string: "Copyright (C) 2024 idlesauce"
+4551075       0x4571A3        Copyright string: "Copyright (C) 2024 idlesauce"
+4833768       0x49C1E8        ELF, 64-bit LSB shared object, AMD x86-64, version 1 (FreeBSD)
+4968040       0x4BCE68        ESP Image (ESP32): segment count: 1, flash mode: QUIO, flash speed: 40MHz, flash size: 1MB, entry address: 0x10012, hash: none
+4981256       0x4C0208        ELF, 64-bit LSB shared object, AMD x86-64, version 1 (FreeBSD)
+5179360       0x4F07E0        ESP Image (ESP32): segment count: 3, flash mode: QUIO, flash speed: 40MHz, flash size: 1MB, entry address: 0x12, hash: none
+5194344       0x4F4268        ELF, 64-bit LSB shared object, AMD x86-64, version 1 (FreeBSD)
+5264324       0x5053C4        PEM certificate
+5265062       0x5056A6        PEM certificate
+5265828       0x5059A4        PEM certificate
+5266741       0x505D35        Broadcom header, number of sections: 1230121828,
+5267951       0x5061EF        PEM certificate
+5269428       0x5067B4        PEM certificate
+5270705       0x506CB1        PEM certificate
+5272856       0x507518        PEM certificate
+5274768       0x507C90        PEM certificate
+5276136       0x5081E8        PEM certificate
+5277487       0x50872F        PEM certificate
+5278607       0x508B8F        PEM certificate
+5279947       0x5090CB        PEM certificate
+5281205       0x5095B5        PEM certificate
+5283186       0x509D72        PEM certificate
+5285098       0x50A4EA        PEM certificate
+5285901       0x50A80D        PEM certificate
+5286834       0x50ABB2        PEM certificate
+5288968       0x50B408        PEM certificate
+5291741       0x50BEDD        PEM certificate
+5292682       0x50C28A        PEM certificate
+5294265       0x50C8B9        PEM certificate
+5296157       0x50D01D        PEM certificate
+5298142       0x50D7DE        PEM certificate
+5299749       0x50DE25        PEM certificate
+5301125       0x50E385        PEM certificate
+5302480       0x50E8D0        PEM certificate
+5303348       0x50EC34        PEM certificate
+5305443       0x50F463        PEM certificate
+5306278       0x50F7A6        PEM certificate
+5307138       0x50FB02        PEM certificate
+5309143       0x5102D7        PEM certificate
+5310910       0x5109BE        PEM certificate
+5313275       0x5112FB        PEM certificate
+5314326       0x511716        PEM certificate
+5316348       0x511EFC        PEM certificate
+5317879       0x5124F7        PEM certificate
+5319864       0x512CB8        PEM certificate
+5321813       0x513455        PEM certificate
+5323201       0x5139C1        PEM certificate
+5324585       0x513F29        PEM certificate
+5325904       0x514450        PEM certificate
+5327286       0x5149B6        PEM certificate
+5328654       0x514F0E        PEM certificate
+5330570       0x51568A        PEM certificate
+5331393       0x5159C1        PEM certificate
+5333366       0x516176        PEM certificate
+5334717       0x5166BD        PEM certificate
+5336202       0x516C8A        PEM certificate
+5337407       0x51713F        PEM certificate
+5339491       0x517963        PEM certificate
+5340148       0x517BF4        PEM certificate
+5341726       0x51821E        PEM certificate
+5342578       0x518572        PEM certificate
+5343369       0x518889        PEM certificate
+5344200       0x518BC8        PEM certificate
+5346238       0x5193BE        PEM certificate
+5347013       0x5196C5        PEM certificate
+5349140       0x519F14        PEM certificate
+5350207       0x51A33F        PEM certificate
+5351575       0x51A897        PEM certificate
+5353097       0x51AE89        PEM certificate
+5355025       0x51B611        PEM certificate
+5356048       0x51BA10        PEM certificate
+5357984       0x51C1A0        PEM certificate
+5359445       0x51C755        PEM certificate
+5361459       0x51CF33        PEM certificate
+5362837       0x51D495        PEM certificate
+5363644       0x51D7BC        PEM certificate
+5364439       0x51DAD7        PEM certificate
+5366371       0x51E263        PEM certificate
+5367320       0x51E618        PEM certificate
+5368355       0x51EA23        PEM certificate
+5369849       0x51EFF9        PEM certificate
+5371111       0x51F4E7        PEM certificate
+5372802       0x51FB82        PEM certificate
+5373707       0x51FF0B        PEM certificate
+5375639       0x520697        PEM certificate
+5376869       0x520B65        PEM certificate
+5378842       0x52131A        PEM certificate
+5379738       0x52169A        PEM certificate
+5381850       0x521EDA        PEM certificate
+5383823       0x52268F        PEM certificate
+5385361       0x522C91        PEM certificate
+5386656       0x5231A0        PEM certificate
+5388596       0x523934        PEM certificate
+5390549       0x5240D5        PEM certificate
+5392055       0x5246B7        PEM certificate
+5392941       0x524A2D        PEM certificate
+5394288       0x524F70        PEM certificate
+5395550       0x52545E        PEM certificate
+5397523       0x525C13        PEM certificate
+5398911       0x52617F        PEM certificate
+5399746       0x5264C2        PEM certificate
+5401362       0x526B12        PEM certificate
+5403302       0x5272A6        PEM certificate
+5404093       0x5275BD        PEM certificate
+5404920       0x5278F8        PEM certificate
+5407042       0x528142        PEM certificate
+5409161       0x528989        PEM certificate
+5411329       0x529201        PEM certificate
+5412071       0x5294E7        PEM certificate
+5412947       0x529853        PEM certificate
+5415062       0x52A096        PEM certificate
+5416355       0x52A5A3        PEM certificate
+5418239       0x52ACFF        PEM certificate
+5419184       0x52B0B0        PEM certificate
+5420808       0x52B708        PEM certificate
+5421765       0x52BAC5        PEM certificate
+5422942       0x52BF5E        PEM certificate
+5424009       0x52C389        PEM certificate
+5425375       0x52C8DF        PEM certificate
+5427328       0x52D080        PEM certificate
+5428635       0x52D59B        PEM certificate
+5429401       0x52D899        PEM certificate
+5431293       0x52DFFD        PEM certificate
+5432137       0x52E349        PEM certificate
+5434106       0x52EAFA        PEM certificate
+5435368       0x52EFE8        PEM certificate
+5437069       0x52F68D        PEM certificate
+5438405       0x52FBC5        PEM certificate
+5440484       0x5303E4        PEM certificate
+5442368       0x530B40        PEM certificate
+5445178       0x53163A        PEM certificate
+5447228       0x531E3C        PEM certificate
+5448498       0x532332        PEM certificate
+5449321       0x532669        PEM certificate
+5450839       0x532C57        PEM certificate
+5452268       0x5331EC        PEM certificate
+5454160       0x533950        PEM certificate
+5455052       0x533CCC        PEM certificate
+5456968       0x534448        PEM certificate
+5458986       0x534C2A        PEM certificate
+5460004       0x535024        PEM certificate
+5462030       0x53580E        PEM certificate
+5463650       0x535E62        PEM certificate
+5464717       0x53628D        PEM certificate
+5466178       0x536842        PEM certificate
+5466948       0x536B44        PEM certificate
+5468929       0x537301        PEM certificate
+5469773       0x53764D        PEM certificate
+5471811       0x537E43        PEM certificate
+5473544       0x538508        PEM certificate
+5474920       0x538A68        PEM certificate
+5476438       0x539056        PEM certificate
+5478084       0x5396C4        PEM certificate
+5480008       0x539E48        PEM certificate
+5480880       0x53A1B0        PEM certificate
+5482268       0x53A71C        PEM certificate
+5484292       0x53AF04        PEM certificate
+5486346       0x53B70A        PEM certificate
+5488502       0x53BF76        PEM certificate
+5490577       0x53C791        PEM certificate
+5491412       0x53CAD4        PEM certificate
+5492780       0x53D02C        PEM certificate
+5494806       0x53D816        PEM certificate
+5496194       0x53DD82        PEM certificate
+5497584       0x53E2F0        PEM certificate
+5498773       0x53E795        PEM certificate
+5500705       0x53EF21        PEM certificate
+5502105       0x53F499        PEM certificate
+5503704       0x53FAD8        PEM certificate
+5504487       0x53FDE7        PEM certificate
+5505538       0x540202        PEM certificate
+5507527       0x5409C7        PEM certificate
+5509622       0x5411F6        PEM certificate
+5510498       0x541562        PEM certificate
+5512239       0x541C2F        PEM certificate
+5514250       0x54240A        PEM certificate
+5515090       0x542752        PEM certificate
+5517071       0x542F0F        PEM certificate
+5517776       0x5431D0        PEM certificate
+5519201       0x543761        PEM certificate
+5520540       0x543C9C        PEM certificate
+5522584       0x544498        PEM certificate
+5556503       0x54C917        mcrypt 2.2 encrypted data, algorithm: blowfish-448, mode: CBC, keymode: SHA-1 hash
+5561688       0x54DD58        ESP Image (ESP32): flash mode: QUIO, flash speed: 40MHz, flash size: 1MB, entry address: 0x10012, hash: none
+5571176       0x550268        ELF, 64-bit LSB shared object, AMD x86-64, version 1 (FreeBSD)
+5671191       0x568917        mcrypt 2.2 encrypted data, algorithm: blowfish-448, mode: CBC, keymode: SHA-1 hash
+5684712       0x56BDE8        ELF, 64-bit LSB shared object, AMD x86-64, version 1 (FreeBSD)
+5784687       0x58446F        mcrypt 2.2 encrypted data, algorithm: blowfish-448, mode: CBC, keymode: SHA-1 hash
+5796952       0x587458        ELF, 64-bit LSB shared object, AMD x86-64, version 1 (FreeBSD)
+5946263       0x5ABB97        mcrypt 2.2 encrypted data, algorithm: blowfish-448, mode: CBC, keymode: SHA-1 hash
+5961160       0x5AF5C8        ESP Image (ESP32-P4): segment count: 1, flash mode: QUIO, flash speed: 40MHz, flash size: 1MB, entry address: 0x0, hash: none
+5973032       0x5B2428        ELF, 64-bit LSB shared object, AMD x86-64, version 1 (FreeBSD)
+6073007       0x5CAAAF        mcrypt 2.2 encrypted data, algorithm: blowfish-448, mode: CBC, keymode: SHA-1 hash
+6075112       0x5CB2E8        ESP Image (ESP32-P4): segment count: 2, flash mode: QUIO, flash speed: 40MHz, flash size: 1MB, entry address: 0x0, hash: none
+6088087       0x5CE597        mcrypt 2.2 encrypted data, algorithm: blowfish-448, mode: CBC, keymode: SHA-1 hash
+6095552       0x5D02C0        ESP Image (ESP32): flash mode: QUIO, flash speed: 40MHz, flash size: 1MB, entry address: 0xfff10004, hash: none
+6111024       0x5D3F30        ESP Image (ESP32-P4): segment count: 1, flash mode: QUIO, flash speed: 40MHz, flash size: 1MB, entry address: 0x0, hash: none
+6129048       0x5D8598        ELF, 64-bit LSB shared object, AMD x86-64, version 1 (FreeBSD)
+6230574       0x5F122E        JBOOT STAG header, image id: 0, timestamp 0x1, image size: 527433728 bytes, image JBOOT checksum: 0x1, header JBOOT checksum: 0x0
+6245792       0x5F4DA0        ELF, 64-bit LSB shared object, AMD x86-64, version 1 (FreeBSD)
+6311864       0x604FB8        ESP Image (ESP32): segment count: 15, flash mode: QUOUT, flash speed: 40MHz, flash size: 1MB, entry address: 0x2444c700, hash: none
+6311877       0x604FC5        ESP Image (ESP32): segment count: 2, flash mode: QUOUT, flash speed: 40MHz, flash size: 1MB, entry address: 0x2444c700, hash: none
+6312280       0x605158        ESP Image (ESP32): segment count: 15, flash mode: QUOUT, flash speed: 40MHz, flash size: 1MB, entry address: 0x2444c700, hash: none
+6312293       0x605165        ESP Image (ESP32): segment count: 2, flash mode: QUOUT, flash speed: 40MHz, flash size: 1MB, entry address: 0x2444c700, hash: none
+6409664       0x61CDC0        XML document, version: "1.0"
+6411920       0x61D690        ELF, 64-bit LSB shared object, AMD x86-64, version 1 (FreeBSD)
+6511184       0x635A50        SHA256 hash constants, little endian
+6544856       0x63DDD8        ELF, 64-bit LSB shared object, AMD x86-64, version 1 (SYSV)
+6751201       0x6703E1        ESP Image (ESP32-S2): segment count: 10, flash mode: DIO, flash speed: 40MHz, flash size: 1MB, entry address: 0x21bde800, hash: none
+6925474       0x69ACA2        bix header, header size: 64 bytes, header CRC: 0x486BC9, created: 2000-04-13 22:02:48, image size: 361778317 bytes, Data Address: 0x34084C8D, Entry Point: 0x7C081474, data CRC: 0x194C89F7, compression type: bzip2, image name: ""
+7022536       0x6B27C8        ESP Image (ESP32): segment count: 12, flash mode: FAST_READ, flash speed: 40MHz, flash size: 1MB, entry address: 0x7b8b4800, hash: none
+7035255       0x6B5977        bix header, header size: 64 bytes, header CRC: 0x49FFC4, created: 2009-01-31 03:27:52, image size: 1228522620 bytes, Data Address: 0xE04489BB, Entry Point: 0x80000000, data CRC: 0x4183FE01, OS: pSOS, compression type: gzip, image name: ""
+7040375       0x6B6D77        bix header, header size: 64 bytes, header CRC: 0x49FFC7, created: 2009-01-31 03:32:08, image size: 1228523388 bytes, Data Address: 0xE04C8B73, Entry Point: 0x58807B08, data CRC: 0x498B06, image name: ""
+7152569       0x6D23B9        ESP Image (ESP32): segment count: 4, flash mode: SLOW_READ, flash speed: 40MHz, flash size: 1MB, entry address: 0xe0894c00, hash: none
+7737533       0x7610BD        ESP Image (ESP32): segment count: 15, flash mode: QUOUT, flash speed: 40MHz, flash size: 1MB, entry address: 0x10c1f600, hash: none
+8175163       0x7CBE3B        Unix path: /dev/mp4/dump
+8191976       0x7CFFE8        SQLite 3.x database,, user version 117703942
+8246312       0x7DD428        SQLite 3.x database,, user version 202182159
+8449856       0x80EF40        ELF, 64-bit LSB shared object, AMD x86-64, version 1 (SYSV)
+8478621       0x815F9D        Unix path: /home/runner/work/kstuff-ng/kstuff-ng/
+8480239       0x8165EF        mcrypt 2.2 encrypted data, algorithm: blowfish-448, mode: CBC, keymode: 8bit
+8484992       0x817880        ELF, 64-bit LSB shared object, AMD x86-64, version 1 (SYSV)
+8613024       0x836CA0        SHA256 hash constants, little endian
+8639512       0x83D418        PNG image, 64 x 64, 8-bit colormap, non-interlaced
+8642068       0x83DE14        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8642159       0x83DE6F        Zlib compressed data, compressed
+8645022       0x83E99E        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8645063       0x83E9C7        Zlib compressed data, default compression
+8647426       0x83F302        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8647517       0x83F35D        Zlib compressed data, compressed
+8650303       0x83FE3F        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8650394       0x83FE9A        Zlib compressed data, compressed
+8652108       0x84054C        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8652199       0x8405A7        Zlib compressed data, compressed
+8654643       0x840F33        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8654734       0x840F8E        Zlib compressed data, compressed
+8657331       0x8419B3        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8657422       0x841A0E        Zlib compressed data, compressed
+8660424       0x8425C8        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8660465       0x8425F1        Zlib compressed data, default compression
+8661867       0x842B6B        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8661958       0x842BC6        Zlib compressed data, compressed
+8664084       0x843414        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8664125       0x84343D        Zlib compressed data, default compression
+8665200       0x843870        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8665241       0x843899        Zlib compressed data, default compression
+8666857       0x843EE9        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8666898       0x843F12        Zlib compressed data, default compression
+8669419       0x8448EB        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8669460       0x844914        Zlib compressed data, default compression
+8670900       0x844EB4        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8670941       0x844EDD        Zlib compressed data, default compression
+8671613       0x84517D        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8671654       0x8451A6        Zlib compressed data, default compression
+8672611       0x845563        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8672652       0x84558C        Zlib compressed data, default compression
+8674733       0x845DAD        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8674774       0x845DD6        Zlib compressed data, default compression
+8676671       0x84653F        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8676762       0x84659A        Zlib compressed data, compressed
+8677814       0x8469B6        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8677905       0x846A11        Zlib compressed data, compressed
+8679202       0x846F22        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8679243       0x846F4B        Zlib compressed data, default compression
+8680919       0x8475D7        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8681010       0x847632        Zlib compressed data, compressed
+8683061       0x847E35        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8683102       0x847E5E        Zlib compressed data, default compression
+8684752       0x8484D0        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8684793       0x8484F9        Zlib compressed data, default compression
+8686741       0x848C95        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8686782       0x848CBE        Zlib compressed data, default compression
+8688458       0x84934A        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8688499       0x849373        Zlib compressed data, default compression
+8690030       0x84996E        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8690071       0x849997        Zlib compressed data, default compression
+8692083       0x84A173        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8692174       0x84A1CE        Zlib compressed data, compressed
+8694489       0x84AAD9        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8694580       0x84AB34        Zlib compressed data, compressed
+8696875       0x84B42B        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8696966       0x84B486        Zlib compressed data, compressed
+8698220       0x84B96C        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8698261       0x84B995        Zlib compressed data, default compression
+8700635       0x84C2DB        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8700676       0x84C304        Zlib compressed data, default compression
+8702957       0x84CBED        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8702998       0x84CC16        Zlib compressed data, default compression
+8704989       0x84D3DD        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8705030       0x84D406        Zlib compressed data, default compression
+8707268       0x84DCC4        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8707309       0x84DCED        Zlib compressed data, default compression
+8709126       0x84E406        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8709217       0x84E461        Zlib compressed data, compressed
+8710230       0x84E856        PNG image, 64 x 64, 8-bit/color RGBA, non-interlaced
+8710321       0x84E8B1        Zlib compressed data, compressed
+8711870       0x84EEBE        PNG image, 300 x 300, 8-bit colormap, non-interlaced
+8729757       0x85349D        PNG image, 128 x 128, 8-bit/color RGBA, non-interlaced
+8729798       0x8534C6        Zlib compressed data, best compression
+8744849       0x856F91        PNG image, 125 x 125, 8-bit/color RGB, non-interlaced
+8744890       0x856FBA        Zlib compressed data, default compression
+8745604       0x857284        PNG image, 125 x 125, 8-bit/color RGB, non-interlaced
+8745645       0x8572AD        Zlib compressed data, default compression
+8746464       0x8575E0        PNG image, 125 x 125, 8-bit/color RGB, non-interlaced
+8746505       0x857609        Zlib compressed data, default compression
+

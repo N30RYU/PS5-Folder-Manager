@@ -1,0 +1,252 @@
+{
+  "valid_count": 40,
+  "invalid_count": 1,
+  "valid": [
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/83DE6F.zlib",
+      "compressed_bytes": 983721,
+      "decompressed_bytes": 16448,
+      "sha256": "ba37c7370739575e7c165a26a9bc4d422537ce6a79a691521526beeaaeaf0f2e"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/83E9C7.zlib",
+      "compressed_bytes": 980817,
+      "decompressed_bytes": 16448,
+      "sha256": "149534ad685548854a80363ea56db29f14252c7d6afcdfdb1b77a6ed38053d35"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/83F35D.zlib",
+      "compressed_bytes": 978363,
+      "decompressed_bytes": 16448,
+      "sha256": "806481554d3fdbf188e7578d23c1da1ce93ba34fd7376a25565f90777af7e8af"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/83FE9A.zlib",
+      "compressed_bytes": 975486,
+      "decompressed_bytes": 16448,
+      "sha256": "3f8e5570e81640885c9ff65fc59a7df6972dbf51afad8d39ec2e07471fd7436f"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/8405A7.zlib",
+      "compressed_bytes": 973681,
+      "decompressed_bytes": 16448,
+      "sha256": "3271c1c72de7443f0f180b4cc634b3b8c4901e80fd06c710ef227290dc5fb4f2"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/840F8E.zlib",
+      "compressed_bytes": 971146,
+      "decompressed_bytes": 16448,
+      "sha256": "35d3e2ea41586c118b02aef6bba398966797d742403cdd3eecbcd9d7ab481ca5"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/841A0E.zlib",
+      "compressed_bytes": 968458,
+      "decompressed_bytes": 16448,
+      "sha256": "569f9f97e25334c9d6edf8222381f9ee7202674c1b7bee059716bc9fa0763441"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/8425F1.zlib",
+      "compressed_bytes": 965415,
+      "decompressed_bytes": 16448,
+      "sha256": "80925e2623aa9c7c796a4341f8a1edc3719b9b2d130662091b4fd3626748b595"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/842BC6.zlib",
+      "compressed_bytes": 963922,
+      "decompressed_bytes": 16448,
+      "sha256": "87553d2c32c982ce27dd1452c8c5d3728d0e2447a461e6759b7e5c259afa68a3"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/84343D.zlib",
+      "compressed_bytes": 961755,
+      "decompressed_bytes": 16448,
+      "sha256": "4bc20bbb974a7c8f77cc1c0daeecf388b6dedeaccf50d24221eb18f8c5e53f58"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/843899.zlib",
+      "compressed_bytes": 960639,
+      "decompressed_bytes": 16448,
+      "sha256": "e64ecc53384c83860bbc5d8e67ab0e52c83506bd315b2fb9829badd42d3a3542"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/843F12.zlib",
+      "compressed_bytes": 958982,
+      "decompressed_bytes": 16448,
+      "sha256": "12cf458c0d0c63f946901215d2dee073357515a47cb1540945aeed00e576483e"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/844914.zlib",
+      "compressed_bytes": 956420,
+      "decompressed_bytes": 16448,
+      "sha256": "6f7da6545f983bac47debb68e6e44497ea9d5710627e3066ab126cf28dd30a9f"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/844EDD.zlib",
+      "compressed_bytes": 954939,
+      "decompressed_bytes": 16448,
+      "sha256": "38c4e1b82856f33efe0149f3ba4269665194e8cc1e52b8404c906e987dd334a5"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/8451A6.zlib",
+      "compressed_bytes": 954226,
+      "decompressed_bytes": 16448,
+      "sha256": "2f090539ad87a32019b2b5814359752991c21b53e7de75357a5efe8626823d47"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/84558C.zlib",
+      "compressed_bytes": 953228,
+      "decompressed_bytes": 16448,
+      "sha256": "e2e34c94ddb14f9590beb2f13ddfee97f0d21f7cea9a8e90b978943bd46cb8a7"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/845DD6.zlib",
+      "compressed_bytes": 951106,
+      "decompressed_bytes": 16448,
+      "sha256": "6ba624c9faf58005f7e208e9ccf3c84acbc58be6324a73a10c591694dc92a1e9"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/84659A.zlib",
+      "compressed_bytes": 949118,
+      "decompressed_bytes": 16448,
+      "sha256": "f0af2f5c6fb376178b17e86c330c1b06e058047a4b3dac2ef000b8efa9ff35fa"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/846A11.zlib",
+      "compressed_bytes": 947975,
+      "decompressed_bytes": 16448,
+      "sha256": "725381a31854cedb9a37d7ebe89a3400a2775ac1cc9d71515aba3e7fde427026"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/846F4B.zlib",
+      "compressed_bytes": 946637,
+      "decompressed_bytes": 16448,
+      "sha256": "c0521ea2e2380d55d3c4eb3c44467f60612cad4da93fa248891dcd8433cc5308"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/847632.zlib",
+      "compressed_bytes": 944870,
+      "decompressed_bytes": 16448,
+      "sha256": "06d752678c4c6caf71d9c1cbef002af145ec760d136182e14ab267841a6f4e6d"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/847E5E.zlib",
+      "compressed_bytes": 942778,
+      "decompressed_bytes": 16448,
+      "sha256": "e5183a32294f3beecb5e42cefb39ed64f476c936a7d16bb38546c6f47b07cba8"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/8484F9.zlib",
+      "compressed_bytes": 941087,
+      "decompressed_bytes": 16448,
+      "sha256": "81ca079862fc7414a6d686998f29bf775e29a7b34a8e405a48cea717375e154d"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/848CBE.zlib",
+      "compressed_bytes": 939098,
+      "decompressed_bytes": 16448,
+      "sha256": "4678a2d57ad358ed8e610b53b125c30620e62eca7d82b147d8297914fabf9718"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/849373.zlib",
+      "compressed_bytes": 937381,
+      "decompressed_bytes": 16448,
+      "sha256": "b26cb1666940eeb77fe5a7529bf3bebf025028a1b86c41f956aa5b18610abb4d"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/849997.zlib",
+      "compressed_bytes": 935809,
+      "decompressed_bytes": 16448,
+      "sha256": "8af1ec2f3a9a01039513db7ffd15c8717f3862bf40f11f5be1e08a9db9510608"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/84A1CE.zlib",
+      "compressed_bytes": 933706,
+      "decompressed_bytes": 16448,
+      "sha256": "846328ae1b8a6870cc4737b3ccd0306f2c7b04300229af20b541313b5e64237b"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/84AB34.zlib",
+      "compressed_bytes": 931300,
+      "decompressed_bytes": 16448,
+      "sha256": "a2349e2abb2585b63d07846077ecf637bc60673267f95b4392d1723841ced688"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/84B486.zlib",
+      "compressed_bytes": 928914,
+      "decompressed_bytes": 16448,
+      "sha256": "9790588b19e6bf552bb8e5ca55f7ff69036796f3e5b9082f2bc906ef98fc4784"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/84B995.zlib",
+      "compressed_bytes": 927619,
+      "decompressed_bytes": 16448,
+      "sha256": "a8e0a9a00051eb79a10502f61227d8a7733d8dc904d2905ba99dee7096814575"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/84C304.zlib",
+      "compressed_bytes": 925204,
+      "decompressed_bytes": 16448,
+      "sha256": "275be6a0b2a2c75cbfd191d1358a1c1e94a5b687d0c6234be9f503c2e4f07c50"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/84CC16.zlib",
+      "compressed_bytes": 922882,
+      "decompressed_bytes": 16448,
+      "sha256": "2160e645bb6cfc55f573c88d3676b259316d30863cfb58e896a9c3f3e39452a1"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/84D406.zlib",
+      "compressed_bytes": 920850,
+      "decompressed_bytes": 16448,
+      "sha256": "804b911c0a76df3e45af24514f60358dd038e83c61a32684b52176f64869e07c"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/84DCED.zlib",
+      "compressed_bytes": 918571,
+      "decompressed_bytes": 16448,
+      "sha256": "6d19fab06a4fbc5f9c76a0a8b1d71742d393d52f65742816642ffc0e8c375c5c"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/84E461.zlib",
+      "compressed_bytes": 916663,
+      "decompressed_bytes": 16448,
+      "sha256": "3e24c6fef88d7abfccff0032f2ce37a23ed0d97935bb8ba39309c4ef81b4a711"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/84E8B1.zlib",
+      "compressed_bytes": 915559,
+      "decompressed_bytes": 16448,
+      "sha256": "39b3688b05acd54f13f1c604193fbc2773064d696c7ceb1b4ef7b2f31a0d4d2f"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/8534C6.zlib",
+      "compressed_bytes": 896082,
+      "decompressed_bytes": 65664,
+      "sha256": "ad643aff283a2a7cafbde770c3943ff9ea68ac687fade5d84cece2d5167352f2"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/856FBA.zlib",
+      "compressed_bytes": 880990,
+      "decompressed_bytes": 47000,
+      "sha256": "c723804c643eec16df9c2fa1af6ee2ecf1d15491f26f7c1aa732ecd43137c5da"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/8572AD.zlib",
+      "compressed_bytes": 880235,
+      "decompressed_bytes": 47000,
+      "sha256": "b5f8f35a4defc1eaa5ccfb1cbae54632211bf7a552205ab56c4f201c2edc16e2"
+    },
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/857609.zlib",
+      "compressed_bytes": 879375,
+      "decompressed_bytes": 47000,
+      "sha256": "0a5d3252fedc1a32ecd17ecc03508b4828b0073687219e5c4927faab0aa3f3d2"
+    }
+  ],
+  "invalid": [
+    {
+      "file": "carved/_nexHENpng.elf.extracted/_1801C.extracted/3F603B.zlib",
+      "error": "Error -3 while decompressing data: incorrect data check"
+    }
+  ]
+}
