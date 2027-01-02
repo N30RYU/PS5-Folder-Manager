@@ -167,7 +167,8 @@ void spawn_hint_strip(MonoObject *page) {
                                      {kGuideBack, "Back"}};
 
   const bool sorting = open_page == kFolderSortKey;
-  size_t count = sorting             ? ARRAY_COUNT(confirm)
+  const bool image_picker = open_page == kFolderImageKey;
+  size_t count = (sorting || image_picker) ? ARRAY_COUNT(confirm)
                  : open_page.empty() ? ARRAY_COUNT(left) - 1
                                      : ARRAY_COUNT(left);
 
@@ -177,12 +178,16 @@ void spawn_hint_strip(MonoObject *page) {
                                   {kGuideR1, "Next File"}};
 
   static const HintItem removal[] = {{kGuideSquare, "Remove"}};
+  static const HintItem image_removal[] = {{kGuideSquare, "Delete Image"}};
 
   const HintItem *shoulder = nullptr;
   size_t shoulder_count = ARRAY_COUNT(right);
 
   if (open_page == "auto_payloads" || open_page == "overlay_order" || sorting) {
     shoulder = right;
+  } else if (image_picker) {
+    shoulder = image_removal;
+    shoulder_count = ARRAY_COUNT(image_removal);
   } else if (open_page == "cheats" && cheat_tab_count() > 1) {
     shoulder = tabs;
   } else if (open_page == "pkg_queue" && !pkg_queue_rows.empty()) {
