@@ -919,7 +919,7 @@ static bool page_resource_for(const std::string &page, const char **file,
     *root = kOverlayOrderPage;
   } else if (page == kFolderImageKey) {
     *file = "folder_image.xml";
-    *root = kFolderImagePage;
+    *root = folder_image_page_id();
   } else if (page == kFolderSortKey) {
     static std::string sort_file;
 
