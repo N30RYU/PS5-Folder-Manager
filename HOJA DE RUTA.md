@@ -109,7 +109,31 @@ Como se han modificado fuentes de ShellUI y del daemon:
 
 No entregar un contenedor que incluya versiones antiguas de los ELF internos. No compilar PS4. La instalación en consola corresponde al usuario.
 
-## 7. Validación pendiente
+## 7. Localización Multi5 — requisito del producto
+
+**Estado: pendiente de implementación; desarrollo incremental autorizado.**
+
+PS5 Folder Manager debe ofrecer una interfaz completamente traducida a cinco idiomas. La localización no se limitará a los menús principales: abarcará todos los textos visibles propios del proyecto, incluidos Toolbox, menús OPTIONS, carpetas y juegos, selector de imágenes, diálogos, notificaciones, mensajes de actualización, ajustes, errores y textos de ayuda.
+
+Idiomas objetivo iniciales:
+- Inglés
+- Español
+- Francés
+- Alemán
+- Italiano
+
+Criterios técnicos:
+- Auditar primero los textos existentes y el mecanismo de idioma disponible en PS5/nexHEN v1.50.
+- Centralizar las cadenas traducibles; evitar añadir nuevos textos de interfaz codificados directamente en C++, XML o JavaScript.
+- Detectar el idioma del sistema cuando la plataforma lo permita y definir un idioma de reserva coherente.
+- Mantener claves estables para cada cadena y separar las traducciones del código funcional.
+- Comprobar acentos, caracteres especiales, longitud de cadenas, truncamientos y desbordamientos en pantalla.
+- Incorporar la localización progresivamente por módulos, en commits independientes y reversibles.
+- No declarar Multi5 completo hasta que se haya auditado la totalidad de los textos visibles y comprobado cada idioma.
+
+La localización se desarrollará en la rama independiente `feature/multi5-localization`; no se mezclará con correcciones funcionales ni se integrará en `main` sin validación.
+
+## 8. Validación pendiente
 
 - [ ] Revisar el diff final de la integración, especialmente los handlers de OPTIONS y las rutas `NEXFxxxxx`.
 - [ ] Compilar `shellui.elf` y `daemon.elf`.
@@ -121,6 +145,9 @@ No entregar un contenedor que incluya versiones antiguas de los ELF internos. No
 - [ ] Publicar un release con el asset exacto `PS5FMv0.1.elf` cuando exista una build aprobada.
 
 ---
+
+### 2027-01-02 — Actualización de hoja de ruta
+- Se incorpora Multi5 como requisito obligatorio del producto, con implementación incremental en rama independiente.
 
 ## Registro
 
