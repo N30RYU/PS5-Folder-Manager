@@ -1,8 +1,0 @@
-nexHEN ELF extraction - component identification
-
-Confirmed identifications:
-shellui.elf | original offset: 0x1844e0 | candidate_02_offset_001844e0.elf
-daemon.elf  | original offset: 0x84078  | candidate_offset_00084078.elf
-
-Other ELF files retain their original candidate names.
-Their component identities have not been established.
