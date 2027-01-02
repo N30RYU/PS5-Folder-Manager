@@ -25,6 +25,7 @@ jobs:
         with:
           ref: experiment/nexhen-v1.50-import
           fetch-depth: 0
+          submodules: false
 
       - name: Clone exact nexHEN v1.50 with pinned submodules
         env:
@@ -43,7 +44,7 @@ jobs:
           DEST="upstream/nexHEN-v1.50"
           test ! -e "$DEST"
           mkdir -p "$DEST"
-          rsync -a --exclude='.git' "$RUNNER_TEMP/nexHEN-v1.50/" "$DEST/"
+          cp -a "$RUNNER_TEMP/nexHEN-v1.50/." "$DEST/"
           find "$DEST" -name .git -exec rm -rf {} +
           {
             echo "Upstream: https://github.com/ItsJokerZz/nexHEN"
@@ -54,14 +55,14 @@ jobs:
             cat "$RUNNER_TEMP/submodules.txt"
           } > "$DEST/IMPORT-MANIFEST.txt"
           test -f "$DEST/source/build_project.sh"
-          test -f "$DEST/.gitmodules"
           test -d "$DEST/assets/deps"
+          test -f "$DEST/.gitmodules"
 
       - name: Commit imported source snapshot
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add upstream/nexHEN-v1.50
+          git add -f upstream/nexHEN-v1.50
           git commit -m "Import complete upstream nexHEN v1.50 source and pinned dependencies"
           git push origin HEAD:experiment/nexhen-v1.50-import
