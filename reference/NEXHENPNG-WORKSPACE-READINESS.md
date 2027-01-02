@@ -40,6 +40,8 @@ Las cadenas del ELF interno confirman referencias a:
 
 El ELF está stripped. La tabla dinámica permite identificar imports, pero no devuelve los nombres originales de las funciones internas. El análisis estático aporta referencias útiles; para localizar funciones concretas será necesario correlacionar el desensamblado con el código fuente v1.50.
 
+El inventario de tipos de archivo de la extracción encuentra **un solo ELF independiente completo**: el ejecutable interno recuperado. Las cadenas `shellui.elf` y `daemon.elf` son referencias a ficheros que el payload espera encontrar en `/user/data/nexHEN/assets/`; no se han recuperado como ELF independientes desde este contenedor. Sus fuentes sí están disponibles en `reference/nexHEN-v1.50/source/shellui/` y `reference/nexHEN-v1.50/source/daemon/`, respectivamente, por lo que podrán compilarse desde el código v1.50.
+
 ## Fuente suplementaria incorporada en main
 
 Ruta: `reference/nexHEN-v1.50/`
