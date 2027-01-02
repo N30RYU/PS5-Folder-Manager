@@ -615,11 +615,14 @@ std::vector<FolderOption> folder_options(const std::string &title) {
   std::string suffix = "&titleid=" + title;
 
   if (current >= 0) {
-    hen_log(DEBUG, "[Folders] Options for %s: it is in %s, offering Remove",
+    hen_log(DEBUG, "[Folders] Options for %s: it is in %s",
             title.c_str(), folders[current].name.c_str());
     options.push_back({"MENU_ID_FOLDER_REMOVE",
                        "★ Remove from " + folders[current].name,
                        prefix + "Remove" + suffix});
+    options.push_back({"MENU_ID_FOLDER_IMAGE",
+                       "★ Change Game Image",
+                       prefix + "Image" + suffix});
     return options;
   }
 
@@ -644,6 +647,10 @@ FolderUri handle_folder_uri(const std::string &uri) {
     hen_log(WARN, "[Folders] Ignoring %s: no title id", uri.c_str());
     return FolderUri::Done;
   }
+
+  if (action.starts_with("Image"))
+    return folder_image_begin_game(title) ? FolderUri::OpenImage
+                                          : FolderUri::Done;
 
   std::lock_guard<std::mutex> guard(folders_lock);
   std::vector<Folder> folders = load_folders();
@@ -1350,6 +1357,12 @@ void folder_image_set_source(int usb_index) {
   else {
     folder_image_source.clear();
     return;
+  }
+  if (usb_index < 0) {
+    mkdir(kPfmRoot, 0777);
+    chmod(kPfmRoot, 0777);
+    mkdir(kPfmCustom, 0777);
+    chmod(kPfmCustom, 0777);
   }
   append_folder_image_directory(folder_image_source);
 }
