@@ -554,8 +554,12 @@ std::string build_toolbox_page_xml(const std::string &page) {
     xml = folder_pick_xml();
   else if (page == kFolderEditPage)
     xml = folder_sort_xml();
-  else if (page == kFolderImageKey)
+  else if (page == kFolderImageKey) {
+    const FolderDraftView draft = folder_draft();
+    if (draft.active && draft.edit)
+      folder_image_begin_folder();
     xml = folder_image_xml();
+  }
   else if (page == "payloads")
     generate_payloads_menu_xml(xml);
   else if (page == "plugins")
