@@ -126,6 +126,24 @@ jobs:
           print(f"Verified {name}.elf bytes inside bootstrapper.elf")
           PY
           done
+          packed_object="output/PS5/obj/bootstrapper/stub-elf/nexHEN.elf.xz.o"
+          packed_blob="$RUNNER_TEMP/nexHEN.elf.xz"
+          unpacked_bootstrapper="$RUNNER_TEMP/bootstrapper.from-container.elf"
+          container="output/PS5/nexHEN.elf"
+          test -s "$packed_object"
+          test -s "$container"
+          objcopy --dump-section ".data=$packed_blob" "$packed_object"
+          xz -dc "$packed_blob" > "$unpacked_bootstrapper"
+          cmp --silent output/PS5/bin/bootstrapper.elf "$unpacked_bootstrapper"
+          python3 - "$packed_blob" "$container" <<'PY'
+          import pathlib, sys
+          packed = pathlib.Path(sys.argv[1]).read_bytes()
+          container = pathlib.Path(sys.argv[2]).read_bytes()
+          if container.find(packed) < 0:
+              raise SystemExit("Compressed bootstrapper payload not found in final nexHEN.elf")
+          print("Verified compressed bootstrapper payload inside final nexHEN.elf")
+          PY
+          sha256sum "$packed_blob" "$unpacked_bootstrapper" "$container"
           cp output/nexHEN-PS5.elf "$GITHUB_WORKSPACE/PS5FMv0.1.elf"
           sha256sum "$GITHUB_WORKSPACE/PS5FMv0.1.elf"
 
