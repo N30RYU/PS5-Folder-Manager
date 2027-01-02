@@ -1,0 +1,203 @@
+{
+  "class": 64,
+  "endianness": "little",
+  "machine": "EM_X86_64",
+  "type": "ET_DYN",
+  "entry_point": "0x0",
+  "sections": [
+    {
+      "name": "",
+      "type": "SHT_NULL",
+      "address": "0x0",
+      "offset": 0,
+      "size": 0,
+      "flags": 0
+    },
+    {
+      "name": ".text",
+      "type": "SHT_PROGBITS",
+      "address": "0x0",
+      "offset": 16384,
+      "size": 39785,
+      "flags": 6
+    },
+    {
+      "name": ".eh_frame_hdr",
+      "type": "SHT_PROGBITS",
+      "address": "0xc000",
+      "offset": 65536,
+      "size": 260,
+      "flags": 2
+    },
+    {
+      "name": ".eh_frame",
+      "type": "SHT_PROGBITS",
+      "address": "0xc108",
+      "offset": 65800,
+      "size": 1100,
+      "flags": 2
+    },
+    {
+      "name": ".data.rel.ro",
+      "type": "SHT_PROGBITS",
+      "address": "0xc560",
+      "offset": 66912,
+      "size": 2176,
+      "flags": 3
+    },
+    {
+      "name": ".got",
+      "type": "SHT_PROGBITS",
+      "address": "0xcde0",
+      "offset": 69088,
+      "size": 168,
+      "flags": 3
+    },
+    {
+      "name": ".rodata",
+      "type": "SHT_PROGBITS",
+      "address": "0xce90",
+      "offset": 69264,
+      "size": 5104,
+      "flags": 2097202
+    },
+    {
+      "name": ".init_array",
+      "type": "SHT_PROGBITS",
+      "address": "0xe280",
+      "offset": 74368,
+      "size": 0,
+      "flags": 2
+    },
+    {
+      "name": ".fini_array",
+      "type": "SHT_PROGBITS",
+      "address": "0xe280",
+      "offset": 74368,
+      "size": 0,
+      "flags": 2
+    },
+    {
+      "name": ".dynamic",
+      "type": "SHT_DYNAMIC",
+      "address": "0x10000",
+      "offset": 81920,
+      "size": 336,
+      "flags": 2
+    },
+    {
+      "name": ".dynsym",
+      "type": "SHT_DYNSYM",
+      "address": "0x10150",
+      "offset": 82256,
+      "size": 480,
+      "flags": 2
+    },
+    {
+      "name": ".gnu.hash",
+      "type": "SHT_GNU_HASH",
+      "address": "0x10330",
+      "offset": 82736,
+      "size": 40,
+      "flags": 2
+    },
+    {
+      "name": ".dynstr",
+      "type": "SHT_STRTAB",
+      "address": "0x10358",
+      "offset": 82776,
+      "size": 192,
+      "flags": 2
+    },
+    {
+      "name": ".rela.dyn",
+      "type": "SHT_RELA",
+      "address": "0x10418",
+      "offset": 82968,
+      "size": 3768,
+      "flags": 2
+    },
+    {
+      "name": ".note.gnu.build-id",
+      "type": "SHT_NOTE",
+      "address": "0x112d0",
+      "offset": 86736,
+      "size": 32,
+      "flags": 2
+    },
+    {
+      "name": ".data",
+      "type": "SHT_PROGBITS",
+      "address": "0x14000",
+      "offset": 98304,
+      "size": 2270624,
+      "flags": 3
+    },
+    {
+      "name": ".bss",
+      "type": "SHT_NOBITS",
+      "address": "0x23e5a0",
+      "offset": 2368928,
+      "size": 3376,
+      "flags": 3
+    },
+    {
+      "name": ".comment",
+      "type": "SHT_PROGBITS",
+      "address": "0x0",
+      "offset": 2368928,
+      "size": 273,
+      "flags": 48
+    },
+    {
+      "name": ".llvm_jump_table_sizes",
+      "type": 1879002125,
+      "address": "0x0",
+      "offset": 2369201,
+      "size": 96,
+      "flags": 0
+    },
+    {
+      "name": ".shstrtab",
+      "type": "SHT_STRTAB",
+      "address": "0x0",
+      "offset": 2369297,
+      "size": 198,
+      "flags": 0
+    }
+  ],
+  "segments": [
+    {
+      "type": "PT_LOAD",
+      "offset": 16384,
+      "virtual_address": "0x0",
+      "file_size": 39785,
+      "memory_size": 39785,
+      "flags": 7
+    },
+    {
+      "type": "PT_LOAD",
+      "offset": 65536,
+      "virtual_address": "0xc000",
+      "file_size": 21232,
+      "memory_size": 21232,
+      "flags": 6
+    },
+    {
+      "type": "PT_LOAD",
+      "offset": 98304,
+      "virtual_address": "0x14000",
+      "file_size": 2270624,
+      "memory_size": 2274000,
+      "flags": 6
+    },
+    {
+      "type": "PT_DYNAMIC",
+      "offset": 81920,
+      "virtual_address": "0x10000",
+      "file_size": 4848,
+      "memory_size": 4848,
+      "flags": 4
+    }
+  ]
+}
