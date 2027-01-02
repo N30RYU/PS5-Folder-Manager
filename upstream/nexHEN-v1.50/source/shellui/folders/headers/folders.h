@@ -73,7 +73,10 @@ void close_folder_pages(int pages);
 void request_search_keyboard(const std::string &current);
 int take_search_result(std::string &text);
 void run_pending_folder_edit();
-std::string folder_icon(const std::vector<std::string> &titles);
+std::string folder_icon(const std::vector<std::string> &titles,
+                        const std::string &folder_name);
+std::string folder_custom_name(const std::string &name);
+bool valid_png(const std::string &path);
 void folder_note_spaces(const std::string &text);
 bool folder_matches_pick(const FolderSummary &folder);
 void folder_icons_prune(const std::vector<std::string> &keep);
