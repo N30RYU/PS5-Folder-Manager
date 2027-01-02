@@ -1,0 +1,3 @@
+[submodule "upstream/nexHEN-v1.50"]
+	path = upstream/nexHEN-v1.50
+	url = https://github.com/ItsJokerZz/nexHEN.git
