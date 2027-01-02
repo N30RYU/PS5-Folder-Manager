@@ -1,0 +1,20 @@
+PLATFORM := ps5
+PS5_HOST ?= ps5
+ifndef PS5_PAYLOAD_SDK
+$(error PS5_PAYLOAD_SDK is undefined)
+endif
+include $(PS5_PAYLOAD_SDK)/toolchain/prospero.mk
+
+BIN := build/ps5/payload-ps5.elf
+CFLAGS := -Wall -Werror -g
+
+include Makefile.build
+
+test: $(BIN)
+	gdb-multiarch \
+	-ex "set architecture i386:x86-64" \
+	-ex "target extended-remote $(PS5_HOST):2159" \
+	-ex "file $(BIN)" \
+	-ex "remote put $(BIN) /user/temp/$(notdir $(BIN))" \
+	-ex "set remote exec-file /user/temp/$(notdir $(BIN))" \
+	-ex "start"
