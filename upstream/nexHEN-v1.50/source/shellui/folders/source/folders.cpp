@@ -162,7 +162,7 @@ json folders_json(const std::vector<Folder> &folders, bool icons = false) {
   std::vector<std::string> kept;
 
   for (const Folder &folder : folders) {
-    std::string icon = icons ? folder_icon(folder.titles) : "";
+    std::string icon = icons ? folder_icon(folder.titles, folder.name) : "";
 
     if (!icon.empty())
       kept.push_back(icon);
