@@ -94,7 +94,7 @@ static std::string title_name(const std::string &title) {
 std::string folder_image_xml() {
   XMLDocument doc;
   XMLElement *list =
-      begin_settings_doc(doc, kFolderImagePage, "Choose Image");
+      begin_settings_doc(doc, folder_image_page_id(), folder_image_page_title());
 
   add_row(doc, list, "button", "id_folder_image_restore",
           "Restore Original", "", nullptr);
