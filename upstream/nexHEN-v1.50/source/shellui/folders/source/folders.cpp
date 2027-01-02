@@ -38,7 +38,9 @@ along with this program; see the file COPYING. If not, see
 
 #include <atomic>
 #include <chrono>
+#include <dirent.h>
 #include <map>
+#include <sys/stat.h>
 #include <mutex>
 #include <set>
 
@@ -95,6 +97,92 @@ bool valid_title(const std::string &id) {
       return false;
 
   return true;
+}
+
+
+constexpr char kPfmRoot[] = DATA_DIR "PS5 Folder Manager/";
+constexpr char kPfmGames[] = DATA_DIR "PS5 Folder Manager/games/";
+std::map<std::string, std::string> game_icons;
+std::string game_icons_state;
+unsigned game_icons_version = 0;
+bool game_icons_initialized = false;
+
+void folders_changed();
+
+std::string game_icons_fingerprint() {
+  std::string result;
+  DIR *dir = opendir(kPfmGames);
+  if (!dir)
+    return result;
+  std::vector<std::string> names;
+  while (dirent *entry = readdir(dir))
+    if (entry->d_name[0] != '.')
+      names.emplace_back(entry->d_name);
+  closedir(dir);
+  std::sort(names.begin(), names.end());
+  for (const std::string &name : names) {
+    if (name.size() != 13 || name.compare(9, 4, ".png") != 0)
+      continue;
+    const std::string title = name.substr(0, 9);
+    if (!valid_title(title))
+      continue;
+    const std::string path = std::string(kPfmGames) + name;
+    struct stat st {};
+    if (stat(path.c_str(), &st) || !S_ISREG(st.st_mode))
+      continue;
+    result += path + "|" + std::to_string((long long)st.st_size) + "|" +
+              std::to_string((long long)st.st_mtime) + "\n";
+  }
+  return result;
+}
+
+void refresh_game_icons() {
+  mkdir(kPfmRoot, 0777);
+  chmod(kPfmRoot, 0777);
+  mkdir(kPfmGames, 0777);
+  chmod(kPfmGames, 0777);
+  const std::string fingerprint = game_icons_fingerprint();
+  if (game_icons_initialized && fingerprint == game_icons_state)
+    return;
+  const bool changed = game_icons_initialized;
+  game_icons_state = fingerprint;
+  game_icons.clear();
+  DIR *dir = opendir(kPfmGames);
+  if (dir) {
+    while (dirent *entry = readdir(dir)) {
+      const std::string name = entry->d_name;
+      if (name.size() != 13 || name.compare(9, 4, ".png") != 0)
+        continue;
+      const std::string title = name.substr(0, 9);
+      if (!valid_title(title))
+        continue;
+      const std::string path = std::string(kPfmGames) + name;
+      struct stat st {};
+      if (stat(path.c_str(), &st) || !S_ISREG(st.st_mode) ||
+          st.st_size <= 0 || st.st_size > 64 * 1024 * 1024 ||
+          !valid_png(path)) {
+        hen_log(WARN, "[Folders] Ignoring invalid game image: %s", path.c_str());
+        continue;
+      }
+      game_icons[title] = path;
+    }
+    closedir(dir);
+  }
+  if (++game_icons_version == 0)
+    game_icons_version = 1;
+  game_icons_initialized = true;
+  hen_log(INFO, "[Folders] Game image catalog v%u: %lu image(s)",
+          game_icons_version, (unsigned long)game_icons.size());
+  if (changed)
+    folders_changed();
+}
+
+json game_icons_json() {
+  json result = json::object();
+  for (const auto &entry : game_icons)
+    result[entry.first] =
+        entry.second + "?ts=" + std::to_string(game_icons_version);
+  return result;
 }
 
 std::string describe_folders(const std::vector<Folder> &folders) {
@@ -753,6 +841,7 @@ std::string title_versions_data(bool fresh) {
 std::string home_folders_data(unsigned *version) {
   std::lock_guard<std::mutex> guard(folders_lock);
 
+  refresh_game_icons();
   drop_uninstalled(false);
 
   std::vector<Folder> folders = load_folders();
@@ -768,7 +857,10 @@ std::string home_folders_data(unsigned *version) {
          folders_json(folders, true).dump(-1, ' ', true) + ";\n" +
          std::string(kScriptGlobal) +
          ".__nexhenFoldersVersion = " + std::to_string(folders_version) +
-         ";\n" + home_running_data() + title_versions_data(false);
+         ";\n" +
+         std::string(kScriptGlobal) + ".__nexhenGameIcons = " +
+         game_icons_json().dump(-1, ' ', true) + ";\n" +
+         home_running_data() + title_versions_data(false);
 }
 
 std::string home_folders_update(unsigned instance, unsigned seen,
@@ -780,6 +872,7 @@ std::string home_folders_update(unsigned instance, unsigned seen,
   if (now >= next_check) {
     next_check = now + kInstalledCheck;
     drop_uninstalled(true);
+    refresh_game_icons();
   }
 
   *version = folders_version;
@@ -815,7 +908,9 @@ std::string home_folders_update(unsigned instance, unsigned seen,
   if (seen != folders_version)
     script += std::string(kScriptGlobal) + ".__nexhenFoldersSync(" +
               folders_json(load_folders(), true).dump(-1, ' ', true) + ", " +
-              std::to_string(folders_version) + ");\n";
+              std::to_string(folders_version) + ", " +
+              game_icons_json().dump(-1, ' ', true) + ", " +
+              std::to_string(game_icons_version) + ");\n";
 
   return script;
 }
