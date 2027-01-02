@@ -19,8 +19,6 @@ concurrency:
 jobs:
   build-ps5:
     runs-on: ubuntu-latest
-    env:
-      PS5_PAYLOAD_SDK: ${{ runner.tool_cache }}/ps-payload-sdk/ps5
     steps:
       - name: Checkout PS5 Folder Manager
         uses: actions/checkout@v5
@@ -67,6 +65,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          export PS5_PAYLOAD_SDK="$RUNNER_TOOL_CACHE/ps-payload-sdk/ps5"
+          echo "PS5_PAYLOAD_SDK=$PS5_PAYLOAD_SDK" >> "$GITHUB_ENV"
           export DESTDIR="$PS5_PAYLOAD_SDK"
           make ps5 install NO_SETENV=1
           ./libcxx.sh ps5
